@@ -20,7 +20,9 @@ Unlike most faker libraries, **faker.go** provides both a familiar API (`faker.j
 - ✅ Familiar API inspired by `faker.js`
 - ✅ Automatic struct population with `fake:"..."` tags
 - ✅ Deterministic output for a given seed
-- ✅ Locales: English, Russian, Ukrainian
+- ✅ Locales: English, Russian, Ukrainian, German, French, Spanish, Polish
+- ✅ Custom generators for struct tags (`faker.Register`)
+- ✅ Nested structs, pointers and slices in `FillStruct`
 - ✅ UUID v4 generator
 - ✅ Unique value generation
 - ✅ Generic helpers
@@ -102,6 +104,7 @@ f.RefDate = time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
 f := faker.New()   // English ("en") by default
 f.Locale = "ru"    // Russian
 f.Locale = "ua"    // Ukrainian ("uk" works too)
+f.Locale = "de"    // German; also "fr", "es", "pl"
 ```
 
 `faker.Locales()` returns the list of supported codes. Unknown codes fall back to English.
@@ -113,8 +116,15 @@ Locale affects names, phone numbers, cities, streets and zip codes:
 | `en` | James Brown | +1-263-812-7508 | 6347 River Rd | 5 digits |
 | `ru` | Александр Зайцев | +7 (963) 412-08-72 | пр. Мира, д. 53 | 6 digits |
 | `ua` | Олександр Лисенко | +380 (67) 412-08-72 | просп. Незалежності, буд. 53 | 5 digits |
+| `de` | Finn Müller | +49 151 79674760 | Schillerstraße 128 | 5 digits |
+| `fr` | Raphaël Martin | +33 6 77 79 16 17 | 145 rue Pasteur | 5 digits |
+| `es` | Lucas González | +34 650 777 779 | Calle Mayor, 118 | 5 digits |
+| `pl` | Tomasz Piotrowski | +48 777 779 916 | ul. Mickiewicza 145 | `NN-NNN` |
 
-Emails and usernames are always ASCII: Cyrillic names are transliterated (`Євген` → `yevgen`).
+Last names follow the gender in `ru`, `ua` and `pl` (`Kowalski` / `Kowalska`) when generated with `FullName()`.
+
+Emails and usernames are always ASCII: Cyrillic names are transliterated (`Євген` → `yevgen`)
+and Latin diacritics are folded (`Müller` → `mueller`, `Łukasz` → `lukasz`, `Élodie` → `elodie`).
 Lorem always generates classic Latin placeholder text regardless of locale.
 
 ---
@@ -250,10 +260,59 @@ Embedded structs are filled recursively. An embedded `*Base` is filled only if i
 | `bool`, `uuid` | Utility |
 | `int[:min,max]`, `float[:min,max]` | Numbers (default 0..100) |
 | `date_past[:years]`, `date_future[:years]`, `birthday[:minAge,maxAge]` | `time.Time` |
+| `fill` | Fill a nested struct / `*struct` / slice of them recursively |
 | `-` | Skip the field |
+| any registered name | Custom generator (see below) |
 
-Numeric values are converted to the field type (`int8`…`int64`, `float32`, `float64`).
+Numeric values are converted to the field type (`int8`…`int64`, `uint8`…`uint64`, `float32`, `float64`),
+and values are converted to named types of the same kind (`type Status string`).
 An unknown tag or an incompatible field type returns an error that names the field.
+
+## Nested structs, pointers and slices
+
+```go
+type Address struct {
+    City   string `fake:"city"`
+    Street string `fake:"street"`
+}
+
+type Customer struct {
+    Name     string     `fake:"full_name"`
+    Home     Address    `fake:"fill"`                    // nested struct
+    Billing  *Address   `fake:"fill"`                    // allocated when nil
+    Previous []Address  `fake:"fill" fakesize:"0,3"`     // 0–3 addresses
+    Tags     []string   `fake:"word" fakesize:"5"`       // 5 words
+    Scores   []int      `fake:"int:1,10"`                // 3 numbers (default size)
+    Nickname *string    `fake:"username"`                // pointers to any supported type
+    Born     *time.Time `fake:"birthday:18,65"`
+}
+```
+
+- `fakesize:"N"` or `fakesize:"min,max"` sets a slice length; without it the length is `faker.DefaultSliceSize` (3). Arrays are filled element by element.
+- Only fields tagged `fill` are recursed into, so untagged nested structs and nil pointers stay as they are.
+- Self-referencing types stop after `faker.MaxFillDepth` (5) levels.
+
+## Custom generators
+
+```go
+faker.Register("sku", func(f *faker.Faker, args []string) (any, error) {
+    prefix := "SKU"
+    if len(args) > 0 {
+        prefix = args[0]
+    }
+    return fmt.Sprintf("%s-%06d", prefix, f.IntRange(0, 999999)), nil
+})
+
+type Product struct {
+    SKU  string `fake:"sku"`        // SKU-042137
+    Code string `fake:"sku:AB"`     // AB-918273
+}
+```
+
+- `faker.Register` adds a generator for every `Faker`; `f.Register` adds it to one `Faker` and wins over a package-level one of the same name.
+- Built-in names (and `fill`, `-`) cannot be overridden; names may not contain `:`, `,` or spaces.
+- Draw randomness from `f` (`f.IntRange`, `faker.PickOne`, …) so seeded output stays reproducible.
+- `f.Generate("sku:AB")` evaluates any tag expression directly.
 
 ---
 

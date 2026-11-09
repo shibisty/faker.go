@@ -3,6 +3,18 @@
 ## Unreleased
 
 ### Added
+- Custom generators: `faker.Register(name, fn)` for all fakers and `(*Faker).Register` for
+  one; tags call them with arguments (`fake:"sku:AB,6"`). `(*Faker).Generate(tag)` evaluates
+  a tag expression directly. Built-in names cannot be overridden.
+- `FillStruct` fills nested structs and `*struct` fields tagged `fake:"fill"` (pointers are
+  allocated, recursion stops after `MaxFillDepth` levels), pointer fields of any supported
+  type (`*string`, `*int`, `*time.Time`, …), slices and arrays (`[]string`, `[]Struct`,
+  `[]*Struct`) with the length from `fakesize:"N"` or `fakesize:"min,max"`
+  (default `DefaultSliceSize` = 3), unsigned integers, and named types of the same kind
+  (`type Status string`). Existing tags produce the same values for the same seed.
+- Locales `de`, `fr`, `es` and `pl` (gendered Polish last names), with local phone, street
+  and zip formats. Transliteration folds Latin diacritics (`ü` → `ue`, `ß` → `ss`, `ł` → `l`,
+  `é` → `e`, `ñ` → `n`, …), so emails and usernames stay ASCII.
 - `Faker.RefDate`: the reference "now" for date generators. With a fixed seed and
   `RefDate`, dates are reproducible too (they used to depend on the current time).
 

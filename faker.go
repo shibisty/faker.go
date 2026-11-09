@@ -39,6 +39,9 @@ type Faker struct {
 	rnd *rand.Rand
 	mu  sync.Mutex
 
+	gensMu sync.RWMutex
+	gens   map[string]Generator
+
 	// Locale affects Person and Address generators: "en" (default), "ru",
 	// "ua" (alias "uk"). Unknown values fall back to "en". See Locales().
 	// Lorem always generates classic pseudo-Latin lorem ipsum text, since

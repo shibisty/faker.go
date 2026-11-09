@@ -242,3 +242,62 @@ func contains(list []string, s string) bool {
 	}
 	return false
 }
+
+func TestEuropeanLocales(t *testing.T) {
+	ascii := regexp.MustCompile(`^[a-z0-9._]+@[a-z0-9.-]+$`)
+	zips := map[string]*regexp.Regexp{
+		"de": regexp.MustCompile(`^\d{5}$`),
+		"fr": regexp.MustCompile(`^\d{5}$`),
+		"es": regexp.MustCompile(`^\d{5}$`),
+		"pl": regexp.MustCompile(`^\d{2}-\d{3}$`),
+	}
+	phones := map[string]string{"de": "+49 ", "fr": "+33 ", "es": "+34 6", "pl": "+48 "}
+	for loc, zip := range zips {
+		f := New(11)
+		f.Locale = loc
+		for i := 0; i < 200; i++ {
+			if e := f.Internet.Email(); !ascii.MatchString(e) {
+				t.Fatalf("%s: non-ASCII email %q", loc, e)
+			}
+			if u := f.Person.Username(); strings.ContainsFunc(u, func(r rune) bool { return r > 127 }) {
+				t.Fatalf("%s: non-ASCII username %q", loc, u)
+			}
+			if z := f.Address.ZipCode(); !zip.MatchString(z) {
+				t.Fatalf("%s: zip %q", loc, z)
+			}
+			if p := f.Person.Phone(); !strings.HasPrefix(p, phones[loc]) {
+				t.Fatalf("%s: phone %q", loc, p)
+			}
+			if f.Address.City() == "" || f.Address.Street() == "" || f.Person.FullName() == "" {
+				t.Fatalf("%s: empty value", loc)
+			}
+		}
+	}
+}
+
+func TestPolishGenderedLastNames(t *testing.T) {
+	female := map[string]bool{}
+	for _, n := range plFirstNamesFemale {
+		female[n] = true
+	}
+	f := New(5)
+	f.Locale = "pl"
+	for i := 0; i < 200; i++ {
+		first, last, _ := strings.Cut(f.Person.FullName(), " ")
+		if female[first] && strings.HasSuffix(last, "ski") || !female[first] && strings.HasSuffix(last, "ska") {
+			t.Fatalf("gender mismatch: %s %s", first, last)
+		}
+	}
+}
+
+func TestTransliterateLatin(t *testing.T) {
+	for in, want := range map[string]string{
+		"Müller": "mueller", "Schröder": "schroeder", "Weiß": "weiss",
+		"Élodie": "elodie", "Lefèvre": "lefevre", "Muñoz": "munoz",
+		"Łukasz": "lukasz", "Wiśniewska": "wisniewska", "Dąbrowski": "dabrowski",
+	} {
+		if got := transliterate(in); got != want {
+			t.Errorf("transliterate(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

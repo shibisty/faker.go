@@ -5,6 +5,7 @@ import (
 	"reflect"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // FillStruct fills dest (a pointer to a struct) with fake data based on
@@ -22,6 +23,17 @@ import (
 //	bool, uuid
 //	int:min,max, float:min,max
 //	date_past[:years], date_future[:years], birthday[:minAge,maxAge]
+//	any name added with Register or (*Faker).Register
+//
+// Nested structs, pointers and slices:
+//
+//	fill                   on a struct or *struct field: fill it recursively
+//	                       (nil pointers are allocated; self-referencing
+//	                       types stop after MaxFillDepth levels)
+//	*T fields              allocated and filled with the tag's value
+//	[]T with any tag       a slice of generated elements; fill for []Struct
+//	                       or []*Struct. The length comes from the fakesize
+//	                       tag: fakesize:"3" or fakesize:"1,5" (default 3)
 //
 // Example:
 //
@@ -39,8 +51,16 @@ func (f *Faker) FillStruct(dest any) error {
 	if v.Kind() != reflect.Ptr || v.Elem().Kind() != reflect.Struct {
 		return fmt.Errorf("faker: FillStruct expects a pointer to a struct, got %T", dest)
 	}
-	return f.fillStructValue(v.Elem())
+	return f.fillStructValue(v.Elem(), 0)
 }
+
+// MaxFillDepth limits how deep `fake:"fill"` recurses into nested structs,
+// so that self-referencing types (type Node struct{ Next *Node `fake:"fill"` })
+// terminate. Deeper fields are left untouched.
+const MaxFillDepth = 5
+
+// DefaultSliceSize is the length of a tagged slice without a fakesize tag.
+const DefaultSliceSize = 3
 
 // FillSlice fills dest (a pointer to a slice of structs) with n fake records.
 func (f *Faker) FillSlice(dest any, n int) error {
@@ -67,7 +87,7 @@ func (f *Faker) FillSlice(dest any, n int) error {
 	out := reflect.MakeSlice(sliceVal.Type(), 0, n)
 	for i := 0; i < n; i++ {
 		itemPtr := reflect.New(structType)
-		if err := f.fillStructValue(itemPtr.Elem()); err != nil {
+		if err := f.fillStructValue(itemPtr.Elem(), 0); err != nil {
 			return err
 		}
 		if isPtr {
@@ -80,7 +100,7 @@ func (f *Faker) FillSlice(dest any, n int) error {
 	return nil
 }
 
-func (f *Faker) fillStructValue(v reflect.Value) error {
+func (f *Faker) fillStructValue(v reflect.Value, depth int) error {
 	t := v.Type()
 	for i := 0; i < t.NumField(); i++ {
 		field := t.Field(i)
@@ -89,14 +109,14 @@ func (f *Faker) fillStructValue(v reflect.Value) error {
 			fv := v.Field(i)
 			switch {
 			case fv.Kind() == reflect.Struct:
-				if err := f.fillStructValue(fv); err != nil {
+				if err := f.fillStructValue(fv, depth); err != nil {
 					return err
 				}
 			case fv.Kind() == reflect.Ptr && fv.Type().Elem().Kind() == reflect.Struct:
 				// Embedded *Base: fill only an already allocated value;
 				// we must not allocate it on the user's behalf (nil may be intentional).
 				if !fv.IsNil() {
-					if err := f.fillStructValue(fv.Elem()); err != nil {
+					if err := f.fillStructValue(fv.Elem(), depth); err != nil {
 						return err
 					}
 				}
@@ -113,15 +133,110 @@ func (f *Faker) fillStructValue(v reflect.Value) error {
 			continue
 		}
 
-		value, err := f.generate(tag)
-		if err != nil {
-			return fmt.Errorf("faker: field %q (fake:%q): %w", field.Name, tag, err)
-		}
-		if err := setFieldValue(v.Field(i), value); err != nil {
+		if err := f.fillField(v.Field(i), field, tag, depth); err != nil {
 			return fmt.Errorf("faker: field %q (fake:%q): %w", field.Name, tag, err)
 		}
 	}
 	return nil
+}
+
+var timeType = reflect.TypeOf(time.Time{})
+
+// isFillable reports whether t is a struct that `fill` recurses into.
+// time.Time is a value, not a record.
+func isFillable(t reflect.Type) bool {
+	return t.Kind() == reflect.Struct && t != timeType
+}
+
+func (f *Faker) fillField(fv reflect.Value, field reflect.StructField, tag string, depth int) error {
+	t := fv.Type()
+	switch {
+	case t.Kind() == reflect.Slice && t.Elem().Kind() != reflect.Uint8:
+		n, err := sliceSize(field.Tag.Get("fakesize"), f)
+		if err != nil {
+			return err
+		}
+		if tag == "fill" && depth >= MaxFillDepth {
+			return nil
+		}
+		out := reflect.MakeSlice(t, n, n)
+		for i := 0; i < n; i++ {
+			if err := f.fillValue(out.Index(i), tag, depth); err != nil {
+				return fmt.Errorf("element %d: %w", i, err)
+			}
+		}
+		fv.Set(out)
+		return nil
+	case t.Kind() == reflect.Array:
+		for i := 0; i < fv.Len(); i++ {
+			if err := f.fillValue(fv.Index(i), tag, depth); err != nil {
+				return fmt.Errorf("element %d: %w", i, err)
+			}
+		}
+		return nil
+	}
+	return f.fillValue(fv, tag, depth)
+}
+
+// fillValue sets one value (a field or a slice element) from tag; pointers
+// are allocated, "fill" recurses into structs.
+func (f *Faker) fillValue(fv reflect.Value, tag string, depth int) error {
+	t := fv.Type()
+	if tag == "fill" {
+		switch {
+		case isFillable(t):
+			if depth >= MaxFillDepth {
+				return nil
+			}
+			return f.fillStructValue(fv, depth+1)
+		case t.Kind() == reflect.Ptr && isFillable(t.Elem()):
+			if depth >= MaxFillDepth {
+				return nil
+			}
+			if fv.IsNil() {
+				fv.Set(reflect.New(t.Elem()))
+			}
+			return f.fillStructValue(fv.Elem(), depth+1)
+		}
+		return fmt.Errorf("fill needs a struct, a pointer to a struct or a slice of them, got %s", t)
+	}
+	if t.Kind() == reflect.Ptr {
+		value, err := f.generate(tag)
+		if err != nil {
+			return err
+		}
+		elem := reflect.New(t.Elem())
+		if err := setFieldValue(elem.Elem(), value); err != nil {
+			return err
+		}
+		fv.Set(elem)
+		return nil
+	}
+	value, err := f.generate(tag)
+	if err != nil {
+		return err
+	}
+	return setFieldValue(fv, value)
+}
+
+// sliceSize parses a fakesize tag: "", "N" or "min,max".
+func sliceSize(s string, f *Faker) (int, error) {
+	if s == "" {
+		return DefaultSliceSize, nil
+	}
+	lo, hi, isRange := strings.Cut(s, ",")
+	min, err := strconv.Atoi(strings.TrimSpace(lo))
+	if err != nil || min < 0 {
+		return 0, fmt.Errorf("invalid fakesize %q", s)
+	}
+	if !isRange {
+		return min, nil
+	}
+	max, err := strconv.Atoi(strings.TrimSpace(hi))
+	if err != nil || max < min {
+		return 0, fmt.Errorf("invalid fakesize %q", s)
+	}
+	return f.IntRange(min, max), nil
 }
 
 // generate parses a tag of the form "generator" or "generator:arg1,arg2" and
@@ -213,6 +328,9 @@ func (f *Faker) generate(tag string) (any, error) {
 	case "birthday":
 		return f.Date.Birthday(intArg(0, 18), intArg(1, 65)), nil
 	default:
+		if g, ok := f.lookupGenerator(name); ok {
+			return g(f, args)
+		}
 		return nil, fmt.Errorf("unknown generator %q", name)
 	}
 }
@@ -221,9 +339,17 @@ func setFieldValue(field reflect.Value, value any) error {
 	if !field.CanSet() {
 		return nil
 	}
+	if value == nil {
+		return fmt.Errorf("generator returned nil")
+	}
 	rv := reflect.ValueOf(value)
 	if rv.Type().AssignableTo(field.Type()) {
 		field.Set(rv)
+		return nil
+	}
+	// Named types of the same kind: type Status string, type Score float64.
+	if rv.Kind() == field.Kind() && rv.Type().ConvertibleTo(field.Type()) {
+		field.Set(rv.Convert(field.Type()))
 		return nil
 	}
 
@@ -239,6 +365,22 @@ func setFieldValue(field reflect.Value, value any) error {
 		default:
 			return fmt.Errorf("cannot convert %T to %s", value, field.Kind())
 		}
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		var n int64
+		switch x := value.(type) {
+		case int:
+			n = int64(x)
+		case int64:
+			n = x
+		case float64:
+			n = int64(x)
+		default:
+			return fmt.Errorf("cannot convert %T to %s", value, field.Kind())
+		}
+		if n < 0 {
+			return fmt.Errorf("negative value %d for %s", n, field.Kind())
+		}
+		field.SetUint(uint64(n))
 	case reflect.Float32, reflect.Float64:
 		switch n := value.(type) {
 		case float64:

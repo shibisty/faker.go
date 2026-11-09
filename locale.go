@@ -57,6 +57,56 @@ var locales = map[string]*localeData{
 	},
 }
 
+func init() {
+	digits := func(f *Faker, n int) string {
+		b := make([]byte, n)
+		for i := range b {
+			b[i] = byte('0' + f.IntRange(0, 9))
+		}
+		return string(b)
+	}
+	locales["de"] = &localeData{
+		firstMale: deFirstNamesMale, firstFemale: deFirstNamesFemale,
+		lastMale: deLastNames, lastFemale: deLastNames,
+		cities: deCities, streets: deStreets,
+		street: func(f *Faker, s []string) string { return fmt.Sprintf("%s %d", PickOne(f, s), f.IntRange(1, 200)) },
+		phone: func(f *Faker) string {
+			return fmt.Sprintf("+49 15%d %s", f.IntRange(1, 9), digits(f, 8))
+		},
+		zip: func(f *Faker) string { return fmt.Sprintf("%05d", f.IntRange(1067, 99998)) },
+	}
+	locales["fr"] = &localeData{
+		firstMale: frFirstNamesMale, firstFemale: frFirstNamesFemale,
+		lastMale: frLastNames, lastFemale: frLastNames,
+		cities: frCities, streets: frStreets,
+		street: func(f *Faker, s []string) string { return fmt.Sprintf("%d %s", f.IntRange(1, 150), PickOne(f, s)) },
+		phone: func(f *Faker) string {
+			return fmt.Sprintf("+33 %d %02d %02d %02d %02d", f.IntRange(6, 7), f.IntRange(0, 99), f.IntRange(0, 99), f.IntRange(0, 99), f.IntRange(0, 99))
+		},
+		zip: func(f *Faker) string { return fmt.Sprintf("%05d", f.IntRange(1000, 95999)) },
+	}
+	locales["es"] = &localeData{
+		firstMale: esFirstNamesMale, firstFemale: esFirstNamesFemale,
+		lastMale: esLastNames, lastFemale: esLastNames,
+		cities: esCities, streets: esStreets,
+		street: func(f *Faker, s []string) string { return fmt.Sprintf("%s, %d", PickOne(f, s), f.IntRange(1, 150)) },
+		phone: func(f *Faker) string {
+			return fmt.Sprintf("+34 6%02d %03d %03d", f.IntRange(0, 99), f.IntRange(0, 999), f.IntRange(0, 999))
+		},
+		zip: func(f *Faker) string { return fmt.Sprintf("%05d", f.IntRange(1001, 52999)) },
+	}
+	locales["pl"] = &localeData{
+		firstMale: plFirstNamesMale, firstFemale: plFirstNamesFemale,
+		lastMale: plLastNamesMale, lastFemale: plLastNamesFemale, genderedLast: true,
+		cities: plCities, streets: plStreets,
+		street: func(f *Faker, s []string) string { return fmt.Sprintf("%s %d", PickOne(f, s), f.IntRange(1, 150)) },
+		phone: func(f *Faker) string {
+			return fmt.Sprintf("+48 %d%02d %03d %03d", f.IntRange(5, 8), f.IntRange(0, 99), f.IntRange(0, 999), f.IntRange(0, 999))
+		},
+		zip: func(f *Faker) string { return fmt.Sprintf("%02d-%03d", f.IntRange(0, 99), f.IntRange(0, 999)) },
+	}
+}
+
 // uaMobileCodes are the mobile operator codes of Ukraine.
 var uaMobileCodes = []int{50, 63, 66, 67, 68, 73, 93, 95, 96, 97, 98, 99}
 
@@ -64,7 +114,7 @@ var uaMobileCodes = []int{50, 63, 66, 67, 68, 73, 93, 95, 96, 97, 98, 99}
 var localeAliases = map[string]string{"uk": "ua"}
 
 // Locales returns the list of supported locale codes.
-func Locales() []string { return []string{"en", "ru", "ua"} }
+func Locales() []string { return []string{"en", "ru", "ua", "de", "fr", "es", "pl"} }
 
 // loc returns the data for the current locale; an unknown locale falls back to en.
 func (f *Faker) loc() *localeData {

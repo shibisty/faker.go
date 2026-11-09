@@ -111,7 +111,7 @@ func TestFillStructTypeConversions(t *testing.T) {
 			X bool `fake:"email"`
 		}{}, "expected bool"},
 		{"unsupported type", &struct {
-			X []string `fake:"email"`
+			X map[string]string `fake:"email"`
 		}{}, "not supported"},
 		{"bool into int", &struct {
 			X int `fake:"bool"`
