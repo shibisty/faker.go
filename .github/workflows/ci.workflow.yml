@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-24.04, windows-latest, macos-latest]
         go: ["1.22", "stable"] # minimum supported and latest (ADR-0007)
         exclude:
           # Go 1.22 links binaries without LC_UUID, and dyld on current macOS runners refuses
@@ -28,8 +28,8 @@ jobs:
           - os: macos-latest
             go: "1.22"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5 # gtr-manager itself needs the latest Go
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6 # gtr-manager itself needs the latest Go
         with:
           go-version: stable
           cache: false
@@ -42,7 +42,7 @@ jobs:
           git clone --depth 1 https://github.com/shibisty/gtr-manager "$RUNNER_TEMP/gtr-manager"
           (cd "$RUNNER_TEMP/gtr-manager" && go build -o "$RUNNER_TEMP/gtr-bin/gtr$(go env GOEXE)" ./cmd/gtr-manager)
           echo "$RUNNER_TEMP/gtr-bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: ${{ matrix.go }}
       - name: gtr install
@@ -50,7 +50,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: gtr install # generates go.mod; switch to `gtr ci` once gtr.lock is committed
       - name: gofmt
-        if: matrix.os == 'ubuntu-latest'
+        if: matrix.os == 'ubuntu-24.04'
         run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
       - name: vet
         run: go vet ./...
@@ -65,15 +65,15 @@ jobs:
           awk -v t="$total" 'BEGIN { exit (t >= 85) ? 0 : 1 }'
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env: # dependencies come from gtr_modules, never from the network (ADR-0001)
       GOPROXY: "off"
       GOWORK: "off"
       GOFLAGS: -mod=mod
       GTR_GOPROXY: https://proxy.golang.org
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5 # gtr-manager itself needs the latest Go
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6 # gtr-manager itself needs the latest Go
         with:
           go-version: stable
           cache: false
@@ -86,7 +86,7 @@ jobs:
           git clone --depth 1 https://github.com/shibisty/gtr-manager "$RUNNER_TEMP/gtr-manager"
           (cd "$RUNNER_TEMP/gtr-manager" && go build -o "$RUNNER_TEMP/gtr-bin/gtr$(go env GOEXE)" ./cmd/gtr-manager)
           echo "$RUNNER_TEMP/gtr-bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           # staticcheck reads the compiler's export data; a release that does not know the
           # newest Go fails with "export data version N is greater than maximum supported".
