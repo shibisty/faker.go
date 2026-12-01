@@ -2,6 +2,8 @@ package faker
 
 import (
 	"fmt"
+	"math"
+	"math/big"
 	"reflect"
 	"strconv"
 	"strings"
@@ -24,6 +26,18 @@ import (
 //	int:min,max, float:min,max
 //	date_past[:years], date_future[:years], birthday[:minAge,maxAge]
 //	any name added with Register or (*Faker).Register
+//
+// Every faker.js method is available by its faker.js name, with arguments
+// as positional values or key=value options (see Methods):
+//
+//	vehicle.vin, number.int:100, finance.iban:countryCode=DE,formatted=true
+//	string.alpha:length.min=3,length.max=8,casing=upper
+//	{{person.firstName}} {{person.lastName}}   (a helpers.fake template)
+//
+// Values are converted to the field type: numbers to any numeric or string
+// field, numeric strings ("617.87" from finance.amount) to numeric fields,
+// dates to time.Time or an ISO 8601 string, and list results (color.hsl) to
+// slice fields.
 //
 // Nested structs, pointers and slices:
 //
@@ -152,6 +166,28 @@ func (f *Faker) fillField(fv reflect.Value, field reflect.StructField, tag strin
 	t := fv.Type()
 	switch {
 	case t.Kind() == reflect.Slice && t.Elem().Kind() != reflect.Uint8:
+		if field.Tag.Get("fakesize") == "" && isMethodTag(tag) {
+			// A method that returns a list (color.hsl, date.betweens, ...)
+			// fills the whole slice; other values become its first element.
+			value, err := f.generate(tag)
+			if err != nil {
+				return err
+			}
+			if k := reflect.ValueOf(value).Kind(); k == reflect.Slice || k == reflect.Array {
+				return setFieldValue(fv, value)
+			}
+			out := reflect.MakeSlice(t, DefaultSliceSize, DefaultSliceSize)
+			if err := setElem(out.Index(0), value); err != nil {
+				return fmt.Errorf("element 0: %w", err)
+			}
+			for i := 1; i < DefaultSliceSize; i++ {
+				if err := f.fillValue(out.Index(i), tag, depth); err != nil {
+					return fmt.Errorf("element %d: %w", i, err)
+				}
+			}
+			fv.Set(out)
+			return nil
+		}
 		n, err := sliceSize(field.Tag.Get("fakesize"), f)
 		if err != nil {
 			return err
@@ -168,7 +204,21 @@ func (f *Faker) fillField(fv reflect.Value, field reflect.StructField, tag strin
 		fv.Set(out)
 		return nil
 	case t.Kind() == reflect.Array:
-		for i := 0; i < fv.Len(); i++ {
+		start := 0
+		if isMethodTag(tag) && fv.Len() > 0 {
+			value, err := f.generate(tag)
+			if err != nil {
+				return err
+			}
+			if k := reflect.ValueOf(value).Kind(); k == reflect.Slice || k == reflect.Array {
+				return setFieldValue(fv, value)
+			}
+			if err := setElem(fv.Index(0), value); err != nil {
+				return fmt.Errorf("element 0: %w", err)
+			}
+			start = 1
+		}
+		for i := start; i < fv.Len(); i++ {
 			if err := f.fillValue(fv.Index(i), tag, depth); err != nil {
 				return fmt.Errorf("element %d: %w", i, err)
 			}
@@ -205,6 +255,10 @@ func (f *Faker) fillValue(fv reflect.Value, tag string, depth int) error {
 		if err != nil {
 			return err
 		}
+		if value != nil && reflect.TypeOf(value).AssignableTo(t) {
+			fv.Set(reflect.ValueOf(value)) // *big.Int into a *big.Int field
+			return nil
+		}
 		elem := reflect.New(t.Elem())
 		if err := setFieldValue(elem.Elem(), value); err != nil {
 			return err
@@ -217,6 +271,25 @@ func (f *Faker) fillValue(fv reflect.Value, tag string, depth int) error {
 		return err
 	}
 	return setFieldValue(fv, value)
+}
+
+// isMethodTag reports whether tag names a faker.js method or is a template.
+func isMethodTag(tag string) bool {
+	name, _, _ := strings.Cut(tag, ":")
+	return strings.Contains(name, ".") || strings.Contains(tag, "{{")
+}
+
+// setElem sets a slice element, allocating pointer elements.
+func setElem(v reflect.Value, value any) error {
+	if v.Kind() == reflect.Ptr {
+		elem := reflect.New(v.Type().Elem())
+		if err := setFieldValue(elem.Elem(), value); err != nil {
+			return err
+		}
+		v.Set(elem)
+		return nil
+	}
+	return setFieldValue(v, value)
 }
 
 // sliceSize parses a fakesize tag: "", "N" or "min,max".
@@ -241,8 +314,15 @@ func sliceSize(s string, f *Faker) (int, error) {
 
 // generate parses a tag of the form "generator" or "generator:arg1,arg2" and
 // returns the raw generated value (string/int/float64/bool/time.Time).
-func (f *Faker) generate(tag string) (any, error) {
+func (f *Faker) generate(tag string) (value any, err error) {
+	defer catch(&err) // generators panic with *Error on invalid arguments
+	if strings.Contains(tag, "{{") {
+		return f.Helpers.Fake(tag), nil
+	}
 	name, argsStr, _ := strings.Cut(tag, ":")
+	if strings.Contains(name, ".") {
+		return f.generateMethod(name, argsStr)
+	}
 	var args []string
 	if argsStr != "" {
 		args = strings.Split(argsStr, ",")
@@ -276,9 +356,9 @@ func (f *Faker) generate(tag string) (any, error) {
 	case "full_name":
 		return f.Person.FullName(), nil
 	case "username":
-		return f.Person.Username(), nil
+		return f.Internet.Username(), nil
 	case "phone":
-		return f.Person.Phone(), nil
+		return f.Phone.Number(), nil
 	case "email":
 		return f.Internet.Email(), nil
 	case "url":
@@ -286,33 +366,33 @@ func (f *Faker) generate(tag string) (any, error) {
 	case "ipv4":
 		return f.Internet.IPv4(), nil
 	case "password":
-		return f.Internet.Password(intArg(0, 12)), nil
+		return f.Internet.Password(PasswordOptions{Length: intArg(0, 12)}), nil
 	case "city":
-		return f.Address.City(), nil
+		return f.Location.City(), nil
 	case "street":
-		return f.Address.Street(), nil
+		return f.Location.StreetAddress(), nil
 	case "country":
-		return f.Address.Country(), nil
+		return f.Location.Country(), nil
 	case "zip_code":
-		return f.Address.ZipCode(), nil
+		return f.Location.ZipCode(), nil
 	case "address":
 		return f.Address.FullAddress(), nil
 	case "company":
 		return f.Company.Name(), nil
 	case "job_title":
-		return f.Company.JobTitle(), nil
+		return f.Person.JobTitle(), nil
 	case "word":
 		return f.Lorem.Word(), nil
 	case "words":
-		return f.Lorem.Words(intArg(0, 5)), nil
+		return f.Lorem.Words(Exactly(intArg(0, 5))), nil
 	case "sentence":
 		return f.Lorem.Sentence(), nil
 	case "sentences":
-		return f.Lorem.Sentences(intArg(0, 3)), nil
+		return f.Lorem.Sentences(SentencesOptions{Count: Exactly(intArg(0, 3))}), nil
 	case "paragraph":
 		return f.Lorem.Paragraph(), nil
 	case "paragraphs":
-		return f.Lorem.Paragraphs(intArg(0, 2), "\n\n"), nil
+		return f.Lorem.Paragraphs(ParagraphsOptions{Count: Exactly(intArg(0, 2)), Separator: Ptr("\n\n")}), nil
 	case "bool":
 		return f.Bool(), nil
 	case "uuid":
@@ -322,11 +402,11 @@ func (f *Faker) generate(tag string) (any, error) {
 	case "float":
 		return f.FloatRange(floatArg(0, 0), floatArg(1, 100)), nil
 	case "date_past":
-		return f.Date.Past(intArg(0, 2)), nil
+		return f.Date.Past(YearRangeOptions{Years: Exactly(intArg(0, 2))}), nil
 	case "date_future":
-		return f.Date.Future(intArg(0, 2)), nil
+		return f.Date.Future(YearRangeOptions{Years: Exactly(intArg(0, 2))}), nil
 	case "birthday":
-		return f.Date.Birthday(intArg(0, 18), intArg(1, 65)), nil
+		return f.Date.Birthdate(BirthdateOptions{Mode: BirthdateAge, Min: intArg(0, 18), Max: intArg(1, 65)}), nil
 	default:
 		if g, ok := f.lookupGenerator(name); ok {
 			return g(f, args)
@@ -355,43 +435,34 @@ func setFieldValue(field reflect.Value, value any) error {
 
 	switch field.Kind() {
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		switch n := value.(type) {
-		case int:
-			field.SetInt(int64(n))
-		case int64:
-			field.SetInt(n)
-		case float64:
-			field.SetInt(int64(n))
-		default:
-			return fmt.Errorf("cannot convert %T to %s", value, field.Kind())
+		n, err := toInt64(value)
+		if err != nil {
+			return fmt.Errorf("cannot convert %T to %s: %w", value, field.Kind(), err)
 		}
+		if field.OverflowInt(n) {
+			return fmt.Errorf("value %d overflows %s", n, field.Type())
+		}
+		field.SetInt(n)
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		var n int64
-		switch x := value.(type) {
-		case int:
-			n = int64(x)
-		case int64:
-			n = x
-		case float64:
-			n = int64(x)
-		default:
-			return fmt.Errorf("cannot convert %T to %s", value, field.Kind())
+		n, err := toInt64(value)
+		if err != nil {
+			return fmt.Errorf("cannot convert %T to %s: %w", value, field.Kind(), err)
 		}
 		if n < 0 {
 			return fmt.Errorf("negative value %d for %s", n, field.Kind())
 		}
+		if field.OverflowUint(uint64(n)) {
+			return fmt.Errorf("value %d overflows %s", n, field.Type())
+		}
 		field.SetUint(uint64(n))
 	case reflect.Float32, reflect.Float64:
-		switch n := value.(type) {
-		case float64:
-			field.SetFloat(n)
-		case int:
-			field.SetFloat(float64(n))
-		default:
-			return fmt.Errorf("cannot convert %T to %s", value, field.Kind())
+		x, err := toFloat64(value)
+		if err != nil {
+			return fmt.Errorf("cannot convert %T to %s: %w", value, field.Kind(), err)
 		}
+		field.SetFloat(x)
 	case reflect.String:
-		s, ok := value.(string)
+		s, ok := toString(value)
 		if !ok {
 			return fmt.Errorf("expected string, got %T", value)
 		}
@@ -402,8 +473,90 @@ func setFieldValue(field reflect.Value, value any) error {
 			return fmt.Errorf("expected bool, got %T", value)
 		}
 		field.SetBool(b)
+	case reflect.Slice, reflect.Array:
+		if rv.Kind() != reflect.Slice && rv.Kind() != reflect.Array {
+			return fmt.Errorf("cannot convert %T to %s", value, field.Type())
+		}
+		if field.Kind() == reflect.Array && rv.Len() != field.Len() {
+			return fmt.Errorf("cannot put %d values into %s", rv.Len(), field.Type())
+		}
+		if field.Kind() == reflect.Slice {
+			field.Set(reflect.MakeSlice(field.Type(), rv.Len(), rv.Len()))
+		}
+		for i := 0; i < rv.Len(); i++ {
+			if err := setFieldValue(field.Index(i), rv.Index(i).Interface()); err != nil {
+				return fmt.Errorf("element %d: %w", i, err)
+			}
+		}
 	default:
 		return fmt.Errorf("field type %s is not supported by FillStruct", field.Type())
 	}
 	return nil
+}
+
+func toInt64(v any) (int64, error) {
+	switch x := v.(type) {
+	case int:
+		return int64(x), nil
+	case int64:
+		return x, nil
+	case float64:
+		return int64(x), nil
+	case *big.Int:
+		if !x.IsInt64() {
+			return 0, fmt.Errorf("%s does not fit in int64", x)
+		}
+		return x.Int64(), nil
+	case string:
+		if n, err := strconv.ParseInt(x, 10, 64); err == nil {
+			return n, nil
+		}
+		f, err := strconv.ParseFloat(x, 64)
+		if err != nil || f != math.Trunc(f) {
+			return 0, fmt.Errorf("%q is not an integer", x)
+		}
+		return int64(f), nil
+	}
+	return 0, fmt.Errorf("not a number")
+}
+
+func toFloat64(v any) (float64, error) {
+	switch x := v.(type) {
+	case float64:
+		return x, nil
+	case int:
+		return float64(x), nil
+	case int64:
+		return float64(x), nil
+	case *big.Int:
+		f, _ := new(big.Float).SetInt(x).Float64()
+		return f, nil
+	case string:
+		f, err := strconv.ParseFloat(strings.ReplaceAll(x, ",", ""), 64)
+		if err != nil {
+			return 0, fmt.Errorf("%q is not a number", x)
+		}
+		return f, nil
+	}
+	return 0, fmt.Errorf("not a number")
+}
+
+// toString converts generated values for string fields: numbers as
+// JavaScript prints them, dates as ISO 8601 (Date.prototype.toISOString).
+func toString(v any) (string, bool) {
+	switch x := v.(type) {
+	case string:
+		return x, true
+	case float64:
+		return jsNumber(x), true
+	case int:
+		return strconv.Itoa(x), true
+	case int64:
+		return strconv.FormatInt(x, 10), true
+	case *big.Int:
+		return x.String(), true
+	case time.Time:
+		return x.UTC().Format("2006-01-02T15:04:05.000Z"), true
+	}
+	return "", false
 }

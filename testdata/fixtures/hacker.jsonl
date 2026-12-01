@@ -1,0 +1,18 @@
+{"module":"hacker","method":"abbreviation","seed":1211,"test":"hacker > 1211 > abbreviation","args":[],"results":["UTF8"]}
+{"module":"hacker","method":"abbreviation","seed":1337,"test":"hacker > 1337 > abbreviation","args":[],"results":["FTP"]}
+{"module":"hacker","method":"abbreviation","seed":42,"test":"hacker > 42 > abbreviation","args":[],"results":["HTTP"]}
+{"module":"hacker","method":"adjective","seed":1211,"test":"hacker > 1211 > adjective","args":[],"results":["virtual"]}
+{"module":"hacker","method":"adjective","seed":1337,"test":"hacker > 1337 > adjective","args":[],"results":["cross-platform"]}
+{"module":"hacker","method":"adjective","seed":42,"test":"hacker > 42 > adjective","args":[],"results":["haptic"]}
+{"module":"hacker","method":"ingverb","seed":1211,"test":"hacker > 1211 > ingverb","args":[],"results":["synthesizing"]}
+{"module":"hacker","method":"ingverb","seed":1337,"test":"hacker > 1337 > ingverb","args":[],"results":["connecting"]}
+{"module":"hacker","method":"ingverb","seed":42,"test":"hacker > 42 > ingverb","args":[],"results":["copying"]}
+{"module":"hacker","method":"noun","seed":1211,"test":"hacker > 1211 > noun","args":[],"results":["system"]}
+{"module":"hacker","method":"noun","seed":1337,"test":"hacker > 1337 > noun","args":[],"results":["card"]}
+{"module":"hacker","method":"noun","seed":42,"test":"hacker > 42 > noun","args":[],"results":["driver"]}
+{"module":"hacker","method":"phrase","seed":1211,"test":"hacker > 1211 > phrase","args":[],"results":["compressing the panel won't do anything, we need to program the optical SSL program!"]}
+{"module":"hacker","method":"phrase","seed":1337,"test":"hacker > 1337 > phrase","args":[],"results":["The FTP circuit is down, connect the primary feed so we can calculate the JBOD program!"]}
+{"module":"hacker","method":"phrase","seed":42,"test":"hacker > 42 > phrase","args":[],"results":["The SQL bandwidth is down, bypass the online alarm so we can quantify the CSS circuit!"]}
+{"module":"hacker","method":"verb","seed":1211,"test":"hacker > 1211 > verb","args":[],"results":["synthesize"]}
+{"module":"hacker","method":"verb","seed":1337,"test":"hacker > 1337 > verb","args":[],"results":["connect"]}
+{"module":"hacker","method":"verb","seed":42,"test":"hacker > 42 > verb","args":[],"results":["generate"]}

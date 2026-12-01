@@ -1,0 +1,69 @@
+{"module":"commerce","method":"department","seed":1211,"test":"commerce > 1211 > department","args":[],"results":["Tools"]}
+{"module":"commerce","method":"department","seed":1337,"test":"commerce > 1337 > department","args":[],"results":["Computers"]}
+{"module":"commerce","method":"department","seed":42,"test":"commerce > 42 > department","args":[],"results":["Garden"]}
+{"module":"commerce","method":"isbn","seed":1211,"test":"commerce > 1211 > isbn > noArgs","args":[],"results":["978-1-82966-736-0"]}
+{"module":"commerce","method":"isbn","seed":1211,"test":"commerce > 1211 > isbn > with space separators","args":[{"separator":" "}],"results":["978 1 82966 736 0"]}
+{"module":"commerce","method":"isbn","seed":1211,"test":"commerce > 1211 > isbn > with variant 10 and space separators","args":[{"variant":10,"separator":" "}],"results":["1 82966 736 X"]}
+{"module":"commerce","method":"isbn","seed":1211,"test":"commerce > 1211 > isbn > with variant 10","args":[10],"results":["1-82966-736-X"]}
+{"module":"commerce","method":"isbn","seed":1211,"test":"commerce > 1211 > isbn > with variant 13","args":[13],"results":["978-1-82966-736-0"]}
+{"module":"commerce","method":"isbn","seed":1337,"test":"commerce > 1337 > isbn > noArgs","args":[],"results":["978-0-12-435297-1"]}
+{"module":"commerce","method":"isbn","seed":1337,"test":"commerce > 1337 > isbn > with space separators","args":[{"separator":" "}],"results":["978 0 12 435297 1"]}
+{"module":"commerce","method":"isbn","seed":1337,"test":"commerce > 1337 > isbn > with variant 10 and space separators","args":[{"variant":10,"separator":" "}],"results":["0 12 435297 9"]}
+{"module":"commerce","method":"isbn","seed":1337,"test":"commerce > 1337 > isbn > with variant 10","args":[10],"results":["0-12-435297-9"]}
+{"module":"commerce","method":"isbn","seed":1337,"test":"commerce > 1337 > isbn > with variant 13","args":[13],"results":["978-0-12-435297-1"]}
+{"module":"commerce","method":"isbn","seed":42,"test":"commerce > 42 > isbn > noArgs","args":[],"results":["978-0-9751108-6-7"]}
+{"module":"commerce","method":"isbn","seed":42,"test":"commerce > 42 > isbn > with space separators","args":[{"separator":" "}],"results":["978 0 9751108 6 7"]}
+{"module":"commerce","method":"isbn","seed":42,"test":"commerce > 42 > isbn > with variant 10 and space separators","args":[{"variant":10,"separator":" "}],"results":["0 9751108 6 1"]}
+{"module":"commerce","method":"isbn","seed":42,"test":"commerce > 42 > isbn > with variant 10","args":[10],"results":["0-9751108-6-1"]}
+{"module":"commerce","method":"isbn","seed":42,"test":"commerce > 42 > isbn > with variant 13","args":[13],"results":["978-0-9751108-6-7"]}
+{"module":"commerce","method":"price","seed":1211,"test":"commerce > 1211 > price > noArgs","args":[],"results":["928.69"]}
+{"module":"commerce","method":"price","seed":1211,"test":"commerce > 1211 > price > with float min and float max option","args":[{"min":1,"max":1.1}],"results":["1.10"]}
+{"module":"commerce","method":"price","seed":1211,"test":"commerce > 1211 > price > with max option","args":[{"max":1337}],"results":["1241.59"]}
+{"module":"commerce","method":"price","seed":1211,"test":"commerce > 1211 > price > with min and max and decimals and symbol option","args":[{"min":50,"max":100,"dec":4,"symbol":"$"}],"results":["$96.4269"]}
+{"module":"commerce","method":"price","seed":1211,"test":"commerce > 1211 > price > with min and max and decimals option","args":[{"min":50,"max":100,"dec":4}],"results":["96.4269"]}
+{"module":"commerce","method":"price","seed":1211,"test":"commerce > 1211 > price > with min and max option","args":[{"min":50,"max":100}],"results":["96.49"]}
+{"module":"commerce","method":"price","seed":1211,"test":"commerce > 1211 > price > with min option","args":[{"min":42}],"results":["931.59"]}
+{"module":"commerce","method":"price","seed":1337,"test":"commerce > 1337 > price > noArgs","args":[],"results":["262.79"]}
+{"module":"commerce","method":"price","seed":1337,"test":"commerce > 1337 > price > with float min and float max option","args":[{"min":1,"max":1.1}],"results":["1.09"]}
+{"module":"commerce","method":"price","seed":1337,"test":"commerce > 1337 > price > with max option","args":[{"max":1337}],"results":["351.09"]}
+{"module":"commerce","method":"price","seed":1337,"test":"commerce > 1337 > price > with min and max and decimals and symbol option","args":[{"min":50,"max":100,"dec":4,"symbol":"$"}],"results":["$63.1019"]}
+{"module":"commerce","method":"price","seed":1337,"test":"commerce > 1337 > price > with min and max and decimals option","args":[{"min":50,"max":100,"dec":4}],"results":["63.1019"]}
+{"module":"commerce","method":"price","seed":1337,"test":"commerce > 1337 > price > with min and max option","args":[{"min":50,"max":100}],"results":["63.19"]}
+{"module":"commerce","method":"price","seed":1337,"test":"commerce > 1337 > price > with min option","args":[{"min":42}],"results":["293.09"]}
+{"module":"commerce","method":"price","seed":42,"test":"commerce > 42 > price > noArgs","args":[],"results":["375.15"]}
+{"module":"commerce","method":"price","seed":42,"test":"commerce > 42 > price > with float min and float max option","args":[{"min":1,"max":1.1}],"results":["1.05"]}
+{"module":"commerce","method":"price","seed":42,"test":"commerce > 42 > price > with max option","args":[{"max":1337}],"results":["501.35"]}
+{"module":"commerce","method":"price","seed":42,"test":"commerce > 42 > price > with min and max and decimals and symbol option","args":[{"min":50,"max":100,"dec":4,"symbol":"$"}],"results":["$68.7275"]}
+{"module":"commerce","method":"price","seed":42,"test":"commerce > 42 > price > with min and max and decimals option","args":[{"min":50,"max":100,"dec":4}],"results":["68.7275"]}
+{"module":"commerce","method":"price","seed":42,"test":"commerce > 42 > price > with min and max option","args":[{"min":50,"max":100}],"results":["68.75"]}
+{"module":"commerce","method":"price","seed":42,"test":"commerce > 42 > price > with min option","args":[{"min":42}],"results":["400.85"]}
+{"module":"commerce","method":"product","seed":1211,"test":"commerce > 1211 > product","args":[],"results":["Towels"]}
+{"module":"commerce","method":"product","seed":1337,"test":"commerce > 1337 > product","args":[],"results":["Chicken"]}
+{"module":"commerce","method":"product","seed":42,"test":"commerce > 42 > product","args":[],"results":["Computer"]}
+{"module":"commerce","method":"productAdjective","seed":1211,"test":"commerce > 1211 > productAdjective","args":[],"results":["Tasty"]}
+{"module":"commerce","method":"productAdjective","seed":1337,"test":"commerce > 1337 > productAdjective","args":[],"results":["Frozen"]}
+{"module":"commerce","method":"productAdjective","seed":42,"test":"commerce > 42 > productAdjective","args":[],"results":["Handcrafted"]}
+{"module":"commerce","method":"productDescription","seed":1211,"test":"commerce > 1211 > productDescription","args":[],"results":["Soft Cheese designed with Wooden for right performance"]}
+{"module":"commerce","method":"productDescription","seed":1337,"test":"commerce > 1337 > productDescription","args":[],"results":["Innovative Car featuring lawful technology and Concrete construction"]}
+{"module":"commerce","method":"productDescription","seed":42,"test":"commerce > 42 > productDescription","args":[],"results":["New salmon Pants with ergonomic design for crushing comfort"]}
+{"module":"commerce","method":"productMaterial","seed":1211,"test":"commerce > 1211 > productMaterial","args":[],"results":["Steel"]}
+{"module":"commerce","method":"productMaterial","seed":1337,"test":"commerce > 1337 > productMaterial","args":[],"results":["Ceramic"]}
+{"module":"commerce","method":"productMaterial","seed":42,"test":"commerce > 42 > productMaterial","args":[],"results":["Cotton"]}
+{"module":"commerce","method":"productName","seed":1211,"test":"commerce > 1211 > productName","args":[],"results":["Tasty Steel Cheese"]}
+{"module":"commerce","method":"productName","seed":1337,"test":"commerce > 1337 > productName","args":[],"results":["Frozen Bronze Chicken"]}
+{"module":"commerce","method":"productName","seed":42,"test":"commerce > 42 > productName","args":[],"results":["Handcrafted Wooden Sausages"]}
+{"module":"commerce","method":"upc","seed":1211,"test":"commerce > 1211 > upc > noArgs","args":[],"results":["982966736875"]}
+{"module":"commerce","method":"upc","seed":1211,"test":"commerce > 1211 > upc > with 11 digit prefix","args":[{"prefix":"01234567890"}],"results":["012345678905"]}
+{"module":"commerce","method":"upc","seed":1211,"test":"commerce > 1211 > upc > with 5 digit prefix","args":[{"prefix":"01234"}],"results":["012349829662"]}
+{"module":"commerce","method":"upc","seed":1211,"test":"commerce > 1211 > upc > with empty prefix","args":[{"prefix":""}],"results":["982966736875"]}
+{"module":"commerce","method":"upc","seed":1211,"test":"commerce > 1211 > upc > with single digit prefix","args":[{"prefix":"0"}],"results":["098296673688"]}
+{"module":"commerce","method":"upc","seed":1337,"test":"commerce > 1337 > upc > noArgs","args":[],"results":["212435297133"]}
+{"module":"commerce","method":"upc","seed":1337,"test":"commerce > 1337 > upc > with 11 digit prefix","args":[{"prefix":"01234567890"}],"results":["012345678905"]}
+{"module":"commerce","method":"upc","seed":1337,"test":"commerce > 1337 > upc > with 5 digit prefix","args":[{"prefix":"01234"}],"results":["012342124351"]}
+{"module":"commerce","method":"upc","seed":1337,"test":"commerce > 1337 > upc > with empty prefix","args":[{"prefix":""}],"results":["212435297133"]}
+{"module":"commerce","method":"upc","seed":1337,"test":"commerce > 1337 > upc > with single digit prefix","args":[{"prefix":"0"}],"results":["021243529714"]}
+{"module":"commerce","method":"upc","seed":42,"test":"commerce > 42 > upc > noArgs","args":[],"results":["397511086709"]}
+{"module":"commerce","method":"upc","seed":42,"test":"commerce > 42 > upc > with 11 digit prefix","args":[{"prefix":"01234567890"}],"results":["012345678905"]}
+{"module":"commerce","method":"upc","seed":42,"test":"commerce > 42 > upc > with 5 digit prefix","args":[{"prefix":"01234"}],"results":["012343975112"]}
+{"module":"commerce","method":"upc","seed":42,"test":"commerce > 42 > upc > with empty prefix","args":[{"prefix":""}],"results":["397511086709"]}
+{"module":"commerce","method":"upc","seed":42,"test":"commerce > 42 > upc > with single digit prefix","args":[{"prefix":"0"}],"results":["039751108673"]}

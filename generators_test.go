@@ -9,49 +9,59 @@ import (
 
 func TestLorem(t *testing.T) {
 	f := New(9)
-
-	if w := f.Lorem.Word(); !contains(loremWords, w) {
+	words := map[string]bool{}
+	for _, w := range f.defStrings("lorem", "word") {
+		words[w] = true
+	}
+	if w := f.Lorem.Word(); !words[w] {
 		t.Fatalf("Word %q is not a lorem word", w)
 	}
 
 	for _, n := range []int{-1, 0} {
-		if got := f.Lorem.Words(n); got != "" {
+		if got := f.Lorem.Words(Exactly(n)); got != "" {
 			t.Errorf("Words(%d) = %q, want empty", n, got)
 		}
-		if got := f.Lorem.Sentences(n); got != "" {
+		if got := f.Lorem.Sentences(SentencesOptions{Count: Exactly(n)}); got != "" {
 			t.Errorf("Sentences(%d) = %q, want empty", n, got)
 		}
-		if got := f.Lorem.Paragraphs(n, "\n"); got != "" {
+		if got := f.Lorem.Paragraphs(ParagraphsOptions{Count: Exactly(n)}); got != "" {
 			t.Errorf("Paragraphs(%d) = %q, want empty", n, got)
 		}
 	}
 
-	if got := len(strings.Fields(f.Lorem.Words(7))); got != 7 {
+	if got := len(strings.Fields(f.Lorem.Words(Exactly(7)))); got != 7 {
 		t.Errorf("Words(7) has %d words", got)
 	}
 
 	for i := 0; i < 50; i++ {
 		s := f.Lorem.Sentence()
 		words := strings.Fields(strings.TrimSuffix(s, "."))
-		if !strings.HasSuffix(s, ".") || len(words) < 5 || len(words) > 12 {
-			t.Fatalf("Sentence %q: want 5..12 words ending with a dot", s)
+		if !strings.HasSuffix(s, ".") || len(words) < 3 || len(words) > 10 {
+			t.Fatalf("Sentence %q: want 3..10 words ending with a dot", s)
 		}
 		if first := []rune(s)[0]; strings.ToUpper(string(first)) != string(first) {
 			t.Fatalf("Sentence %q should start with a capital letter", s)
 		}
 	}
 
-	if got := strings.Count(f.Lorem.Sentences(4), "."); got != 4 {
+	if got := strings.Count(f.Lorem.Sentences(SentencesOptions{Count: Exactly(4)}), "."); got != 4 {
 		t.Errorf("Sentences(4) has %d dots", got)
 	}
-
-	p := f.Lorem.Paragraph()
-	if n := strings.Count(p, "."); n < 3 || n > 6 {
-		t.Errorf("Paragraph has %d sentences, want 3..6", n)
+	if n := strings.Count(f.Lorem.Paragraph(), "."); n != 3 {
+		t.Errorf("Paragraph has %d sentences, want 3", n)
 	}
-
-	if got := len(strings.Split(f.Lorem.Paragraphs(3, "\n\n"), "\n\n")); got != 3 {
+	sep := "\n\n"
+	if got := len(strings.Split(f.Lorem.Paragraphs(ParagraphsOptions{Count: Exactly(3), Separator: &sep}), sep)); got != 3 {
 		t.Errorf("Paragraphs(3) has %d paragraphs", got)
+	}
+	if got := strings.Count(f.Lorem.Lines(Exactly(4)), "\n"); got != 3 {
+		t.Errorf("Lines(4) has %d newlines", got)
+	}
+	if s := f.Lorem.Slug(); strings.Count(s, "-") != 2 {
+		t.Errorf("Slug %q", s)
+	}
+	if f.Lorem.Text() == "" {
+		t.Error("Text")
 	}
 }
 
@@ -62,23 +72,21 @@ func TestDate(t *testing.T) {
 	end := start.Add(48 * time.Hour)
 	for i := 0; i < 100; i++ {
 		d := f.Date.Between(start, end)
-		if d.Before(start) || !d.Before(end) {
-			t.Fatalf("Between returned %v outside [%v, %v)", d, start, end)
+		if d.Before(start) || d.After(end) {
+			t.Fatalf("Between returned %v outside [%v, %v]", d, start, end)
 		}
 	}
-	if got := f.Date.Between(end, start); !got.Equal(end) {
-		t.Errorf("Between(end, start) = %v, want start argument %v", got, end)
-	}
+	expectPanic(t, "Between(end, start)", func() { f.Date.Between(end, start) })
 	if got := f.Date.Between(start, start); !got.Equal(start) {
 		t.Errorf("Between(x, x) = %v, want %v", got, start)
 	}
 
 	now := time.Now()
 	for i := 0; i < 100; i++ {
-		if d := f.Date.Past(2); d.After(time.Now()) || d.Before(now.AddDate(-2, 0, -1)) {
+		if d := f.Date.Past(YearRangeOptions{Years: Exactly(2)}); d.After(time.Now()) || d.Before(now.AddDate(-2, 0, -1)) {
 			t.Fatalf("Past(2) = %v", d)
 		}
-		if d := f.Date.Future(2); d.Before(now) || d.After(time.Now().AddDate(2, 0, 1)) {
+		if d := f.Date.Future(YearRangeOptions{Years: Exactly(2)}); d.Before(now) || d.After(time.Now().AddDate(2, 0, 1)) {
 			t.Fatalf("Future(2) = %v", d)
 		}
 		b := f.Date.Birthday(18, 30)
@@ -144,7 +152,8 @@ func TestUUIDUniqueAndVariant(t *testing.T) {
 func TestPickOneEmptyPanics(t *testing.T) {
 	defer func() {
 		r := recover()
-		if r == nil || !strings.Contains(r.(string), "empty slice") {
+		e, ok := r.(*Error)
+		if !ok || !strings.Contains(e.Error(), "empty dataset") {
 			t.Fatalf("PickOne on empty slice should panic with a clear message, got %v", r)
 		}
 	}()

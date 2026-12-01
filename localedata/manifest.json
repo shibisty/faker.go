@@ -1,0 +1,712 @@
+[
+ {
+  "code": "af_ZA",
+  "chain": [
+   "af_ZA",
+   "en",
+   "base"
+  ],
+  "title": "Afrikaans (South Africa)"
+ },
+ {
+  "code": "ar",
+  "chain": [
+   "ar",
+   "en",
+   "base"
+  ],
+  "title": "Arabic"
+ },
+ {
+  "code": "az",
+  "chain": [
+   "az",
+   "en",
+   "base"
+  ],
+  "title": "Azerbaijani"
+ },
+ {
+  "code": "base",
+  "chain": [
+   "base"
+  ],
+  "title": "Base"
+ },
+ {
+  "code": "bn_BD",
+  "chain": [
+   "bn_BD",
+   "en",
+   "base"
+  ],
+  "title": "Bengali (Bangladesh)"
+ },
+ {
+  "code": "cs_CZ",
+  "chain": [
+   "cs_CZ",
+   "en",
+   "base"
+  ],
+  "title": "Czech (Czechia)"
+ },
+ {
+  "code": "cy",
+  "chain": [
+   "cy",
+   "en",
+   "base"
+  ],
+  "title": "Welsh"
+ },
+ {
+  "code": "da",
+  "chain": [
+   "da",
+   "en",
+   "base"
+  ],
+  "title": "Danish"
+ },
+ {
+  "code": "de",
+  "chain": [
+   "de",
+   "en",
+   "base"
+  ],
+  "title": "German"
+ },
+ {
+  "code": "de_AT",
+  "chain": [
+   "de_AT",
+   "de",
+   "en",
+   "base"
+  ],
+  "title": "German (Austria)"
+ },
+ {
+  "code": "de_CH",
+  "chain": [
+   "de_CH",
+   "de",
+   "en",
+   "base"
+  ],
+  "title": "German (Switzerland)"
+ },
+ {
+  "code": "dv",
+  "chain": [
+   "dv",
+   "en",
+   "base"
+  ],
+  "title": "Maldivian"
+ },
+ {
+  "code": "el",
+  "chain": [
+   "el",
+   "en",
+   "base"
+  ],
+  "title": "Greek"
+ },
+ {
+  "code": "en",
+  "chain": [
+   "en",
+   "base"
+  ],
+  "title": "English"
+ },
+ {
+  "code": "en_AU",
+  "chain": [
+   "en_AU",
+   "en",
+   "base"
+  ],
+  "title": "English (Australia)"
+ },
+ {
+  "code": "en_AU_ocker",
+  "chain": [
+   "en_AU_ocker",
+   "en_AU",
+   "en",
+   "base"
+  ],
+  "title": "English (Australia Ocker)"
+ },
+ {
+  "code": "en_BORK",
+  "chain": [
+   "en_BORK",
+   "en",
+   "base"
+  ],
+  "title": "English (Bork)"
+ },
+ {
+  "code": "en_CA",
+  "chain": [
+   "en_CA",
+   "en",
+   "base"
+  ],
+  "title": "English (Canada)"
+ },
+ {
+  "code": "en_GB",
+  "chain": [
+   "en_GB",
+   "en",
+   "base"
+  ],
+  "title": "English (Great Britain)"
+ },
+ {
+  "code": "en_GH",
+  "chain": [
+   "en_GH",
+   "en",
+   "base"
+  ],
+  "title": "English (Ghana)"
+ },
+ {
+  "code": "en_HK",
+  "chain": [
+   "en_HK",
+   "en",
+   "base"
+  ],
+  "title": "English (Hong Kong)"
+ },
+ {
+  "code": "en_IE",
+  "chain": [
+   "en_IE",
+   "en",
+   "base"
+  ],
+  "title": "English (Ireland)"
+ },
+ {
+  "code": "en_IN",
+  "chain": [
+   "en_IN",
+   "en",
+   "base"
+  ],
+  "title": "English (India)"
+ },
+ {
+  "code": "en_NG",
+  "chain": [
+   "en_NG",
+   "en",
+   "base"
+  ],
+  "title": "English (Nigeria)"
+ },
+ {
+  "code": "en_NP",
+  "chain": [
+   "en_NP",
+   "en",
+   "base"
+  ],
+  "title": "English (Nepal)"
+ },
+ {
+  "code": "en_US",
+  "chain": [
+   "en_US",
+   "en",
+   "base"
+  ],
+  "title": "English (United States)"
+ },
+ {
+  "code": "en_ZA",
+  "chain": [
+   "en_ZA",
+   "en",
+   "base"
+  ],
+  "title": "English (South Africa)"
+ },
+ {
+  "code": "eo",
+  "chain": [
+   "eo",
+   "en",
+   "base"
+  ],
+  "title": "Esperanto"
+ },
+ {
+  "code": "es",
+  "chain": [
+   "es",
+   "en",
+   "base"
+  ],
+  "title": "Spanish"
+ },
+ {
+  "code": "es_MX",
+  "chain": [
+   "es_MX",
+   "es",
+   "en",
+   "base"
+  ],
+  "title": "Spanish (Mexico)"
+ },
+ {
+  "code": "fa",
+  "chain": [
+   "fa",
+   "en",
+   "base"
+  ],
+  "title": "Farsi/Persian"
+ },
+ {
+  "code": "fi",
+  "chain": [
+   "fi",
+   "en",
+   "base"
+  ],
+  "title": "Finnish"
+ },
+ {
+  "code": "fr",
+  "chain": [
+   "fr",
+   "en",
+   "base"
+  ],
+  "title": "French"
+ },
+ {
+  "code": "fr_BE",
+  "chain": [
+   "fr_BE",
+   "fr",
+   "en",
+   "base"
+  ],
+  "title": "French (Belgium)"
+ },
+ {
+  "code": "fr_CA",
+  "chain": [
+   "fr_CA",
+   "fr",
+   "en",
+   "base"
+  ],
+  "title": "French (Canada)"
+ },
+ {
+  "code": "fr_CH",
+  "chain": [
+   "fr_CH",
+   "fr",
+   "en",
+   "base"
+  ],
+  "title": "French (Switzerland)"
+ },
+ {
+  "code": "fr_LU",
+  "chain": [
+   "fr_LU",
+   "fr",
+   "en",
+   "base"
+  ],
+  "title": "French (Luxembourg)"
+ },
+ {
+  "code": "fr_SN",
+  "chain": [
+   "fr_SN",
+   "fr",
+   "en",
+   "base"
+  ],
+  "title": "French (Senegal)"
+ },
+ {
+  "code": "he",
+  "chain": [
+   "he",
+   "en",
+   "base"
+  ],
+  "title": "Hebrew"
+ },
+ {
+  "code": "hr",
+  "chain": [
+   "hr",
+   "en",
+   "base"
+  ],
+  "title": "Croatian"
+ },
+ {
+  "code": "hu",
+  "chain": [
+   "hu",
+   "en",
+   "base"
+  ],
+  "title": "Hungarian"
+ },
+ {
+  "code": "hy",
+  "chain": [
+   "hy",
+   "en",
+   "base"
+  ],
+  "title": "Armenian"
+ },
+ {
+  "code": "id_ID",
+  "chain": [
+   "id_ID",
+   "en",
+   "base"
+  ],
+  "title": "Indonesian (Indonesia)"
+ },
+ {
+  "code": "is_IS",
+  "chain": [
+   "is_IS",
+   "en",
+   "base"
+  ],
+  "title": "Icelandic (Iceland)"
+ },
+ {
+  "code": "it",
+  "chain": [
+   "it",
+   "en",
+   "base"
+  ],
+  "title": "Italian"
+ },
+ {
+  "code": "ja",
+  "chain": [
+   "ja",
+   "en",
+   "base"
+  ],
+  "title": "Japanese"
+ },
+ {
+  "code": "ka_GE",
+  "chain": [
+   "ka_GE",
+   "en",
+   "base"
+  ],
+  "title": "Georgian (Georgia)"
+ },
+ {
+  "code": "ko",
+  "chain": [
+   "ko",
+   "en",
+   "base"
+  ],
+  "title": "Korean"
+ },
+ {
+  "code": "ku_ckb",
+  "chain": [
+   "ku_ckb",
+   "en",
+   "base"
+  ],
+  "title": "Kurdish (Sorani)"
+ },
+ {
+  "code": "ku_kmr_latin",
+  "chain": [
+   "ku_kmr_latin",
+   "en",
+   "base"
+  ],
+  "title": "Kurdish (Kurmanji, Latin)"
+ },
+ {
+  "code": "lv",
+  "chain": [
+   "lv",
+   "en",
+   "base"
+  ],
+  "title": "Latvian"
+ },
+ {
+  "code": "mk",
+  "chain": [
+   "mk",
+   "en",
+   "base"
+  ],
+  "title": "Macedonian"
+ },
+ {
+  "code": "mn_MN_cyrl",
+  "chain": [
+   "mn_MN_cyrl",
+   "en",
+   "base"
+  ],
+  "title": "Mongolian (Mongolia, Cyrillic)"
+ },
+ {
+  "code": "nb_NO",
+  "chain": [
+   "nb_NO",
+   "en",
+   "base"
+  ],
+  "title": "Norwegian (Norway)"
+ },
+ {
+  "code": "ne",
+  "chain": [
+   "ne",
+   "en",
+   "base"
+  ],
+  "title": "Nepali"
+ },
+ {
+  "code": "nl",
+  "chain": [
+   "nl",
+   "en",
+   "base"
+  ],
+  "title": "Dutch"
+ },
+ {
+  "code": "nl_BE",
+  "chain": [
+   "nl_BE",
+   "nl",
+   "en",
+   "base"
+  ],
+  "title": "Dutch (Belgium)"
+ },
+ {
+  "code": "pl",
+  "chain": [
+   "pl",
+   "en",
+   "base"
+  ],
+  "title": "Polish"
+ },
+ {
+  "code": "pt_BR",
+  "chain": [
+   "pt_BR",
+   "en",
+   "base"
+  ],
+  "title": "Portuguese (Brazil)"
+ },
+ {
+  "code": "pt_PT",
+  "chain": [
+   "pt_PT",
+   "en",
+   "base"
+  ],
+  "title": "Portuguese (Portugal)"
+ },
+ {
+  "code": "ro",
+  "chain": [
+   "ro",
+   "en",
+   "base"
+  ],
+  "title": "Romanian"
+ },
+ {
+  "code": "ro_MD",
+  "chain": [
+   "ro_MD",
+   "ro",
+   "en",
+   "base"
+  ],
+  "title": "Romanian (Moldova)"
+ },
+ {
+  "code": "ru",
+  "chain": [
+   "ru",
+   "en",
+   "base"
+  ],
+  "title": "Russian"
+ },
+ {
+  "code": "sk",
+  "chain": [
+   "sk",
+   "en",
+   "base"
+  ],
+  "title": "Slovak"
+ },
+ {
+  "code": "sl_SI",
+  "chain": [
+   "sl_SI",
+   "en",
+   "base"
+  ],
+  "title": "Slovenian (Slovenia)"
+ },
+ {
+  "code": "sr_RS_latin",
+  "chain": [
+   "sr_RS_latin",
+   "en",
+   "base"
+  ],
+  "title": "Serbian (Serbia, Latin)"
+ },
+ {
+  "code": "sv",
+  "chain": [
+   "sv",
+   "en",
+   "base"
+  ],
+  "title": "Swedish"
+ },
+ {
+  "code": "ta_IN",
+  "chain": [
+   "ta_IN",
+   "en",
+   "base"
+  ],
+  "title": "Tamil (India)"
+ },
+ {
+  "code": "th",
+  "chain": [
+   "th",
+   "en",
+   "base"
+  ],
+  "title": "Thai"
+ },
+ {
+  "code": "tr",
+  "chain": [
+   "tr",
+   "en",
+   "base"
+  ],
+  "title": "Turkish"
+ },
+ {
+  "code": "uk",
+  "chain": [
+   "uk",
+   "en",
+   "base"
+  ],
+  "title": "Ukrainian"
+ },
+ {
+  "code": "ur",
+  "chain": [
+   "ur",
+   "en",
+   "base"
+  ],
+  "title": "Urdu"
+ },
+ {
+  "code": "uz_UZ_latin",
+  "chain": [
+   "uz_UZ_latin",
+   "en",
+   "base"
+  ],
+  "title": "Uzbek (Uzbekistan, Latin)"
+ },
+ {
+  "code": "vi",
+  "chain": [
+   "vi",
+   "en",
+   "base"
+  ],
+  "title": "Vietnamese"
+ },
+ {
+  "code": "yo_NG",
+  "chain": [
+   "yo_NG",
+   "en",
+   "base"
+  ],
+  "title": "Yoruba (Nigeria)"
+ },
+ {
+  "code": "zh_CN",
+  "chain": [
+   "zh_CN",
+   "en",
+   "base"
+  ],
+  "title": "Chinese (China)"
+ },
+ {
+  "code": "zh_TW",
+  "chain": [
+   "zh_TW",
+   "en",
+   "base"
+  ],
+  "title": "Chinese (Taiwan)"
+ },
+ {
+  "code": "zu_ZA",
+  "chain": [
+   "zu_ZA",
+   "en",
+   "base"
+  ],
+  "title": "Zulu (South Africa)"
+ }
+]

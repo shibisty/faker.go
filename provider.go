@@ -42,6 +42,8 @@ func checkGeneratorName(name string, g Generator) error {
 		return fmt.Errorf("faker: Register(%q): invalid name (must be non-empty, without ':', ',' or spaces)", name)
 	case builtinNames[name]:
 		return fmt.Errorf("faker: Register(%q): built-in generators cannot be overridden", name)
+	case strings.Contains(name, "."):
+		return fmt.Errorf("faker: Register(%q): names with a dot are reserved for faker.js methods", name)
 	}
 	return nil
 }

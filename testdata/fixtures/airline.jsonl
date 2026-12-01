@@ -1,0 +1,54 @@
+{"module":"airline","method":"aircraftType","seed":1211,"test":"airline > 1211 > aircraftType","args":[],"results":["widebody"]}
+{"module":"airline","method":"aircraftType","seed":1337,"test":"airline > 1337 > aircraftType","args":[],"results":["narrowbody"]}
+{"module":"airline","method":"aircraftType","seed":42,"test":"airline > 42 > aircraftType","args":[],"results":["regional"]}
+{"module":"airline","method":"airline","seed":1211,"test":"airline > 1211 > airline","args":[],"results":[{"name":"VietJet Air","iataCode":"VJ"}]}
+{"module":"airline","method":"airline","seed":1337,"test":"airline > 1337 > airline","args":[],"results":[{"name":"Cebu Pacific Air","iataCode":"5J"}]}
+{"module":"airline","method":"airline","seed":42,"test":"airline > 42 > airline","args":[],"results":[{"name":"Etihad Airways","iataCode":"EY"}]}
+{"module":"airline","method":"airplane","seed":1211,"test":"airline > 1211 > airplane","args":[],"results":[{"name":"McDonnell Douglas MD81","iataTypeCode":"M81"}]}
+{"module":"airline","method":"airplane","seed":1337,"test":"airline > 1337 > airplane","args":[],"results":[{"name":"Boeing 717","iataTypeCode":"717"}]}
+{"module":"airline","method":"airplane","seed":42,"test":"airline > 42 > airplane","args":[],"results":[{"name":"Boeing 737-900","iataTypeCode":"739"}]}
+{"module":"airline","method":"airport","seed":1211,"test":"airline > 1211 > airport","args":[],"results":[{"name":"Tunis Carthage International Airport","iataCode":"TUN"}]}
+{"module":"airline","method":"airport","seed":1337,"test":"airline > 1337 > airport","args":[],"results":[{"name":"Denver International Airport","iataCode":"DEN"}]}
+{"module":"airline","method":"airport","seed":42,"test":"airline > 42 > airport","args":[],"results":[{"name":"Hartsfield-Jackson Atlanta International Airport","iataCode":"ATL"}]}
+{"module":"airline","method":"flightNumber","seed":1211,"test":"airline > 1211 > flightNumber > flightNumber addLeadingZeros","args":[{"addLeadingZeros":true}],"results":["9296"]}
+{"module":"airline","method":"flightNumber","seed":1211,"test":"airline > 1211 > flightNumber > flightNumber length 2 to 4 and addLeadingZeros","args":[{"length":{"min":2,"max":4},"addLeadingZeros":true}],"results":["9296"]}
+{"module":"airline","method":"flightNumber","seed":1211,"test":"airline > 1211 > flightNumber > flightNumber length 2 to 4","args":[{"length":{"min":2,"max":4}}],"results":["9296"]}
+{"module":"airline","method":"flightNumber","seed":1211,"test":"airline > 1211 > flightNumber > flightNumber length 3 and addLeadingZeros","args":[{"length":3,"addLeadingZeros":true}],"results":["0982"]}
+{"module":"airline","method":"flightNumber","seed":1211,"test":"airline > 1211 > flightNumber > flightNumber length 3","args":[{"length":3}],"results":["982"]}
+{"module":"airline","method":"flightNumber","seed":1211,"test":"airline > 1211 > flightNumber > noArgs","args":[],"results":["9296"]}
+{"module":"airline","method":"flightNumber","seed":1337,"test":"airline > 1337 > flightNumber > flightNumber addLeadingZeros","args":[{"addLeadingZeros":true}],"results":["0022"]}
+{"module":"airline","method":"flightNumber","seed":1337,"test":"airline > 1337 > flightNumber > flightNumber length 2 to 4 and addLeadingZeros","args":[{"length":{"min":2,"max":4},"addLeadingZeros":true}],"results":["0022"]}
+{"module":"airline","method":"flightNumber","seed":1337,"test":"airline > 1337 > flightNumber > flightNumber length 2 to 4","args":[{"length":{"min":2,"max":4}}],"results":["22"]}
+{"module":"airline","method":"flightNumber","seed":1337,"test":"airline > 1337 > flightNumber > flightNumber length 3 and addLeadingZeros","args":[{"length":3,"addLeadingZeros":true}],"results":["0312"]}
+{"module":"airline","method":"flightNumber","seed":1337,"test":"airline > 1337 > flightNumber > flightNumber length 3","args":[{"length":3}],"results":["312"]}
+{"module":"airline","method":"flightNumber","seed":1337,"test":"airline > 1337 > flightNumber > noArgs","args":[],"results":["22"]}
+{"module":"airline","method":"flightNumber","seed":42,"test":"airline > 42 > flightNumber > flightNumber addLeadingZeros","args":[{"addLeadingZeros":true}],"results":["0097"]}
+{"module":"airline","method":"flightNumber","seed":42,"test":"airline > 42 > flightNumber > flightNumber length 2 to 4 and addLeadingZeros","args":[{"length":{"min":2,"max":4},"addLeadingZeros":true}],"results":["0975"]}
+{"module":"airline","method":"flightNumber","seed":42,"test":"airline > 42 > flightNumber > flightNumber length 2 to 4","args":[{"length":{"min":2,"max":4}}],"results":["975"]}
+{"module":"airline","method":"flightNumber","seed":42,"test":"airline > 42 > flightNumber > flightNumber length 3 and addLeadingZeros","args":[{"length":3,"addLeadingZeros":true}],"results":["0497"]}
+{"module":"airline","method":"flightNumber","seed":42,"test":"airline > 42 > flightNumber > flightNumber length 3","args":[{"length":3}],"results":["497"]}
+{"module":"airline","method":"flightNumber","seed":42,"test":"airline > 42 > flightNumber > noArgs","args":[],"results":["97"]}
+{"module":"airline","method":"recordLocator","seed":1211,"test":"airline > 1211 > recordLocator > allowNumerics","args":[{"allowNumerics":true}],"results":["XW8ZPQ"]}
+{"module":"airline","method":"recordLocator","seed":1211,"test":"airline > 1211 > recordLocator > allowVisuallySimilarCharacters","args":[{"allowVisuallySimilarCharacters":true}],"results":["YXFZRR"]}
+{"module":"airline","method":"recordLocator","seed":1211,"test":"airline > 1211 > recordLocator > both allowNumerics and allowVisuallySimilarCharacters","args":[{"allowNumerics":true,"allowVisuallySimilarCharacters":true}],"results":["XW8ZOO"]}
+{"module":"airline","method":"recordLocator","seed":1211,"test":"airline > 1211 > recordLocator > noArgs","args":[],"results":["YXFZSS"]}
+{"module":"airline","method":"recordLocator","seed":1337,"test":"airline > 1337 > recordLocator > allowNumerics","args":[{"allowNumerics":true}],"results":["A6AGBJ"]}
+{"module":"airline","method":"recordLocator","seed":1337,"test":"airline > 1337 > recordLocator > allowVisuallySimilarCharacters","args":[{"allowVisuallySimilarCharacters":true}],"results":["GEHLIN"]}
+{"module":"airline","method":"recordLocator","seed":1337,"test":"airline > 1337 > recordLocator > both allowNumerics and allowVisuallySimilarCharacters","args":[{"allowNumerics":true,"allowVisuallySimilarCharacters":true}],"results":["95AGBI"]}
+{"module":"airline","method":"recordLocator","seed":1337,"test":"airline > 1337 > recordLocator > noArgs","args":[],"results":["GDGMHN"]}
+{"module":"airline","method":"recordLocator","seed":42,"test":"airline > 42 > recordLocator > allowNumerics","args":[{"allowNumerics":true}],"results":["DYRM66"]}
+{"module":"airline","method":"recordLocator","seed":42,"test":"airline > 42 > recordLocator > allowVisuallySimilarCharacters","args":[{"allowVisuallySimilarCharacters":true}],"results":["JYTPEE"]}
+{"module":"airline","method":"recordLocator","seed":42,"test":"airline > 42 > recordLocator > both allowNumerics and allowVisuallySimilarCharacters","args":[{"allowNumerics":true,"allowVisuallySimilarCharacters":true}],"results":["DYQL55"]}
+{"module":"airline","method":"recordLocator","seed":42,"test":"airline > 42 > recordLocator > noArgs","args":[],"results":["JYTQDD"]}
+{"module":"airline","method":"seat","seed":1211,"test":"airline > 1211 > seat > aircraftType narrowbody","args":[{"aircraftType":"narrowbody"}],"results":["33F"]}
+{"module":"airline","method":"seat","seed":1211,"test":"airline > 1211 > seat > aircraftType regional","args":[{"aircraftType":"regional"}],"results":["19D"]}
+{"module":"airline","method":"seat","seed":1211,"test":"airline > 1211 > seat > aircraftType widebody","args":[{"aircraftType":"widebody"}],"results":["56J"]}
+{"module":"airline","method":"seat","seed":1211,"test":"airline > 1211 > seat > noArgs","args":[],"results":["33F"]}
+{"module":"airline","method":"seat","seed":1337,"test":"airline > 1337 > seat > aircraftType narrowbody","args":[{"aircraftType":"narrowbody"}],"results":["10A"]}
+{"module":"airline","method":"seat","seed":1337,"test":"airline > 1337 > seat > aircraftType regional","args":[{"aircraftType":"regional"}],"results":["6A"]}
+{"module":"airline","method":"seat","seed":1337,"test":"airline > 1337 > seat > aircraftType widebody","args":[{"aircraftType":"widebody"}],"results":["16B"]}
+{"module":"airline","method":"seat","seed":1337,"test":"airline > 1337 > seat > noArgs","args":[],"results":["10A"]}
+{"module":"airline","method":"seat","seed":42,"test":"airline > 42 > seat > aircraftType narrowbody","args":[{"aircraftType":"narrowbody"}],"results":["14F"]}
+{"module":"airline","method":"seat","seed":42,"test":"airline > 42 > seat > aircraftType regional","args":[{"aircraftType":"regional"}],"results":["8D"]}
+{"module":"airline","method":"seat","seed":42,"test":"airline > 42 > seat > aircraftType widebody","args":[{"aircraftType":"widebody"}],"results":["23K"]}
+{"module":"airline","method":"seat","seed":42,"test":"airline > 42 > seat > noArgs","args":[],"results":["14F"]}

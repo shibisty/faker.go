@@ -1,0 +1,27 @@
+{"module":"food","method":"adjective","seed":1211,"test":"food > 1211 > adjective","args":[],"results":["tender"]}
+{"module":"food","method":"adjective","seed":1337,"test":"food > 1337 > adjective","args":[],"results":["fluffy"]}
+{"module":"food","method":"adjective","seed":42,"test":"food > 42 > adjective","args":[],"results":["golden"]}
+{"module":"food","method":"description","seed":1211,"test":"food > 1211 > description","args":[],"results":["Tenderly braised duck in a rich nutmeg and potatoes sauce, served with a side of creamy onion."]}
+{"module":"food","method":"description","seed":1337,"test":"food > 1337 > description","args":[],"results":["A special indigo dill from Egypt. To support the strong flavor it is sided with a tablespoon of pepper."]}
+{"module":"food","method":"description","seed":42,"test":"food > 42 > description","args":[],"results":["An exquisite quail roast, infused with the essence of butternut pumpkin, slow-roasted to bring out its natural flavors and served with a side of creamy asparagus"]}
+{"module":"food","method":"dish","seed":1211,"test":"food > 1211 > dish","args":[],"results":["Tabouleh"]}
+{"module":"food","method":"dish","seed":1337,"test":"food > 1337 > dish","args":[],"results":["Moist Green Beans And White Wine Vinegar Bowl"]}
+{"module":"food","method":"dish","seed":42,"test":"food > 42 > dish","args":[],"results":["Jicama Salad"]}
+{"module":"food","method":"ethnicCategory","seed":1211,"test":"food > 1211 > ethnicCategory","args":[],"results":["Texan"]}
+{"module":"food","method":"ethnicCategory","seed":1337,"test":"food > 1337 > ethnicCategory","args":[],"results":["Czech"]}
+{"module":"food","method":"ethnicCategory","seed":42,"test":"food > 42 > ethnicCategory","args":[],"results":["Gujarati"]}
+{"module":"food","method":"fruit","seed":1211,"test":"food > 1211 > fruit","args":[],"results":["starfruit"]}
+{"module":"food","method":"fruit","seed":1337,"test":"food > 1337 > fruit","args":[],"results":["cumquat"]}
+{"module":"food","method":"fruit","seed":42,"test":"food > 42 > fruit","args":[],"results":["fig"]}
+{"module":"food","method":"ingredient","seed":1211,"test":"food > 1211 > ingredient","args":[],"results":["turmeric"]}
+{"module":"food","method":"ingredient","seed":1337,"test":"food > 1337 > ingredient","args":[],"results":["coconut water"]}
+{"module":"food","method":"ingredient","seed":42,"test":"food > 42 > ingredient","args":[],"results":["flathead"]}
+{"module":"food","method":"meat","seed":1211,"test":"food > 1211 > meat","args":[],"results":["turkey"]}
+{"module":"food","method":"meat","seed":1337,"test":"food > 1337 > meat","args":[],"results":["emu"]}
+{"module":"food","method":"meat","seed":42,"test":"food > 42 > meat","args":[],"results":["goose"]}
+{"module":"food","method":"spice","seed":1211,"test":"food > 1211 > spice","args":[],"results":["tagine"]}
+{"module":"food","method":"spice","seed":1337,"test":"food > 1337 > spice","args":[],"results":["chilli pepper"]}
+{"module":"food","method":"spice","seed":42,"test":"food > 42 > spice","args":[],"results":["dhansak"]}
+{"module":"food","method":"vegetable","seed":1211,"test":"food > 1211 > vegetable","args":[],"results":["sun dried tomatoes"]}
+{"module":"food","method":"vegetable","seed":1337,"test":"food > 1337 > vegetable","args":[],"results":["carrot"]}
+{"module":"food","method":"vegetable","seed":42,"test":"food > 42 > vegetable","args":[],"results":["cos lettuce"]}

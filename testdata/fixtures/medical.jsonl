@@ -1,0 +1,24 @@
+{"module":"medical","method":"allergen","seed":1211,"test":"medical > 1211 > allergen","args":[],"results":["Sulfites"]}
+{"module":"medical","method":"allergen","seed":1337,"test":"medical > 1337 > allergen","args":[],"results":["Dust Mites"]}
+{"module":"medical","method":"allergen","seed":42,"test":"medical > 42 > allergen","args":[],"results":["Grass"]}
+{"module":"medical","method":"bloodType","seed":1211,"test":"medical > 1211 > bloodType","args":[],"results":["O-"]}
+{"module":"medical","method":"bloodType","seed":1337,"test":"medical > 1337 > bloodType","args":[],"results":["AB+"]}
+{"module":"medical","method":"bloodType","seed":42,"test":"medical > 42 > bloodType","args":[],"results":["AB+"]}
+{"module":"medical","method":"condition","seed":1211,"test":"medical > 1211 > condition","args":[],"results":["Thyroid Cancer"]}
+{"module":"medical","method":"condition","seed":1337,"test":"medical > 1337 > condition","args":[],"results":["Crohn's Disease"]}
+{"module":"medical","method":"condition","seed":42,"test":"medical > 42 > condition","args":[],"results":["Gastritis"]}
+{"module":"medical","method":"department","seed":1211,"test":"medical > 1211 > department","args":[],"results":["Sleep Lab"]}
+{"module":"medical","method":"department","seed":1337,"test":"medical > 1337 > department","args":[],"results":["Inpatient Ward"]}
+{"module":"medical","method":"department","seed":42,"test":"medical > 42 > department","args":[],"results":["Maternity Ward"]}
+{"module":"medical","method":"drugName","seed":1211,"test":"medical > 1211 > drugName","args":[],"results":["Zentanix"]}
+{"module":"medical","method":"drugName","seed":1337,"test":"medical > 1337 > drugName","args":[],"results":["Ixenin"]}
+{"module":"medical","method":"drugName","seed":42,"test":"medical > 42 > drugName","args":[],"results":["Lumevor"]}
+{"module":"medical","method":"procedure","seed":1211,"test":"medical > 1211 > procedure","args":[],"results":["Tympanoplasty"]}
+{"module":"medical","method":"procedure","seed":1337,"test":"medical > 1337 > procedure","args":[],"results":["Defibrillator Implantation"]}
+{"module":"medical","method":"procedure","seed":42,"test":"medical > 42 > procedure","args":[],"results":["Heart Transplant"]}
+{"module":"medical","method":"specialty","seed":1211,"test":"medical > 1211 > specialty","args":[],"results":["Urology"]}
+{"module":"medical","method":"specialty","seed":1337,"test":"medical > 1337 > specialty","args":[],"results":["Gastroenterology"]}
+{"module":"medical","method":"specialty","seed":42,"test":"medical > 42 > specialty","args":[],"results":["Infectious Disease"]}
+{"module":"medical","method":"symptom","seed":1211,"test":"medical > 1211 > symptom","args":[],"results":["Tremor"]}
+{"module":"medical","method":"symptom","seed":1337,"test":"medical > 1337 > symptom","args":[],"results":["Discomfort"]}
+{"module":"medical","method":"symptom","seed":42,"test":"medical > 42 > symptom","args":[],"results":["Fluid Drainage"]}

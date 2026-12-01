@@ -1,0 +1,15 @@
+{"module":"database","method":"collation","seed":1211,"test":"database > 1211 > collation","args":[],"results":["utf8_unicode_ci"]}
+{"module":"database","method":"collation","seed":1337,"test":"database > 1337 > collation","args":[],"results":["ascii_general_ci"]}
+{"module":"database","method":"collation","seed":42,"test":"database > 42 > collation","args":[],"results":["cp1250_bin"]}
+{"module":"database","method":"column","seed":1211,"test":"database > 1211 > column","args":[],"results":["token"]}
+{"module":"database","method":"column","seed":1337,"test":"database > 1337 > column","args":[],"results":["createdAt"]}
+{"module":"database","method":"column","seed":42,"test":"database > 42 > column","args":[],"results":["group"]}
+{"module":"database","method":"engine","seed":1211,"test":"database > 1211 > engine","args":[],"results":["MyISAM"]}
+{"module":"database","method":"engine","seed":1337,"test":"database > 1337 > engine","args":[],"results":["BLACKHOLE"]}
+{"module":"database","method":"engine","seed":42,"test":"database > 42 > engine","args":[],"results":["CSV"]}
+{"module":"database","method":"mongodbObjectId","seed":1211,"test":"database > 1211 > mongodbObjectId","args":[],"results":["ed4fefa7fbaec9dc4c48fa8e"]}
+{"module":"database","method":"mongodbObjectId","seed":1337,"test":"database > 1337 > mongodbObjectId","args":[],"results":["536a7b5fa28d2f9bb79ca46e"]}
+{"module":"database","method":"mongodbObjectId","seed":42,"test":"database > 42 > mongodbObjectId","args":[],"results":["8ead331ddf0fc4446b96d368"]}
+{"module":"database","method":"type","seed":1211,"test":"database > 1211 > type","args":[],"results":["tinyint"]}
+{"module":"database","method":"type","seed":1337,"test":"database > 1337 > type","args":[],"results":["datetime"]}
+{"module":"database","method":"type","seed":42,"test":"database > 42 > type","args":[],"results":["double"]}

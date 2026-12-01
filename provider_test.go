@@ -96,10 +96,10 @@ func TestRegisterErrors(t *testing.T) {
 		t.Fatal("nil value accepted")
 	}
 	var c struct {
-		X string `fake:"num"` // int is not converted to string
+		X string `fake:"num"` // numbers are formatted for string fields
 	}
-	if err := f.FillStruct(&c); err == nil {
-		t.Fatal("int assigned to string")
+	if err := f.FillStruct(&c); err != nil || c.X == "" {
+		t.Fatalf("int into string: %q, %v", c.X, err)
 	}
 	if _, err := f.Generate("nope"); err == nil {
 		t.Fatal("unknown generator")

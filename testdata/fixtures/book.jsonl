@@ -1,0 +1,18 @@
+{"module":"book","method":"author","seed":1211,"test":"book > 1211 > author","args":[],"results":["Virgil"]}
+{"module":"book","method":"author","seed":1337,"test":"book > 1337 > author","args":[],"results":["Frances Hodgson Burnett"]}
+{"module":"book","method":"author","seed":42,"test":"book > 42 > author","args":[],"results":["Henry David Thoreau"]}
+{"module":"book","method":"format","seed":1211,"test":"book > 1211 > format","args":[],"results":["Paperback"]}
+{"module":"book","method":"format","seed":1337,"test":"book > 1337 > format","args":[],"results":["Ebook"]}
+{"module":"book","method":"format","seed":42,"test":"book > 42 > format","args":[],"results":["Ebook"]}
+{"module":"book","method":"genre","seed":1211,"test":"book > 1211 > genre","args":[],"results":["Western"]}
+{"module":"book","method":"genre","seed":1337,"test":"book > 1337 > genre","args":[],"results":["Comic"]}
+{"module":"book","method":"genre","seed":42,"test":"book > 42 > genre","args":[],"results":["Fantasy"]}
+{"module":"book","method":"publisher","seed":1211,"test":"book > 1211 > publisher","args":[],"results":["University of Akron Press"]}
+{"module":"book","method":"publisher","seed":1337,"test":"book > 1337 > publisher","args":[],"results":["City Lights Publishers"]}
+{"module":"book","method":"publisher","seed":42,"test":"book > 42 > publisher","args":[],"results":["Flame Tree Publishing"]}
+{"module":"book","method":"series","seed":1211,"test":"book > 1211 > series","args":[],"results":["Thursday Next Series"]}
+{"module":"book","method":"series","seed":1337,"test":"book > 1337 > series","args":[],"results":["Jane Austen Murder Mysteries"]}
+{"module":"book","method":"series","seed":42,"test":"book > 42 > series","args":[],"results":["Sherlock Holmes"]}
+{"module":"book","method":"title","seed":1211,"test":"book > 1211 > title","args":[],"results":["Tinker, Tailor, Soldier, Spy"]}
+{"module":"book","method":"title","seed":1337,"test":"book > 1337 > title","args":[],"results":["Gone with the Wind"]}
+{"module":"book","method":"title","seed":42,"test":"book > 42 > title","args":[],"results":["Lord Jim"]}

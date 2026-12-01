@@ -1,0 +1,27 @@
+{"module":"company","method":"buzzAdjective","seed":1211,"test":"company > 1211 > buzzAdjective","args":[],"results":["vertical"]}
+{"module":"company","method":"buzzAdjective","seed":1337,"test":"company > 1337 > buzzAdjective","args":[],"results":["efficient"]}
+{"module":"company","method":"buzzAdjective","seed":42,"test":"company > 42 > buzzAdjective","args":[],"results":["global"]}
+{"module":"company","method":"buzzNoun","seed":1211,"test":"company > 1211 > buzzNoun","args":[],"results":["technologies"]}
+{"module":"company","method":"buzzNoun","seed":1337,"test":"company > 1337 > buzzNoun","args":[],"results":["deliverables"]}
+{"module":"company","method":"buzzNoun","seed":42,"test":"company > 42 > buzzNoun","args":[],"results":["initiatives"]}
+{"module":"company","method":"buzzPhrase","seed":1211,"test":"company > 1211 > buzzPhrase","args":[],"results":["transition user-centric convergence"]}
+{"module":"company","method":"buzzPhrase","seed":1337,"test":"company > 1337 > buzzPhrase","args":[],"results":["engineer cross-platform e-commerce"]}
+{"module":"company","method":"buzzPhrase","seed":42,"test":"company > 42 > buzzPhrase","args":[],"results":["facilitate viral platforms"]}
+{"module":"company","method":"buzzVerb","seed":1211,"test":"company > 1211 > buzzVerb","args":[],"results":["transition"]}
+{"module":"company","method":"buzzVerb","seed":1337,"test":"company > 1337 > buzzVerb","args":[],"results":["engineer"]}
+{"module":"company","method":"buzzVerb","seed":42,"test":"company > 42 > buzzVerb","args":[],"results":["facilitate"]}
+{"module":"company","method":"catchPhrase","seed":1211,"test":"company > 1211 > catchPhrase","args":[],"results":["Upgradable tertiary conglomeration"]}
+{"module":"company","method":"catchPhrase","seed":1337,"test":"company > 1337 > catchPhrase","args":[],"results":["Extended coherent database"]}
+{"module":"company","method":"catchPhrase","seed":42,"test":"company > 42 > catchPhrase","args":[],"results":["Immersive well-modulated parallelism"]}
+{"module":"company","method":"catchPhraseAdjective","seed":1211,"test":"company > 1211 > catchPhraseAdjective","args":[],"results":["Upgradable"]}
+{"module":"company","method":"catchPhraseAdjective","seed":1337,"test":"company > 1337 > catchPhraseAdjective","args":[],"results":["Extended"]}
+{"module":"company","method":"catchPhraseAdjective","seed":42,"test":"company > 42 > catchPhraseAdjective","args":[],"results":["Immersive"]}
+{"module":"company","method":"catchPhraseDescriptor","seed":1211,"test":"company > 1211 > catchPhraseDescriptor","args":[],"results":["user-facing"]}
+{"module":"company","method":"catchPhraseDescriptor","seed":1337,"test":"company > 1337 > catchPhraseDescriptor","args":[],"results":["directional"]}
+{"module":"company","method":"catchPhraseDescriptor","seed":42,"test":"company > 42 > catchPhraseDescriptor","args":[],"results":["fault-tolerant"]}
+{"module":"company","method":"catchPhraseNoun","seed":1211,"test":"company > 1211 > catchPhraseNoun","args":[],"results":["system engine"]}
+{"module":"company","method":"catchPhraseNoun","seed":1337,"test":"company > 1337 > catchPhraseNoun","args":[],"results":["customer loyalty"]}
+{"module":"company","method":"catchPhraseNoun","seed":42,"test":"company > 42 > catchPhraseNoun","args":[],"results":["frame"]}
+{"module":"company","method":"name","seed":1211,"test":"company > 1211 > name","args":[],"results":["Zieme, Runolfsdottir and Schultz"]}
+{"module":"company","method":"name","seed":1337,"test":"company > 1337 > name","args":[],"results":["Klocko - Gerhold"]}
+{"module":"company","method":"name","seed":42,"test":"company > 42 > name","args":[],"results":["Mitchell Group"]}

@@ -1,0 +1,18 @@
+{"module":"phone","method":"imei","seed":1211,"test":"phone > 1211 > imei","args":[],"results":["98-296673-687684-2"]}
+{"module":"phone","method":"imei","seed":1337,"test":"phone > 1337 > imei","args":[],"results":["21-243529-713619-6"]}
+{"module":"phone","method":"imei","seed":42,"test":"phone > 42 > imei","args":[],"results":["39-751108-670982-8"]}
+{"module":"phone","method":"number","seed":1211,"test":"phone > 1211 > number > noArgs","args":[],"results":["1-929-767-3687 x6848"]}
+{"module":"phone","method":"number","seed":1211,"test":"phone > 1211 > number > with human style","args":[{"style":"human"}],"results":["1-929-767-3687 x6848"]}
+{"module":"phone","method":"number","seed":1211,"test":"phone > 1211 > number > with international style","args":[{"style":"international"}],"results":["+19829667368"]}
+{"module":"phone","method":"number","seed":1211,"test":"phone > 1211 > number > with mobile style","args":[{"style":"mobile"}],"results":["9829667368"]}
+{"module":"phone","method":"number","seed":1211,"test":"phone > 1211 > number > with national style","args":[{"style":"national"}],"results":["(982) 966-7368"]}
+{"module":"phone","method":"number","seed":1337,"test":"phone > 1337 > number > noArgs","args":[],"results":["324.452.9713"]}
+{"module":"phone","method":"number","seed":1337,"test":"phone > 1337 > number > with human style","args":[{"style":"human"}],"results":["324.452.9713"]}
+{"module":"phone","method":"number","seed":1337,"test":"phone > 1337 > number > with international style","args":[{"style":"international"}],"results":["+14125352971"]}
+{"module":"phone","method":"number","seed":1337,"test":"phone > 1337 > number > with mobile style","args":[{"style":"mobile"}],"results":["4125352971"]}
+{"module":"phone","method":"number","seed":1337,"test":"phone > 1337 > number > with national style","args":[{"style":"national"}],"results":["(412) 535-2971"]}
+{"module":"phone","method":"number","seed":42,"test":"phone > 42 > number > noArgs","args":[],"results":["975.310.8670 x982"]}
+{"module":"phone","method":"number","seed":42,"test":"phone > 42 > number > with human style","args":[{"style":"human"}],"results":["975.310.8670 x982"]}
+{"module":"phone","method":"number","seed":42,"test":"phone > 42 > number > with international style","args":[{"style":"international"}],"results":["+14976110867"]}
+{"module":"phone","method":"number","seed":42,"test":"phone > 42 > number > with mobile style","args":[{"style":"mobile"}],"results":["4976110867"]}
+{"module":"phone","method":"number","seed":42,"test":"phone > 42 > number > with national style","args":[{"style":"national"}],"results":["(497) 611-0867"]}

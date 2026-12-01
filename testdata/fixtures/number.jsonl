@@ -1,0 +1,99 @@
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > noArgs","args":[],"results":[{"$bigint":"928520153902584"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with big options","args":[{"min":{"$bigint":"6135715171537515454317351"},"max":{"$bigint":"32465761264574654845432354"}}],"results":[{"$bigint":"25442250580110979794946298"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"115"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with boolean value","args":[true],"results":[{"$bigint":"1"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"928520153903060"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with number value","args":[42],"results":[{"$bigint":"39"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"61"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with string value","args":["69"],"results":[{"$bigint":"64"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > noArgs","args":[],"results":[{"$bigint":"262024675015581"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with big options","args":[{"min":{"$bigint":"6135715171537515454317351"},"max":{"$bigint":"32465761264574654845432354"}}],"results":[{"$bigint":"27379244885156992800029992"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"32"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with boolean value","args":[true],"results":[{"$bigint":"0"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"262024675010357"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with number value","args":[42],"results":[{"$bigint":"11"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"-13"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with string value","args":["69"],"results":[{"$bigint":"18"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > noArgs","args":[],"results":[{"$bigint":"374540118847362"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with big options","args":[{"min":{"$bigint":"6135715171537515454317351"},"max":{"$bigint":"32465761264574654845432354"}}],"results":[{"$bigint":"19556777749482489605814694"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"46"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with boolean value","args":[true],"results":[{"$bigint":"0"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"374540118848147"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with number value","args":[42],"results":[{"$bigint":"16"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"-1"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with string value","args":["69"],"results":[{"$bigint":"26"}]}
+{"module":"number","method":"binary","seed":1211,"test":"number > 1211 > binary > noArgs","args":[],"results":["1"]}
+{"module":"number","method":"binary","seed":1211,"test":"number > 1211 > binary > with options","args":[{"min":0,"max":10}],"results":["1010"]}
+{"module":"number","method":"binary","seed":1211,"test":"number > 1211 > binary > with value","args":[1],"results":["1"]}
+{"module":"number","method":"binary","seed":1337,"test":"number > 1337 > binary > noArgs","args":[],"results":["0"]}
+{"module":"number","method":"binary","seed":1337,"test":"number > 1337 > binary > with options","args":[{"min":0,"max":10}],"results":["10"]}
+{"module":"number","method":"binary","seed":1337,"test":"number > 1337 > binary > with value","args":[1],"results":["0"]}
+{"module":"number","method":"binary","seed":42,"test":"number > 42 > binary > noArgs","args":[],"results":["0"]}
+{"module":"number","method":"binary","seed":42,"test":"number > 42 > binary > with options","args":[{"min":0,"max":10}],"results":["100"]}
+{"module":"number","method":"binary","seed":42,"test":"number > 42 > binary > with value","args":[1],"results":["0"]}
+{"module":"number","method":"float","seed":1211,"test":"number > 1211 > float > with max","args":[{"max":69}],"results":[64.06789061927832]}
+{"module":"number","method":"float","seed":1211,"test":"number > 1211 > float > with min and max","args":[{"min":-42,"max":69}],"results":[61.065737083186846]}
+{"module":"number","method":"float","seed":1211,"test":"number > 1211 > float > with min","args":[{"min":-42}],"results":[-2.0736333821888806]}
+{"module":"number","method":"float","seed":1211,"test":"number > 1211 > float > with min, max and fractionDigits","args":[{"min":-42,"max":69,"fractionDigits":4}],"results":[61.0658]}
+{"module":"number","method":"float","seed":1211,"test":"number > 1211 > float > with min, max and multipleOf","args":[{"min":-42,"max":69,"multipleOf":0.0001}],"results":[61.0658]}
+{"module":"number","method":"float","seed":1211,"test":"number > 1211 > float > with plain number","args":[4],"results":[3.714080615610337]}
+{"module":"number","method":"float","seed":1337,"test":"number > 1337 > float > with max","args":[{"max":69}],"results":[18.079702576075135]}
+{"module":"number","method":"float","seed":1337,"test":"number > 1337 > float > with min and max","args":[{"min":-42,"max":69}],"results":[-12.915261073270432]}
+{"module":"number","method":"float","seed":1337,"test":"number > 1337 > float > with min","args":[{"min":-42}],"results":[-30.73293897432999]}
+{"module":"number","method":"float","seed":1337,"test":"number > 1337 > float > with min, max and fractionDigits","args":[{"min":-42,"max":69,"fractionDigits":4}],"results":[-12.9153]}
+{"module":"number","method":"float","seed":1337,"test":"number > 1337 > float > with min, max and multipleOf","args":[{"min":-42,"max":69,"multipleOf":0.0001}],"results":[-12.9153]}
+{"module":"number","method":"float","seed":1337,"test":"number > 1337 > float > with plain number","args":[4],"results":[1.0480987000623267]}
+{"module":"number","method":"float","seed":42,"test":"number > 42 > float > with max","args":[{"max":69}],"results":[25.84326820046801]}
+{"module":"number","method":"float","seed":42,"test":"number > 42 > float > with min and max","args":[{"min":-42,"max":69}],"results":[-0.42604680794276106]}
+{"module":"number","method":"float","seed":42,"test":"number > 42 > float > with min","args":[{"min":-42}],"results":[-25.89477488956341]}
+{"module":"number","method":"float","seed":42,"test":"number > 42 > float > with min, max and fractionDigits","args":[{"min":-42,"max":69,"fractionDigits":4}],"results":[-0.4261]}
+{"module":"number","method":"float","seed":42,"test":"number > 42 > float > with min, max and multipleOf","args":[{"min":-42,"max":69,"multipleOf":0.0001}],"results":[-0.4261]}
+{"module":"number","method":"float","seed":42,"test":"number > 42 > float > with plain number","args":[4],"results":[1.49816047538945]}
+{"module":"number","method":"hex","seed":1211,"test":"number > 1211 > hex > noArgs","args":[],"results":["e"]}
+{"module":"number","method":"hex","seed":1211,"test":"number > 1211 > hex > with options","args":[{"min":0,"max":10}],"results":["a"]}
+{"module":"number","method":"hex","seed":1211,"test":"number > 1211 > hex > with value","args":[1],"results":["1"]}
+{"module":"number","method":"hex","seed":1337,"test":"number > 1337 > hex > noArgs","args":[],"results":["4"]}
+{"module":"number","method":"hex","seed":1337,"test":"number > 1337 > hex > with options","args":[{"min":0,"max":10}],"results":["2"]}
+{"module":"number","method":"hex","seed":1337,"test":"number > 1337 > hex > with value","args":[1],"results":["0"]}
+{"module":"number","method":"hex","seed":42,"test":"number > 42 > hex > noArgs","args":[],"results":["5"]}
+{"module":"number","method":"hex","seed":42,"test":"number > 42 > hex > with options","args":[{"min":0,"max":10}],"results":["4"]}
+{"module":"number","method":"hex","seed":42,"test":"number > 42 > hex > with value","args":[1],"results":["0"]}
+{"module":"number","method":"int","seed":1211,"test":"number > 1211 > int > noArgs","args":[],"results":[8363366038243348]}
+{"module":"number","method":"int","seed":1211,"test":"number > 1211 > int > with options","args":[{"min":0,"max":10}],"results":[10]}
+{"module":"number","method":"int","seed":1211,"test":"number > 1211 > int > with value","args":[1],"results":[1]}
+{"module":"number","method":"int","seed":1337,"test":"number > 1337 > int > noArgs","args":[],"results":[2360108457524098]}
+{"module":"number","method":"int","seed":1337,"test":"number > 1337 > int > with options","args":[{"min":0,"max":10}],"results":[2]}
+{"module":"number","method":"int","seed":1337,"test":"number > 1337 > int > with value","args":[1],"results":[0]}
+{"module":"number","method":"int","seed":42,"test":"number > 42 > int > noArgs","args":[],"results":[3373557479352566]}
+{"module":"number","method":"int","seed":42,"test":"number > 42 > int > with options","args":[{"min":0,"max":10}],"results":[4]}
+{"module":"number","method":"int","seed":42,"test":"number > 42 > int > with value","args":[1],"results":[0]}
+{"module":"number","method":"octal","seed":1211,"test":"number > 1211 > octal > noArgs","args":[],"results":["7"]}
+{"module":"number","method":"octal","seed":1211,"test":"number > 1211 > octal > with options","args":[{"min":0,"max":10}],"results":["12"]}
+{"module":"number","method":"octal","seed":1211,"test":"number > 1211 > octal > with value","args":[1],"results":["1"]}
+{"module":"number","method":"octal","seed":1337,"test":"number > 1337 > octal > noArgs","args":[],"results":["2"]}
+{"module":"number","method":"octal","seed":1337,"test":"number > 1337 > octal > with options","args":[{"min":0,"max":10}],"results":["2"]}
+{"module":"number","method":"octal","seed":1337,"test":"number > 1337 > octal > with value","args":[1],"results":["0"]}
+{"module":"number","method":"octal","seed":42,"test":"number > 42 > octal > noArgs","args":[],"results":["2"]}
+{"module":"number","method":"octal","seed":42,"test":"number > 42 > octal > with options","args":[{"min":0,"max":10}],"results":["4"]}
+{"module":"number","method":"octal","seed":42,"test":"number > 42 > octal > with value","args":[1],"results":["0"]}
+{"module":"number","method":"romanNumeral","seed":1211,"test":"number > 1211 > romanNumeral > noArgs","args":[],"results":["MMMDCCXIV"]}
+{"module":"number","method":"romanNumeral","seed":1211,"test":"number > 1211 > romanNumeral > with max as 3999","args":[{"max":3999}],"results":["MMMDCCXIV"]}
+{"module":"number","method":"romanNumeral","seed":1211,"test":"number > 1211 > romanNumeral > with min and max","args":[{"min":100,"max":502}],"results":["CDLXXIV"]}
+{"module":"number","method":"romanNumeral","seed":1211,"test":"number > 1211 > romanNumeral > with min as 1","args":[{"min":1}],"results":["MMMDCCXIV"]}
+{"module":"number","method":"romanNumeral","seed":1211,"test":"number > 1211 > romanNumeral > with number value","args":[1000],"results":["CMXXIX"]}
+{"module":"number","method":"romanNumeral","seed":1211,"test":"number > 1211 > romanNumeral > with only max","args":[{"max":165}],"results":["CLIV"]}
+{"module":"number","method":"romanNumeral","seed":1211,"test":"number > 1211 > romanNumeral > with only min","args":[{"min":5}],"results":["MMMDCCXIV"]}
+{"module":"number","method":"romanNumeral","seed":1337,"test":"number > 1337 > romanNumeral > noArgs","args":[],"results":["MXLVIII"]}
+{"module":"number","method":"romanNumeral","seed":1337,"test":"number > 1337 > romanNumeral > with max as 3999","args":[{"max":3999}],"results":["MXLVIII"]}
+{"module":"number","method":"romanNumeral","seed":1337,"test":"number > 1337 > romanNumeral > with min and max","args":[{"min":100,"max":502}],"results":["CCV"]}
+{"module":"number","method":"romanNumeral","seed":1337,"test":"number > 1337 > romanNumeral > with min as 1","args":[{"min":1}],"results":["MXLVIII"]}
+{"module":"number","method":"romanNumeral","seed":1337,"test":"number > 1337 > romanNumeral > with number value","args":[1000],"results":["CCLXIII"]}
+{"module":"number","method":"romanNumeral","seed":1337,"test":"number > 1337 > romanNumeral > with only max","args":[{"max":165}],"results":["XLIV"]}
+{"module":"number","method":"romanNumeral","seed":1337,"test":"number > 1337 > romanNumeral > with only min","args":[{"min":5}],"results":["MLI"]}
+{"module":"number","method":"romanNumeral","seed":42,"test":"number > 42 > romanNumeral > noArgs","args":[],"results":["MCDXCVIII"]}
+{"module":"number","method":"romanNumeral","seed":42,"test":"number > 42 > romanNumeral > with max as 3999","args":[{"max":3999}],"results":["MCDXCVIII"]}
+{"module":"number","method":"romanNumeral","seed":42,"test":"number > 42 > romanNumeral > with min and max","args":[{"min":100,"max":502}],"results":["CCL"]}
+{"module":"number","method":"romanNumeral","seed":42,"test":"number > 42 > romanNumeral > with min as 1","args":[{"min":1}],"results":["MCDXCVIII"]}
+{"module":"number","method":"romanNumeral","seed":42,"test":"number > 42 > romanNumeral > with number value","args":[1000],"results":["CCCLXXV"]}
+{"module":"number","method":"romanNumeral","seed":42,"test":"number > 42 > romanNumeral > with only max","args":[{"max":165}],"results":["LXII"]}
+{"module":"number","method":"romanNumeral","seed":42,"test":"number > 42 > romanNumeral > with only min","args":[{"min":5}],"results":["MDI"]}

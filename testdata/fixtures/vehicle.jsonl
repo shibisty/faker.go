@@ -1,0 +1,27 @@
+{"module":"vehicle","method":"bicycle","seed":1211,"test":"vehicle > 1211 > bicycle","args":[],"results":["Triathlon/Time Trial Bicycle"]}
+{"module":"vehicle","method":"bicycle","seed":1337,"test":"vehicle > 1337 > bicycle","args":[],"results":["Cyclocross Bicycle"]}
+{"module":"vehicle","method":"bicycle","seed":42,"test":"vehicle > 42 > bicycle","args":[],"results":["Fitness Bicycle"]}
+{"module":"vehicle","method":"color","seed":1211,"test":"vehicle > 1211 > color","args":[],"results":["violet"]}
+{"module":"vehicle","method":"color","seed":1337,"test":"vehicle > 1337 > color","args":[],"results":["indigo"]}
+{"module":"vehicle","method":"color","seed":42,"test":"vehicle > 42 > color","args":[],"results":["lime"]}
+{"module":"vehicle","method":"fuel","seed":1211,"test":"vehicle > 1211 > fuel","args":[],"results":["Hybrid"]}
+{"module":"vehicle","method":"fuel","seed":1337,"test":"vehicle > 1337 > fuel","args":[],"results":["Electric"]}
+{"module":"vehicle","method":"fuel","seed":42,"test":"vehicle > 42 > fuel","args":[],"results":["Electric"]}
+{"module":"vehicle","method":"manufacturer","seed":1211,"test":"vehicle > 1211 > manufacturer","args":[],"results":["Toyota"]}
+{"module":"vehicle","method":"manufacturer","seed":1337,"test":"vehicle > 1337 > manufacturer","args":[],"results":["Fiat"]}
+{"module":"vehicle","method":"manufacturer","seed":42,"test":"vehicle > 42 > manufacturer","args":[],"results":["Jeep"]}
+{"module":"vehicle","method":"model","seed":1211,"test":"vehicle > 1211 > model","args":[],"results":["V90"]}
+{"module":"vehicle","method":"model","seed":1337,"test":"vehicle > 1337 > model","args":[],"results":["Challenger"]}
+{"module":"vehicle","method":"model","seed":42,"test":"vehicle > 42 > model","args":[],"results":["Durango"]}
+{"module":"vehicle","method":"type","seed":1211,"test":"vehicle > 1211 > type","args":[],"results":["Wagon"]}
+{"module":"vehicle","method":"type","seed":1337,"test":"vehicle > 1337 > type","args":[],"results":["Coupe"]}
+{"module":"vehicle","method":"type","seed":42,"test":"vehicle > 42 > type","args":[],"results":["Extended Cab Pickup"]}
+{"module":"vehicle","method":"vehicle","seed":1211,"test":"vehicle > 1211 > vehicle","args":[],"results":["Toyota Spyder"]}
+{"module":"vehicle","method":"vehicle","seed":1337,"test":"vehicle > 1337 > vehicle","args":[],"results":["Fiat Aventador"]}
+{"module":"vehicle","method":"vehicle","seed":42,"test":"vehicle > 42 > vehicle","args":[],"results":["Jeep Wrangler"]}
+{"module":"vehicle","method":"vin","seed":1211,"test":"vehicle > 1211 > vin","args":[],"results":["XW7ZNNSB8TUM84882"]}
+{"module":"vehicle","method":"vin","seed":1337,"test":"vehicle > 1337 > vin","args":[],"results":["859FAH8Z23JL19477"]}
+{"module":"vehicle","method":"vin","seed":42,"test":"vehicle > 42 > vin","args":[],"results":["CYRK551V7PAZ82113"]}
+{"module":"vehicle","method":"vrm","seed":1211,"test":"vehicle > 1211 > vrm","args":[],"results":["YX29RRT"]}
+{"module":"vehicle","method":"vrm","seed":1337,"test":"vehicle > 1337 > vrm","args":[],"results":["GE24ING"]}
+{"module":"vehicle","method":"vrm","seed":42,"test":"vehicle > 42 > vrm","args":[],"results":["JY75EEB"]}

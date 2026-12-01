@@ -1,0 +1,48 @@
+{"module":"animal","method":"bear","seed":1211,"test":"animal > 1211 > bear","args":[],"results":["Sun bear"]}
+{"module":"animal","method":"bear","seed":1337,"test":"animal > 1337 > bear","args":[],"results":["Brown bear"]}
+{"module":"animal","method":"bear","seed":42,"test":"animal > 42 > bear","args":[],"results":["Brown bear"]}
+{"module":"animal","method":"bird","seed":1211,"test":"animal > 1211 > bird","args":[],"results":["White-faced Storm-Petrel"]}
+{"module":"animal","method":"bird","seed":1337,"test":"animal > 1337 > bird","args":[],"results":["Common Poorwill"]}
+{"module":"animal","method":"bird","seed":42,"test":"animal > 42 > bird","args":[],"results":["Golden Eagle"]}
+{"module":"animal","method":"cat","seed":1211,"test":"animal > 1211 > cat","args":[],"results":["Tonkinese"]}
+{"module":"animal","method":"cat","seed":1337,"test":"animal > 1337 > cat","args":[],"results":["Devon Rex"]}
+{"module":"animal","method":"cat","seed":42,"test":"animal > 42 > cat","args":[],"results":["Himalayan"]}
+{"module":"animal","method":"cetacean","seed":1211,"test":"animal > 1211 > cetacean","args":[],"results":["Spinner Dolphin"]}
+{"module":"animal","method":"cetacean","seed":1337,"test":"animal > 1337 > cetacean","args":[],"results":["Clymene Dolphin"]}
+{"module":"animal","method":"cetacean","seed":42,"test":"animal > 42 > cetacean","args":[],"results":["Fraser’s Dolphin"]}
+{"module":"animal","method":"cow","seed":1211,"test":"animal > 1211 > cow","args":[],"results":["Tux-Zillertal"]}
+{"module":"animal","method":"cow","seed":1337,"test":"animal > 1337 > cow","args":[],"results":["Butana cattle"]}
+{"module":"animal","method":"cow","seed":42,"test":"animal > 42 > cow","args":[],"results":["Estonian Holstein"]}
+{"module":"animal","method":"crocodilia","seed":1211,"test":"animal > 1211 > crocodilia","args":[],"results":["West African Crocodile"]}
+{"module":"animal","method":"crocodilia","seed":1337,"test":"animal > 1337 > crocodilia","args":[],"results":["Chinese Alligator"]}
+{"module":"animal","method":"crocodilia","seed":42,"test":"animal > 42 > crocodilia","args":[],"results":["Cuvier’s Dwarf Caiman"]}
+{"module":"animal","method":"dog","seed":1211,"test":"animal > 1211 > dog","args":[],"results":["Tibetan Terrier"]}
+{"module":"animal","method":"dog","seed":1337,"test":"animal > 1337 > dog","args":[],"results":["Chortai"]}
+{"module":"animal","method":"dog","seed":42,"test":"animal > 42 > dog","args":[],"results":["Garafian Shepherd"]}
+{"module":"animal","method":"fish","seed":1211,"test":"animal > 1211 > fish","args":[],"results":["Southern rough shrimp"]}
+{"module":"animal","method":"fish","seed":1337,"test":"animal > 1337 > fish","args":[],"results":["Capelin"]}
+{"module":"animal","method":"fish","seed":42,"test":"animal > 42 > fish","args":[],"results":["European anchovy"]}
+{"module":"animal","method":"horse","seed":1211,"test":"animal > 1211 > horse","args":[],"results":["Ukrainian Riding Horse"]}
+{"module":"animal","method":"horse","seed":1337,"test":"animal > 1337 > horse","args":[],"results":["Colorado Ranger"]}
+{"module":"animal","method":"horse","seed":42,"test":"animal > 42 > horse","args":[],"results":["Furioso-North Star"]}
+{"module":"animal","method":"insect","seed":1211,"test":"animal > 1211 > insect","args":[],"results":["Western paper wasp"]}
+{"module":"animal","method":"insect","seed":1337,"test":"animal > 1337 > insect","args":[],"results":["Erythrina gall wasp"]}
+{"module":"animal","method":"insect","seed":42,"test":"animal > 42 > insect","args":[],"results":["Gouty oak gall"]}
+{"module":"animal","method":"lion","seed":1211,"test":"animal > 1211 > lion","args":[],"results":["West African Lion"]}
+{"module":"animal","method":"lion","seed":1337,"test":"animal > 1337 > lion","args":[],"results":["Barbary Lion"]}
+{"module":"animal","method":"lion","seed":42,"test":"animal > 42 > lion","args":[],"results":["Cape lion"]}
+{"module":"animal","method":"petName","seed":1211,"test":"animal > 1211 > petName","args":[],"results":["Scout"]}
+{"module":"animal","method":"petName","seed":1337,"test":"animal > 1337 > petName","args":[],"results":["Cooper"]}
+{"module":"animal","method":"petName","seed":42,"test":"animal > 42 > petName","args":[],"results":["Ginger"]}
+{"module":"animal","method":"rabbit","seed":1211,"test":"animal > 1211 > rabbit","args":[],"results":["Silver Marten"]}
+{"module":"animal","method":"rabbit","seed":1337,"test":"animal > 1337 > rabbit","args":[],"results":["Cinnamon"]}
+{"module":"animal","method":"rabbit","seed":42,"test":"animal > 42 > rabbit","args":[],"results":["English Spot"]}
+{"module":"animal","method":"rodent","seed":1211,"test":"animal > 1211 > rodent","args":[],"results":["Strong tuco-tuco"]}
+{"module":"animal","method":"rodent","seed":1337,"test":"animal > 1337 > rodent","args":[],"results":["Crested porcupine"]}
+{"module":"animal","method":"rodent","seed":42,"test":"animal > 42 > rodent","args":[],"results":["Famatina chinchilla rat"]}
+{"module":"animal","method":"snake","seed":1211,"test":"animal > 1211 > snake","args":[],"results":["Urutu"]}
+{"module":"animal","method":"snake","seed":1337,"test":"animal > 1337 > snake","args":[],"results":["Cuban wood snake"]}
+{"module":"animal","method":"snake","seed":42,"test":"animal > 42 > snake","args":[],"results":["Grand Canyon rattlesnake"]}
+{"module":"animal","method":"type","seed":1211,"test":"animal > 1211 > type","args":[],"results":["turtle"]}
+{"module":"animal","method":"type","seed":1337,"test":"animal > 1337 > type","args":[],"results":["eagle"]}
+{"module":"animal","method":"type","seed":42,"test":"animal > 42 > type","args":[],"results":["frog"]}

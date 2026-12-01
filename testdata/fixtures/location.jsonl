@@ -1,0 +1,153 @@
+{"module":"location","method":"buildingNumber","seed":1211,"test":"location > 1211 > buildingNumber","args":[],"results":["929"]}
+{"module":"location","method":"buildingNumber","seed":1337,"test":"location > 1337 > buildingNumber","args":[],"results":["22435"]}
+{"module":"location","method":"buildingNumber","seed":42,"test":"location > 42 > buildingNumber","args":[],"results":["9751"]}
+{"module":"location","method":"cardinalDirection","seed":1211,"test":"location > 1211 > cardinalDirection > noArgs","args":[],"results":["West"]}
+{"module":"location","method":"cardinalDirection","seed":1211,"test":"location > 1211 > cardinalDirection > with abbreviated option","args":[{"abbreviated":true}],"results":["W"]}
+{"module":"location","method":"cardinalDirection","seed":1337,"test":"location > 1337 > cardinalDirection > noArgs","args":[],"results":["East"]}
+{"module":"location","method":"cardinalDirection","seed":1337,"test":"location > 1337 > cardinalDirection > with abbreviated option","args":[{"abbreviated":true}],"results":["E"]}
+{"module":"location","method":"cardinalDirection","seed":42,"test":"location > 42 > cardinalDirection > noArgs","args":[],"results":["East"]}
+{"module":"location","method":"cardinalDirection","seed":42,"test":"location > 42 > cardinalDirection > with abbreviated option","args":[{"abbreviated":true}],"results":["E"]}
+{"module":"location","method":"city","seed":1211,"test":"location > 1211 > city","args":[],"results":["The Villages"]}
+{"module":"location","method":"city","seed":1337,"test":"location > 1337 > city","args":[],"results":["East Esperanza"]}
+{"module":"location","method":"city","seed":42,"test":"location > 42 > city","args":[],"results":["Fort Chauncey"]}
+{"module":"location","method":"continent","seed":1211,"test":"location > 1211 > continent","args":[],"results":["South America"]}
+{"module":"location","method":"continent","seed":1337,"test":"location > 1337 > continent","args":[],"results":["Antarctica"]}
+{"module":"location","method":"continent","seed":42,"test":"location > 42 > continent","args":[],"results":["Asia"]}
+{"module":"location","method":"country","seed":1211,"test":"location > 1211 > country","args":[],"results":["Uganda"]}
+{"module":"location","method":"country","seed":1337,"test":"location > 1337 > country","args":[],"results":["Egypt"]}
+{"module":"location","method":"country","seed":42,"test":"location > 42 > country","args":[],"results":["Guinea"]}
+{"module":"location","method":"countryCode","seed":1211,"test":"location > 1211 > countryCode > noArgs","args":[],"results":["UM"]}
+{"module":"location","method":"countryCode","seed":1211,"test":"location > 1211 > countryCode > with string alpha-2","args":["alpha-2"],"results":["UM"]}
+{"module":"location","method":"countryCode","seed":1211,"test":"location > 1211 > countryCode > with string alpha-3","args":["alpha-3"],"results":["UMI"]}
+{"module":"location","method":"countryCode","seed":1211,"test":"location > 1211 > countryCode > with string numeric","args":["numeric"],"results":["581"]}
+{"module":"location","method":"countryCode","seed":1211,"test":"location > 1211 > countryCode > with variant option alpha-2","args":[{"variant":"alpha-2"}],"results":["UM"]}
+{"module":"location","method":"countryCode","seed":1211,"test":"location > 1211 > countryCode > with variant option alpha-3","args":[{"variant":"alpha-3"}],"results":["UMI"]}
+{"module":"location","method":"countryCode","seed":1211,"test":"location > 1211 > countryCode > with variant option numeric","args":[{"variant":"numeric"}],"results":["581"]}
+{"module":"location","method":"countryCode","seed":1337,"test":"location > 1337 > countryCode > noArgs","args":[],"results":["EH"]}
+{"module":"location","method":"countryCode","seed":1337,"test":"location > 1337 > countryCode > with string alpha-2","args":["alpha-2"],"results":["EH"]}
+{"module":"location","method":"countryCode","seed":1337,"test":"location > 1337 > countryCode > with string alpha-3","args":["alpha-3"],"results":["ESH"]}
+{"module":"location","method":"countryCode","seed":1337,"test":"location > 1337 > countryCode > with string numeric","args":["numeric"],"results":["732"]}
+{"module":"location","method":"countryCode","seed":1337,"test":"location > 1337 > countryCode > with variant option alpha-2","args":[{"variant":"alpha-2"}],"results":["EH"]}
+{"module":"location","method":"countryCode","seed":1337,"test":"location > 1337 > countryCode > with variant option alpha-3","args":[{"variant":"alpha-3"}],"results":["ESH"]}
+{"module":"location","method":"countryCode","seed":1337,"test":"location > 1337 > countryCode > with variant option numeric","args":[{"variant":"numeric"}],"results":["732"]}
+{"module":"location","method":"countryCode","seed":42,"test":"location > 42 > countryCode > noArgs","args":[],"results":["GY"]}
+{"module":"location","method":"countryCode","seed":42,"test":"location > 42 > countryCode > with string alpha-2","args":["alpha-2"],"results":["GY"]}
+{"module":"location","method":"countryCode","seed":42,"test":"location > 42 > countryCode > with string alpha-3","args":["alpha-3"],"results":["GUY"]}
+{"module":"location","method":"countryCode","seed":42,"test":"location > 42 > countryCode > with string numeric","args":["numeric"],"results":["328"]}
+{"module":"location","method":"countryCode","seed":42,"test":"location > 42 > countryCode > with variant option alpha-2","args":[{"variant":"alpha-2"}],"results":["GY"]}
+{"module":"location","method":"countryCode","seed":42,"test":"location > 42 > countryCode > with variant option alpha-3","args":[{"variant":"alpha-3"}],"results":["GUY"]}
+{"module":"location","method":"countryCode","seed":42,"test":"location > 42 > countryCode > with variant option numeric","args":[{"variant":"numeric"}],"results":["328"]}
+{"module":"location","method":"county","seed":1211,"test":"location > 1211 > county","args":[],"results":["Tyne and Wear"]}
+{"module":"location","method":"county","seed":1337,"test":"location > 1337 > county","args":[],"results":["Morgan County"]}
+{"module":"location","method":"county","seed":42,"test":"location > 42 > county","args":[],"results":["Borders"]}
+{"module":"location","method":"direction","seed":1211,"test":"location > 1211 > direction > noArgs","args":[],"results":["Southwest"]}
+{"module":"location","method":"direction","seed":1211,"test":"location > 1211 > direction > with abbreviated option","args":[{"abbreviated":true}],"results":["SW"]}
+{"module":"location","method":"direction","seed":1337,"test":"location > 1337 > direction > noArgs","args":[],"results":["South"]}
+{"module":"location","method":"direction","seed":1337,"test":"location > 1337 > direction > with abbreviated option","args":[{"abbreviated":true}],"results":["S"]}
+{"module":"location","method":"direction","seed":42,"test":"location > 42 > direction > noArgs","args":[],"results":["South"]}
+{"module":"location","method":"direction","seed":42,"test":"location > 42 > direction > with abbreviated option","args":[{"abbreviated":true}],"results":["S"]}
+{"module":"location","method":"language","seed":1211,"test":"location > 1211 > language","args":[],"results":[{"name":"Tagalog","alpha2":"tl","alpha3":"tgl"}]}
+{"module":"location","method":"language","seed":1337,"test":"location > 1337 > language","args":[],"results":[{"name":"Russian","alpha2":"ru","alpha3":"rus"}]}
+{"module":"location","method":"language","seed":42,"test":"location > 42 > language","args":[],"results":[{"name":"Gujarati","alpha2":"gu","alpha3":"guj"}]}
+{"module":"location","method":"latitude","seed":1211,"test":"location > 1211 > latitude > noArgs","args":[],"results":[77.1337]}
+{"module":"location","method":"latitude","seed":1211,"test":"location > 1211 > latitude > with max and min option","args":[{"max":10,"min":-10}],"results":[8.5704]}
+{"module":"location","method":"latitude","seed":1211,"test":"location > 1211 > latitude > with max option","args":[{"max":10}],"results":[2.8521]}
+{"module":"location","method":"latitude","seed":1211,"test":"location > 1211 > latitude > with max, min and precision option","args":[{"max":10,"min":-10,"precision":10}],"results":[8.5704030781]}
+{"module":"location","method":"latitude","seed":1211,"test":"location > 1211 > latitude > with min option","args":[{"min":-10}],"results":[82.8521]}
+{"module":"location","method":"latitude","seed":1211,"test":"location > 1211 > latitude > with precision option","args":[{"precision":10}],"results":[77.1336277025]}
+{"module":"location","method":"latitude","seed":1337,"test":"location > 1337 > latitude > noArgs","args":[],"results":[-42.8356]}
+{"module":"location","method":"latitude","seed":1337,"test":"location > 1337 > latitude > with max and min option","args":[{"max":10,"min":-10}],"results":[-4.7595]}
+{"module":"location","method":"latitude","seed":1337,"test":"location > 1337 > latitude > with max option","args":[{"max":10}],"results":[-63.7976]}
+{"module":"location","method":"latitude","seed":1337,"test":"location > 1337 > latitude > with max, min and precision option","args":[{"max":10,"min":-10,"precision":10}],"results":[-4.7595064997]}
+{"module":"location","method":"latitude","seed":1337,"test":"location > 1337 > latitude > with min option","args":[{"min":-10}],"results":[16.2024]}
+{"module":"location","method":"latitude","seed":1337,"test":"location > 1337 > latitude > with precision option","args":[{"precision":10}],"results":[-42.8355584972]}
+{"module":"location","method":"latitude","seed":42,"test":"location > 42 > latitude > noArgs","args":[],"results":[-22.5828]}
+{"module":"location","method":"latitude","seed":42,"test":"location > 42 > latitude > with max and min option","args":[{"max":10,"min":-10}],"results":[-2.5092]}
+{"module":"location","method":"latitude","seed":42,"test":"location > 42 > latitude > with max option","args":[{"max":10}],"results":[-52.546]}
+{"module":"location","method":"latitude","seed":42,"test":"location > 42 > latitude > with max, min and precision option","args":[{"max":10,"min":-10,"precision":10}],"results":[-2.5091976231]}
+{"module":"location","method":"latitude","seed":42,"test":"location > 42 > latitude > with min option","args":[{"min":-10}],"results":[27.454]}
+{"module":"location","method":"latitude","seed":42,"test":"location > 42 > latitude > with precision option","args":[{"precision":10}],"results":[-22.5827786075]}
+{"module":"location","method":"longitude","seed":1211,"test":"location > 1211 > longitude > noArgs","args":[],"results":[154.2673]}
+{"module":"location","method":"longitude","seed":1211,"test":"location > 1211 > longitude > with max and min option","args":[{"max":10,"min":-10}],"results":[8.5704]}
+{"module":"location","method":"longitude","seed":1211,"test":"location > 1211 > longitude > with max option","args":[{"max":10}],"results":[-3.5811]}
+{"module":"location","method":"longitude","seed":1211,"test":"location > 1211 > longitude > with max, min and precision option","args":[{"max":10,"min":-10,"precision":10}],"results":[8.5704030781]}
+{"module":"location","method":"longitude","seed":1211,"test":"location > 1211 > longitude > with min option","args":[{"min":-10}],"results":[166.4189]}
+{"module":"location","method":"longitude","seed":1211,"test":"location > 1211 > longitude > with precision option","args":[{"precision":10}],"results":[154.267255405]}
+{"module":"location","method":"longitude","seed":1337,"test":"location > 1337 > longitude > noArgs","args":[],"results":[-85.6711]}
+{"module":"location","method":"longitude","seed":1337,"test":"location > 1337 > longitude > with max and min option","args":[{"max":10,"min":-10}],"results":[-4.7595]}
+{"module":"location","method":"longitude","seed":1337,"test":"location > 1337 > longitude > with max option","args":[{"max":10}],"results":[-130.2153]}
+{"module":"location","method":"longitude","seed":1337,"test":"location > 1337 > longitude > with max, min and precision option","args":[{"max":10,"min":-10,"precision":10}],"results":[-4.7595064997]}
+{"module":"location","method":"longitude","seed":1337,"test":"location > 1337 > longitude > with min option","args":[{"min":-10}],"results":[39.7847]}
+{"module":"location","method":"longitude","seed":1337,"test":"location > 1337 > longitude > with precision option","args":[{"precision":10}],"results":[-85.6711169944]}
+{"module":"location","method":"longitude","seed":42,"test":"location > 42 > longitude > noArgs","args":[],"results":[-45.1656]}
+{"module":"location","method":"longitude","seed":42,"test":"location > 42 > longitude > with max and min option","args":[{"max":10,"min":-10}],"results":[-2.5092]}
+{"module":"location","method":"longitude","seed":42,"test":"location > 42 > longitude > with max option","args":[{"max":10}],"results":[-108.8374]}
+{"module":"location","method":"longitude","seed":42,"test":"location > 42 > longitude > with max, min and precision option","args":[{"max":10,"min":-10,"precision":10}],"results":[-2.5091976231]}
+{"module":"location","method":"longitude","seed":42,"test":"location > 42 > longitude > with min option","args":[{"min":-10}],"results":[61.1626]}
+{"module":"location","method":"longitude","seed":42,"test":"location > 42 > longitude > with precision option","args":[{"precision":10}],"results":[-45.165557215]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1211,"test":"location > 1211 > nearbyGPSCoordinate > near origin","args":[{"origin":[0,0]}],"results":[[-0.0559064403336199,0.11599406649133925]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1211,"test":"location > 1211 > nearbyGPSCoordinate > noArgs","args":[],"results":[[77.1337,141.6498]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1211,"test":"location > 1211 > nearbyGPSCoordinate > only isMetric","args":[{"isMetric":true}],"results":[[77.1337,141.6498]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1211,"test":"location > 1211 > nearbyGPSCoordinate > only radius","args":[{"radius":12}],"results":[[77.1337,141.6498]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1211,"test":"location > 1211 > nearbyGPSCoordinate > with origin and isMetric","args":[{"origin":[37,-13],"isMetric":true}],"results":[[36.96526016799632,-12.927922179282291]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1211,"test":"location > 1211 > nearbyGPSCoordinate > with origin and radius","args":[{"origin":[37,-13],"radius":15}],"results":[[36.91613839546868,-12.826004866809171]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1211,"test":"location > 1211 > nearbyGPSCoordinate > with origin, radius and isMetric","args":[{"origin":[37,-13],"radius":15,"isMetric":true}],"results":[[36.94789219602537,-12.891887302377313]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1211,"test":"location > 1211 > nearbyGPSCoordinate > with radius and isMetric","args":[{"radius":15,"isMetric":true}],"results":[[77.1337,141.6498]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1337,"test":"location > 1337 > nearbyGPSCoordinate > near origin","args":[{"origin":[0,0]}],"results":[[0.022796893471297014,-0.00172567387755862]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1337,"test":"location > 1337 > nearbyGPSCoordinate > noArgs","args":[],"results":[[-42.8356,-122.8738]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1337,"test":"location > 1337 > nearbyGPSCoordinate > only isMetric","args":[{"isMetric":true}],"results":[[-42.8356,-122.8738]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1337,"test":"location > 1337 > nearbyGPSCoordinate > only radius","args":[{"radius":12}],"results":[[-42.8356,-122.8738]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1337,"test":"location > 1337 > nearbyGPSCoordinate > with origin and isMetric","args":[{"origin":[37,-13],"isMetric":true}],"results":[[37.014162112434576,-13.001072040254485]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1337,"test":"location > 1337 > nearbyGPSCoordinate > with origin and radius","args":[{"origin":[37,-13],"radius":15}],"results":[[37.034199804933436,-13.002588848786104]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1337,"test":"location > 1337 > nearbyGPSCoordinate > with origin, radius and isMetric","args":[{"origin":[37,-13],"radius":15,"isMetric":true}],"results":[[37.02125209810485,-13.001608736321373]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":1337,"test":"location > 1337 > nearbyGPSCoordinate > with radius and isMetric","args":[{"radius":15,"isMetric":true}],"results":[[-42.8356,-122.8738]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":42,"test":"location > 42 > nearbyGPSCoordinate > near origin","args":[{"origin":[0,0]}],"results":[[0.09716177782431099,-0.0966009319947716]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":42,"test":"location > 42 > nearbyGPSCoordinate > noArgs","args":[],"results":[[-22.5828,162.2572]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":42,"test":"location > 42 > nearbyGPSCoordinate > only isMetric","args":[{"isMetric":true}],"results":[[-22.5828,162.2572]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":42,"test":"location > 42 > nearbyGPSCoordinate > only radius","args":[{"radius":12}],"results":[[-22.5828,162.2572]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":42,"test":"location > 42 > nearbyGPSCoordinate > with origin and isMetric","args":[{"origin":[37,-13],"isMetric":true}],"results":[[37.06038001199696,-13.060031481137685]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":42,"test":"location > 42 > nearbyGPSCoordinate > with origin and radius","args":[{"origin":[37,-13],"radius":15}],"results":[[37.14574901717946,-13.144907711778615]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":42,"test":"location > 42 > nearbyGPSCoordinate > with origin, radius and isMetric","args":[{"origin":[37,-13],"radius":15,"isMetric":true}],"results":[[37.09056366755245,-13.090040907920184]]}
+{"module":"location","method":"nearbyGPSCoordinate","seed":42,"test":"location > 42 > nearbyGPSCoordinate > with radius and isMetric","args":[{"radius":15,"isMetric":true}],"results":[[-22.5828,162.2572]]}
+{"module":"location","method":"ordinalDirection","seed":1211,"test":"location > 1211 > ordinalDirection > noArgs","args":[],"results":["Southwest"]}
+{"module":"location","method":"ordinalDirection","seed":1211,"test":"location > 1211 > ordinalDirection > with abbreviated option","args":[{"abbreviated":true}],"results":["SW"]}
+{"module":"location","method":"ordinalDirection","seed":1337,"test":"location > 1337 > ordinalDirection > noArgs","args":[],"results":["Northwest"]}
+{"module":"location","method":"ordinalDirection","seed":1337,"test":"location > 1337 > ordinalDirection > with abbreviated option","args":[{"abbreviated":true}],"results":["NW"]}
+{"module":"location","method":"ordinalDirection","seed":42,"test":"location > 42 > ordinalDirection > noArgs","args":[],"results":["Northwest"]}
+{"module":"location","method":"ordinalDirection","seed":42,"test":"location > 42 > ordinalDirection > with abbreviated option","args":[{"abbreviated":true}],"results":["NW"]}
+{"module":"location","method":"postalAddress","seed":1211,"test":"location > 1211 > postalAddress","args":[],"results":["Suite 396\n736 St Mary's Road\nStromanhaven\nNew Jersey\n39739"]}
+{"module":"location","method":"postalAddress","seed":1337,"test":"location > 1337 > postalAddress","args":[],"results":["34352 Salisbury Road\nSouth Willyport\nSouth Carolina\n45712"]}
+{"module":"location","method":"postalAddress","seed":42,"test":"location > 42 > postalAddress","args":[],"results":["751 Lilliana Rapid\nFort Collinberg\nNebraska\n26123"]}
+{"module":"location","method":"secondaryAddress","seed":1211,"test":"location > 1211 > secondaryAddress","args":[],"results":["Suite 929"]}
+{"module":"location","method":"secondaryAddress","seed":1337,"test":"location > 1337 > secondaryAddress","args":[],"results":["Apt. 224"]}
+{"module":"location","method":"secondaryAddress","seed":42,"test":"location > 42 > secondaryAddress","args":[],"results":["Apt. 975"]}
+{"module":"location","method":"state","seed":1211,"test":"location > 1211 > state > noArgs","args":[],"results":["Washington"]}
+{"module":"location","method":"state","seed":1211,"test":"location > 1211 > state > with options","args":[{"abbreviated":true}],"results":["WA"]}
+{"module":"location","method":"state","seed":1337,"test":"location > 1337 > state > noArgs","args":[],"results":["Indiana"]}
+{"module":"location","method":"state","seed":1337,"test":"location > 1337 > state > with options","args":[{"abbreviated":true}],"results":["IN"]}
+{"module":"location","method":"state","seed":42,"test":"location > 42 > state > noArgs","args":[],"results":["Maine"]}
+{"module":"location","method":"state","seed":42,"test":"location > 42 > state > with options","args":[{"abbreviated":true}],"results":["ME"]}
+{"module":"location","method":"street","seed":1211,"test":"location > 1211 > street","args":[],"results":["W Chestnut Street"]}
+{"module":"location","method":"street","seed":1337,"test":"location > 1337 > street","args":[],"results":["Jennie Gateway"]}
+{"module":"location","method":"street","seed":42,"test":"location > 42 > street","args":[],"results":["Mitchell Crest"]}
+{"module":"location","method":"streetAddress","seed":1211,"test":"location > 1211 > streetAddress > noArgs","args":[],"results":["929 S Broad Street"]}
+{"module":"location","method":"streetAddress","seed":1211,"test":"location > 1211 > streetAddress > with boolean","args":[false],"results":["929 S Broad Street"]}
+{"module":"location","method":"streetAddress","seed":1211,"test":"location > 1211 > streetAddress > with useFullAddress options","args":[{"useFullAddress":true}],"results":["929 S Broad Street Suite 468"]}
+{"module":"location","method":"streetAddress","seed":1337,"test":"location > 1337 > streetAddress > noArgs","args":[],"results":["22435 Brian Hills"]}
+{"module":"location","method":"streetAddress","seed":1337,"test":"location > 1337 > streetAddress > with boolean","args":[false],"results":["22435 Brian Hills"]}
+{"module":"location","method":"streetAddress","seed":1337,"test":"location > 1337 > streetAddress > with useFullAddress options","args":[{"useFullAddress":true}],"results":["22435 Brian Hills Suite 294"]}
+{"module":"location","method":"streetAddress","seed":42,"test":"location > 42 > streetAddress > noArgs","args":[],"results":["9751 Lilliana Rapid"]}
+{"module":"location","method":"streetAddress","seed":42,"test":"location > 42 > streetAddress > with boolean","args":[false],"results":["9751 Lilliana Rapid"]}
+{"module":"location","method":"streetAddress","seed":42,"test":"location > 42 > streetAddress > with useFullAddress options","args":[{"useFullAddress":true}],"results":["9751 Lilliana Rapid Apt. 982"]}
+{"module":"location","method":"timeZone","seed":1211,"test":"location > 1211 > timeZone","args":[],"results":["Pacific/Fiji"]}
+{"module":"location","method":"timeZone","seed":1337,"test":"location > 1337 > timeZone","args":[],"results":["America/Guadeloupe"]}
+{"module":"location","method":"timeZone","seed":42,"test":"location > 42 > timeZone","args":[],"results":["America/North_Dakota/Center"]}
+{"module":"location","method":"zipCode","seed":1211,"test":"location > 1211 > zipCode > noArgs","args":[],"results":["82966-7368"]}
+{"module":"location","method":"zipCode","seed":1211,"test":"location > 1211 > zipCode > with format option","args":[{"format":"###-###"}],"results":["982-966"]}
+{"module":"location","method":"zipCode","seed":1211,"test":"location > 1211 > zipCode > with string","args":["###"],"results":["982"]}
+{"module":"location","method":"zipCode","seed":1337,"test":"location > 1337 > zipCode > noArgs","args":[],"results":["12435"]}
+{"module":"location","method":"zipCode","seed":1337,"test":"location > 1337 > zipCode > with format option","args":[{"format":"###-###"}],"results":["212-435"]}
+{"module":"location","method":"zipCode","seed":1337,"test":"location > 1337 > zipCode > with string","args":["###"],"results":["212"]}
+{"module":"location","method":"zipCode","seed":42,"test":"location > 42 > zipCode > noArgs","args":[],"results":["97511"]}
+{"module":"location","method":"zipCode","seed":42,"test":"location > 42 > zipCode > with format option","args":[{"format":"###-###"}],"results":["397-511"]}
+{"module":"location","method":"zipCode","seed":42,"test":"location > 42 > zipCode > with string","args":["###"],"results":["397"]}

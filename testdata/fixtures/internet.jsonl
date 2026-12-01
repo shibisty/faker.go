@@ -1,0 +1,189 @@
+{"module":"internet","method":"displayName","seed":1211,"test":"internet > 1211 > displayName > noArgs","args":[],"results":["Dallas_Pfannerstill35"]}
+{"module":"internet","method":"displayName","seed":1211,"test":"internet > 1211 > displayName > with Chinese names","args":[{"firstName":"大羽","lastName":"陳"}],"results":["大羽89"]}
+{"module":"internet","method":"displayName","seed":1211,"test":"internet > 1211 > displayName > with Cyrillic names","args":[{"firstName":"Фёдор","lastName":"Достоевский"}],"results":["Фёдор89"]}
+{"module":"internet","method":"displayName","seed":1211,"test":"internet > 1211 > displayName > with Latin names","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane89"]}
+{"module":"internet","method":"displayName","seed":1211,"test":"internet > 1211 > displayName > with accented names","args":[{"firstName":"Hélene","lastName":"Müller"}],"results":["Hélene89"]}
+{"module":"internet","method":"displayName","seed":1211,"test":"internet > 1211 > displayName > with all option","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane89"]}
+{"module":"internet","method":"displayName","seed":1211,"test":"internet > 1211 > displayName > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane_Ernser67"]}
+{"module":"internet","method":"displayName","seed":1211,"test":"internet > 1211 > displayName > with lastName option","args":[{"lastName":"Doe"}],"results":["Dallas_Doe67"]}
+{"module":"internet","method":"displayName","seed":1337,"test":"internet > 1337 > displayName > noArgs","args":[],"results":["Elda.Lebsack97"]}
+{"module":"internet","method":"displayName","seed":1337,"test":"internet > 1337 > displayName > with Chinese names","args":[{"firstName":"大羽","lastName":"陳"}],"results":["大羽15"]}
+{"module":"internet","method":"displayName","seed":1337,"test":"internet > 1337 > displayName > with Cyrillic names","args":[{"firstName":"Фёдор","lastName":"Достоевский"}],"results":["Фёдор15"]}
+{"module":"internet","method":"displayName","seed":1337,"test":"internet > 1337 > displayName > with Latin names","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane15"]}
+{"module":"internet","method":"displayName","seed":1337,"test":"internet > 1337 > displayName > with accented names","args":[{"firstName":"Hélene","lastName":"Müller"}],"results":["Hélene15"]}
+{"module":"internet","method":"displayName","seed":1337,"test":"internet > 1337 > displayName > with all option","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane15"]}
+{"module":"internet","method":"displayName","seed":1337,"test":"internet > 1337 > displayName > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane.Gorczany"]}
+{"module":"internet","method":"displayName","seed":1337,"test":"internet > 1337 > displayName > with lastName option","args":[{"lastName":"Doe"}],"results":["Elda.Doe"]}
+{"module":"internet","method":"displayName","seed":42,"test":"internet > 42 > displayName > noArgs","args":[],"results":["Nikita.Cormier"]}
+{"module":"internet","method":"displayName","seed":42,"test":"internet > 42 > displayName > with Chinese names","args":[{"firstName":"大羽","lastName":"陳"}],"results":["大羽.陳95"]}
+{"module":"internet","method":"displayName","seed":42,"test":"internet > 42 > displayName > with Cyrillic names","args":[{"firstName":"Фёдор","lastName":"Достоевский"}],"results":["Фёдор.Достоевский95"]}
+{"module":"internet","method":"displayName","seed":42,"test":"internet > 42 > displayName > with Latin names","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane.Doe95"]}
+{"module":"internet","method":"displayName","seed":42,"test":"internet > 42 > displayName > with accented names","args":[{"firstName":"Hélene","lastName":"Müller"}],"results":["Hélene.Müller95"]}
+{"module":"internet","method":"displayName","seed":42,"test":"internet > 42 > displayName > with all option","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane.Doe95"]}
+{"module":"internet","method":"displayName","seed":42,"test":"internet > 42 > displayName > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane15"]}
+{"module":"internet","method":"displayName","seed":42,"test":"internet > 42 > displayName > with lastName option","args":[{"lastName":"Doe"}],"results":["Nikita15"]}
+{"module":"internet","method":"domainName","seed":1211,"test":"internet > 1211 > domainName","args":[],"results":["velvety-tarragon.com"]}
+{"module":"internet","method":"domainName","seed":1337,"test":"internet > 1337 > domainName","args":[],"results":["fatal-co-producer.com"]}
+{"module":"internet","method":"domainName","seed":42,"test":"internet > 42 > domainName","args":[],"results":["hospitable-unit.net"]}
+{"module":"internet","method":"domainSuffix","seed":1211,"test":"internet > 1211 > domainSuffix","args":[],"results":["org"]}
+{"module":"internet","method":"domainSuffix","seed":1337,"test":"internet > 1337 > domainSuffix","args":[],"results":["com"]}
+{"module":"internet","method":"domainSuffix","seed":42,"test":"internet > 42 > domainSuffix","args":[],"results":["info"]}
+{"module":"internet","method":"domainWord","seed":1211,"test":"internet > 1211 > domainWord","args":[],"results":["velvety-tarragon"]}
+{"module":"internet","method":"domainWord","seed":1337,"test":"internet > 1337 > domainWord","args":[],"results":["fatal-co-producer"]}
+{"module":"internet","method":"domainWord","seed":42,"test":"internet > 42 > domainWord","args":[],"results":["hospitable-unit"]}
+{"module":"internet","method":"email","seed":1211,"test":"internet > 1211 > email > noArgs","args":[],"results":["Zakary69@yahoo.com"]}
+{"module":"internet","method":"email","seed":1211,"test":"internet > 1211 > email > with all options","args":[{"allowSpecialCharacters":true,"firstName":"Jane","lastName":"Doe","provider":"fakerjs.dev"}],"results":["Jane_Doe89@fakerjs.dev"]}
+{"module":"internet","method":"email","seed":1211,"test":"internet > 1211 > email > with allowSpecialCharacters option","args":[{"allowSpecialCharacters":true}],"results":["Zakary69@yahoo.com"]}
+{"module":"internet","method":"email","seed":1211,"test":"internet > 1211 > email > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane68@yahoo.com"]}
+{"module":"internet","method":"email","seed":1211,"test":"internet > 1211 > email > with lastName option","args":[{"lastName":"Doe"}],"results":["Zakary_Doe@yahoo.com"]}
+{"module":"internet","method":"email","seed":1211,"test":"internet > 1211 > email > with provider option","args":[{"provider":"fakerjs.dev"}],"results":["Dallas35@fakerjs.dev"]}
+{"module":"internet","method":"email","seed":1337,"test":"internet > 1337 > email > noArgs","args":[],"results":["Jennie_Gerhold73@gmail.com"]}
+{"module":"internet","method":"email","seed":1337,"test":"internet > 1337 > email > with all options","args":[{"allowSpecialCharacters":true,"firstName":"Jane","lastName":"Doe","provider":"fakerjs.dev"}],"results":["Jane.Doe15@fakerjs.dev"]}
+{"module":"internet","method":"email","seed":1337,"test":"internet > 1337 > email > with allowSpecialCharacters option","args":[{"allowSpecialCharacters":true}],"results":["Jennie?Gerhold73@gmail.com"]}
+{"module":"internet","method":"email","seed":1337,"test":"internet > 1337 > email > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane.Klocko51@gmail.com"]}
+{"module":"internet","method":"email","seed":1337,"test":"internet > 1337 > email > with lastName option","args":[{"lastName":"Doe"}],"results":["Jennie.Doe51@gmail.com"]}
+{"module":"internet","method":"email","seed":1337,"test":"internet > 1337 > email > with provider option","args":[{"provider":"fakerjs.dev"}],"results":["Elda97@fakerjs.dev"]}
+{"module":"internet","method":"email","seed":42,"test":"internet > 42 > email > noArgs","args":[],"results":["Kevin60@hotmail.com"]}
+{"module":"internet","method":"email","seed":42,"test":"internet > 42 > email > with all options","args":[{"allowSpecialCharacters":true,"firstName":"Jane","lastName":"Doe","provider":"fakerjs.dev"}],"results":["Jane.Doe@fakerjs.dev"]}
+{"module":"internet","method":"email","seed":42,"test":"internet > 42 > email > with allowSpecialCharacters option","args":[{"allowSpecialCharacters":true}],"results":["Kevin60@hotmail.com"]}
+{"module":"internet","method":"email","seed":42,"test":"internet > 42 > email > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane.Mitchell15@hotmail.com"]}
+{"module":"internet","method":"email","seed":42,"test":"internet > 42 > email > with lastName option","args":[{"lastName":"Doe"}],"results":["Kevin.Doe15@hotmail.com"]}
+{"module":"internet","method":"email","seed":42,"test":"internet > 42 > email > with provider option","args":[{"provider":"fakerjs.dev"}],"results":["Nikita.Cormier@fakerjs.dev"]}
+{"module":"internet","method":"emoji","seed":1211,"test":"internet > 1211 > emoji > noArgs","args":[],"results":["🇺🇬"]}
+{"module":"internet","method":"emoji","seed":1211,"test":"internet > 1211 > emoji > with options","args":[{"types":["nature"]}],"results":["🦩"]}
+{"module":"internet","method":"emoji","seed":1337,"test":"internet > 1337 > emoji > noArgs","args":[],"results":["👩‍🎤"]}
+{"module":"internet","method":"emoji","seed":1337,"test":"internet > 1337 > emoji > with options","args":[{"types":["nature"]}],"results":["🐐"]}
+{"module":"internet","method":"emoji","seed":42,"test":"internet > 42 > emoji > noArgs","args":[],"results":["🦮"]}
+{"module":"internet","method":"emoji","seed":42,"test":"internet > 42 > emoji > with options","args":[{"types":["nature"]}],"results":["🐟"]}
+{"module":"internet","method":"exampleEmail","seed":1211,"test":"internet > 1211 > exampleEmail > noArgs","args":[],"results":["Zakary69@example.org"]}
+{"module":"internet","method":"exampleEmail","seed":1211,"test":"internet > 1211 > exampleEmail > with all options","args":[{"allowSpecialCharacters":true,"firstName":"Jane","lastName":"Doe"}],"results":["Jane_Doe@example.org"]}
+{"module":"internet","method":"exampleEmail","seed":1211,"test":"internet > 1211 > exampleEmail > with allowSpecialCharacters option","args":[{"allowSpecialCharacters":true}],"results":["Zakary69@example.org"]}
+{"module":"internet","method":"exampleEmail","seed":1211,"test":"internet > 1211 > exampleEmail > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane68@example.org"]}
+{"module":"internet","method":"exampleEmail","seed":1211,"test":"internet > 1211 > exampleEmail > with lastName option","args":[{"lastName":"Doe"}],"results":["Zakary_Doe@example.org"]}
+{"module":"internet","method":"exampleEmail","seed":1337,"test":"internet > 1337 > exampleEmail > noArgs","args":[],"results":["Jennie_Gerhold73@example.com"]}
+{"module":"internet","method":"exampleEmail","seed":1337,"test":"internet > 1337 > exampleEmail > with all options","args":[{"allowSpecialCharacters":true,"firstName":"Jane","lastName":"Doe"}],"results":["Jane/Doe27@example.com"]}
+{"module":"internet","method":"exampleEmail","seed":1337,"test":"internet > 1337 > exampleEmail > with allowSpecialCharacters option","args":[{"allowSpecialCharacters":true}],"results":["Jennie?Gerhold73@example.com"]}
+{"module":"internet","method":"exampleEmail","seed":1337,"test":"internet > 1337 > exampleEmail > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane.Klocko51@example.com"]}
+{"module":"internet","method":"exampleEmail","seed":1337,"test":"internet > 1337 > exampleEmail > with lastName option","args":[{"lastName":"Doe"}],"results":["Jennie.Doe51@example.com"]}
+{"module":"internet","method":"exampleEmail","seed":42,"test":"internet > 42 > exampleEmail > noArgs","args":[],"results":["Kevin60@example.net"]}
+{"module":"internet","method":"exampleEmail","seed":42,"test":"internet > 42 > exampleEmail > with all options","args":[{"allowSpecialCharacters":true,"firstName":"Jane","lastName":"Doe"}],"results":["Jane_Doe@example.net"]}
+{"module":"internet","method":"exampleEmail","seed":42,"test":"internet > 42 > exampleEmail > with allowSpecialCharacters option","args":[{"allowSpecialCharacters":true}],"results":["Kevin60@example.net"]}
+{"module":"internet","method":"exampleEmail","seed":42,"test":"internet > 42 > exampleEmail > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane.Mitchell15@example.net"]}
+{"module":"internet","method":"exampleEmail","seed":42,"test":"internet > 42 > exampleEmail > with lastName option","args":[{"lastName":"Doe"}],"results":["Kevin.Doe15@example.net"]}
+{"module":"internet","method":"httpMethod","seed":1211,"test":"internet > 1211 > httpMethod","args":[],"results":["PATCH"]}
+{"module":"internet","method":"httpMethod","seed":1337,"test":"internet > 1337 > httpMethod","args":[],"results":["POST"]}
+{"module":"internet","method":"httpMethod","seed":42,"test":"internet > 42 > httpMethod","args":[],"results":["POST"]}
+{"module":"internet","method":"httpStatusCode","seed":1211,"test":"internet > 1211 > httpStatusCode > noArgs","args":[],"results":[510]}
+{"module":"internet","method":"httpStatusCode","seed":1211,"test":"internet > 1211 > httpStatusCode > with options","args":[{"types":["clientError"]}],"results":[429]}
+{"module":"internet","method":"httpStatusCode","seed":1337,"test":"internet > 1337 > httpStatusCode > noArgs","args":[],"results":[201]}
+{"module":"internet","method":"httpStatusCode","seed":1337,"test":"internet > 1337 > httpStatusCode > with options","args":[{"types":["clientError"]}],"results":[407]}
+{"module":"internet","method":"httpStatusCode","seed":42,"test":"internet > 42 > httpStatusCode > noArgs","args":[],"results":[226]}
+{"module":"internet","method":"httpStatusCode","seed":42,"test":"internet > 42 > httpStatusCode > with options","args":[{"types":["clientError"]}],"results":[410]}
+{"module":"internet","method":"ip","seed":1211,"test":"internet > 1211 > ip","args":[],"results":["d4fe:fa7f:baec:9dc4:c48f:a8eb:f46f:b7c8"]}
+{"module":"internet","method":"ip","seed":1337,"test":"internet > 1337 > ip","args":[],"results":["40.159.131.70"]}
+{"module":"internet","method":"ip","seed":42,"test":"internet > 42 > ip","args":[],"results":["243.98.3.69"]}
+{"module":"internet","method":"ipv4","seed":1211,"test":"internet > 1211 > ipv4 > noArgs","args":[],"results":["237.179.127.46"]}
+{"module":"internet","method":"ipv4","seed":1211,"test":"internet > 1211 > ipv4 > with cidrBlock","args":[{"cidrBlock":"192.168.13.37/24"}],"results":["192.168.13.237"]}
+{"module":"internet","method":"ipv4","seed":1211,"test":"internet > 1211 > ipv4 > with network","args":[{"network":"multicast"}],"results":["238.219.55.242"]}
+{"module":"internet","method":"ipv4","seed":1337,"test":"internet > 1337 > ipv4 > noArgs","args":[],"results":["67.20.12.145"]}
+{"module":"internet","method":"ipv4","seed":1337,"test":"internet > 1337 > ipv4 > with cidrBlock","args":[{"cidrBlock":"192.168.13.37/24"}],"results":["192.168.13.67"]}
+{"module":"internet","method":"ipv4","seed":1337,"test":"internet > 1337 > ipv4 > with network","args":[{"network":"multicast"}],"results":["228.49.64.201"]}
+{"module":"internet","method":"ipv4","seed":42,"test":"internet > 42 > ipv4 > noArgs","args":[],"results":["95.225.220.121"]}
+{"module":"internet","method":"ipv4","seed":42,"test":"internet > 42 > ipv4 > with cidrBlock","args":[{"cidrBlock":"192.168.13.37/24"}],"results":["192.168.13.95"]}
+{"module":"internet","method":"ipv4","seed":42,"test":"internet > 42 > ipv4 > with network","args":[{"network":"multicast"}],"results":["229.254.29.199"]}
+{"module":"internet","method":"ipv6","seed":1211,"test":"internet > 1211 > ipv6 > noArgs","args":[],"results":["ed4f:efa7:fbae:c9dc:4c48:fa8e:bf46:fb7c"]}
+{"module":"internet","method":"ipv6","seed":1211,"test":"internet > 1211 > ipv6 > with cidrBlock overriding network","args":[{"cidrBlock":"2001:db8::/32","network":"loopback"}],"results":["2001:0db8:edb3:e4ba:39bf:ff4c:ac07:af50"]}
+{"module":"internet","method":"ipv6","seed":1211,"test":"internet > 1211 > ipv6 > with cidrBlock","args":[{"cidrBlock":"2001:db8:1234:5678::/53"}],"results":["2001:0db8:1234:576d:e4ba:39bf:ff4c:ac07"]}
+{"module":"internet","method":"ipv6","seed":1211,"test":"internet > 1211 > ipv6 > with dotted-decimal IPv4","args":[{"cidrBlock":"::ffff:192.0.2.128/120"}],"results":["0000:0000:0000:0000:0000:ffff:c000:02ed"]}
+{"module":"internet","method":"ipv6","seed":1211,"test":"internet > 1211 > ipv6 > with network","args":[{"network":"link-local"}],"results":["fe80:0000:0000:0000:edb3:e4ba:39bf:ff4c"]}
+{"module":"internet","method":"ipv6","seed":1337,"test":"internet > 1337 > ipv6 > noArgs","args":[],"results":["536a:7b5f:a28d:2f9b:b79c:a46e:a394:bc4f"]}
+{"module":"internet","method":"ipv6","seed":1337,"test":"internet > 1337 > ipv6 > with cidrBlock overriding network","args":[{"cidrBlock":"2001:db8::/32","network":"loopback"}],"results":["2001:0db8:4314:289f:4733:7595:522d:84b5"]}
+{"module":"internet","method":"ipv6","seed":1337,"test":"internet > 1337 > ipv6 > with cidrBlock","args":[{"cidrBlock":"2001:db8:1234:5678::/53"}],"results":["2001:0db8:1234:5218:289f:4733:7595:522d"]}
+{"module":"internet","method":"ipv6","seed":1337,"test":"internet > 1337 > ipv6 > with dotted-decimal IPv4","args":[{"cidrBlock":"::ffff:192.0.2.128/120"}],"results":["0000:0000:0000:0000:0000:ffff:c000:0243"]}
+{"module":"internet","method":"ipv6","seed":1337,"test":"internet > 1337 > ipv6 > with network","args":[{"network":"link-local"}],"results":["fe80:0000:0000:0000:4314:289f:4733:7595"]}
+{"module":"internet","method":"ipv6","seed":42,"test":"internet > 42 > ipv6 > noArgs","args":[],"results":["8ead:331d:df0f:c444:6b96:d368:ab4b:d1d3"]}
+{"module":"internet","method":"ipv6","seed":42,"test":"internet > 42 > ipv6 > with cidrBlock overriding network","args":[{"cidrBlock":"2001:db8::/32","network":"loopback"}],"results":["2001:0db8:5fe1:f362:bb63:9941:27f0:27ef"]}
+{"module":"internet","method":"ipv6","seed":42,"test":"internet > 42 > ipv6 > with cidrBlock","args":[{"cidrBlock":"2001:db8:1234:5678::/53"}],"results":["2001:0db8:1234:52ff:f362:bb63:9941:27f0"]}
+{"module":"internet","method":"ipv6","seed":42,"test":"internet > 42 > ipv6 > with dotted-decimal IPv4","args":[{"cidrBlock":"::ffff:192.0.2.128/120"}],"results":["0000:0000:0000:0000:0000:ffff:c000:025f"]}
+{"module":"internet","method":"ipv6","seed":42,"test":"internet > 42 > ipv6 > with network","args":[{"network":"link-local"}],"results":["fe80:0000:0000:0000:5fe1:f362:bb63:9941"]}
+{"module":"internet","method":"jwt","seed":1211,"test":"internet > 1211 > jwt > noArgs","args":[{"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpYXQiOjE1Nzc4Mjc1OTUsImV4cCI6MTU3Nzg0NzA4NSwibmJmIjoxNTc3ODQ3MDMyLCJpc3MiOiJIZXJtYW4sIFJ1bnRlIGFuZCBLZWxseSIsInN1YiI6ImRkMzkzNWZjLTZlOGYtNDM0Yi1iODVkLTY0NDI4YjJiNzM2MyIsImF1ZCI6Ijk3MGIyYjRjLTg3MzktNGQxZC04NzY3LTljOGVmZGQzYmQ1ZSIsImp0aSI6IjhjNzE0MjQzLWVmNjMtNDk5OS04OWRhLWRjZGU4NTg3NWQzZiJ9.f2VqUAXZlCKU8wGJfPV9H4qDj1eeVBExFATrtOy1ztr5Cp9avVZNMtsWSDBUO4pr"]}
+{"module":"internet","method":"jwt","seed":1211,"test":"internet > 1211 > jwt > with custom header","args":[{"header":{"alg":"ES256"},"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJFUzI1NiJ9.eyJpYXQiOjE1Nzc4MzA2MjMsImV4cCI6MTU3NzkwNzgxOSwibmJmIjoxNTc3ODQ4MDM2LCJpc3MiOiJSdW5vbGZzZG90dGlyLCBTY2h1bHR6IGFuZCBTaW1vbmlzIiwic3ViIjoiNmRkMzkzNWYtYzZlOC00ZjM0LThiODUtZDY0NDI4YjJiNzM2IiwiYXVkIjoiZDk3MGIyYjQtYzg3My00OWQxLWJkNzYtNzljOGVmZGQzYmQ1IiwianRpIjoiMDhjNzE0MjQtM2VmNi00Mzk5LWI5OWQtYWRjZGU4NTg3NWQzIn0.5f2VqUAXZlCKU8wGJfPV9H4qDj1eeVBExFATrtOy1ztr5Cp9avVZNMtsWSDBUO4p"]}
+{"module":"internet","method":"jwt","seed":1211,"test":"internet > 1211 > jwt > with custom payload","args":[{"payload":{"iss":"Acme"},"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpc3MiOiJBY21lIn0.TdZFGLlHOLEPqRRdAcmZLoWxYdiHwlQngjayH8HufpcQzt2HbHhMvsdBS6QsntzO"]}
+{"module":"internet","method":"jwt","seed":1337,"test":"internet > 1337 > jwt > noArgs","args":[{"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE1Nzc3NjQxMTAsImV4cCI6MTU3Nzc4ODE0MSwibmJmIjoxNTc3Nzc1MTQ4LCJpc3MiOiJXb29kIC0gSG93YXJkIiwic3ViIjoiYTJmN2NjNTYtOWMzNC00YTcyLWE2MzgtZDJmNjg4MGJmMjI1IiwiYXVkIjoiMDUwYzViN2YtZDk5Zi00NDAxLTlmZjctNWIwY2EzYWUyZTViIiwianRpIjoiODI3NzZjN2ItYzVlYi00ZTY3LWFlYTgtM2Y4YzM2NjgyYTAzIn0.VCpQZioHm1lu2UIL52g7eGtWAbbkq4D3IE0LkMkzaQgKyTx14Xs9FCyUTgIuh3cD"]}
+{"module":"internet","method":"jwt","seed":1337,"test":"internet > 1337 > jwt > with custom header","args":[{"header":{"alg":"ES256"},"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJFUzI1NiJ9.eyJpYXQiOjE1Nzc3NzMwMzksImV4cCI6MTU3Nzc4Njc1MCwibmJmIjoxNTc3Nzc2ODUyLCJpc3MiOiJHZXJob2xkIGFuZCBTb25zIiwic3ViIjoiYjE2YTJmN2MtYzU2OS00YzM0LThhNzItNjM4ZDJmNjg4MGJmIiwiYXVkIjoiMjViMDUwYzUtYjdmZC00OTlmLWI0MDEtZmY3NWIwY2EzYWUyIiwianRpIjoiNWI0ODI3NzYtYzdiYy00NWViLWFlNjctZWE4M2Y4YzM2NjgyIn0.1eJVCpQZioHm1lu2UIL52g7eGtWAbbkq4D3IE0LkMkzaQgKyTx14Xs9FCyUTgIuh"]}
+{"module":"internet","method":"jwt","seed":1337,"test":"internet > 1337 > jwt > with custom payload","args":[{"payload":{"iss":"Acme"},"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJBY21lIn0.9hsjwgYJ7nC7YrMNmpALbhFubpcwPbXqvv0JZa7nG0m3MlHuYPBzZf05WYulI0LF"]}
+{"module":"internet","method":"jwt","seed":42,"test":"internet > 42 > jwt > noArgs","args":[{"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE1Nzc4MzI1NDEsImV4cCI6MTU3Nzg5NTc4NSwibmJmIjoxNTc3ODcwNDAzLCJpc3MiOiJTdHJlaWNoIC0gQXVmZGVyaGFyIiwic3ViIjoiZmQzMjI0ODYtNDkyNC00NTdjLTkzODktMDkyMWZmYzQxYTcxIiwiYXVkIjoiMGU0YTQ4ODItZmNmZS00OWUxLTgzMDUtNjRkNTQ4MmMxZmMzIiwianRpIjoiZGJiYzE1MWQtOTUxNC00NWJhLWFlNzEtYmM4Yzc4NjAxMGE1In0.UfpKe4h9VODSNbTxOTj6eqOR0vpd7kWkwHmYXfuih2Bv3hUe8uZfFLeJmDDx5Pjb"]}
+{"module":"internet","method":"jwt","seed":42,"test":"internet > 42 > jwt > with custom header","args":[{"header":{"alg":"ES256"},"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJFUzI1NiJ9.eyJpYXQiOjE1Nzc3ODI3NjAsImV4cCI6MTU3Nzg2NDkwMiwibmJmIjoxNTc3ODQyODg3LCJpc3MiOiJCZWllciBhbmQgU29ucyIsInN1YiI6IjliMGZkMzIyLTQ4NjQtNDkyNC1hNTdjLTM4OTA5MjFmZmM0MSIsImF1ZCI6IjcxNzBlNGE0LTg4MmYtNGNmZS1iOWUxLTMwNTY0ZDU0ODJjMSIsImp0aSI6ImMzMGRiYmMxLTUxZDktNDUxNC04NWJhLWU3MWJjOGM3ODYwMSJ9.DjvUfpKe4h9VODSNbTxOTj6eqOR0vpd7kWkwHmYXfuih2Bv3hUe8uZfFLeJmDDx5"]}
+{"module":"internet","method":"jwt","seed":42,"test":"internet > 42 > jwt > with custom payload","args":[{"payload":{"iss":"Acme"},"refDate":"2020-01-01T00:00:00.000Z"}],"results":["eyJhbGciOiJIUzM4NCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJBY21lIn0.WJB993RBH1YPdbbiwqiB8imsMcvA2Ba4WXOi6Gr7u2UgFjwxbYMWTBV5c2kogPmh"]}
+{"module":"internet","method":"jwtAlgorithm","seed":1211,"test":"internet > 1211 > jwtAlgorithm","args":[],"results":["none"]}
+{"module":"internet","method":"jwtAlgorithm","seed":1337,"test":"internet > 1337 > jwtAlgorithm","args":[],"results":["HS256"]}
+{"module":"internet","method":"jwtAlgorithm","seed":42,"test":"internet > 42 > jwtAlgorithm","args":[],"results":["HS384"]}
+{"module":"internet","method":"mac","seed":1211,"test":"internet > 1211 > mac > noArgs","args":[],"results":["ee:3f:aa:c5:bd:ca"]}
+{"module":"internet","method":"mac","seed":1211,"test":"internet > 1211 > mac > with separator option","args":[{"separator":"-"}],"results":["ee-3f-aa-c5-bd-ca"]}
+{"module":"internet","method":"mac","seed":1211,"test":"internet > 1211 > mac > with separator","args":[":"],"results":["ee:3f:aa:c5:bd:ca"]}
+{"module":"internet","method":"mac","seed":1337,"test":"internet > 1337 > mac > noArgs","args":[],"results":["42:47:58:4f:b1:6a"]}
+{"module":"internet","method":"mac","seed":1337,"test":"internet > 1337 > mac > with separator option","args":[{"separator":"-"}],"results":["42-47-58-4f-b1-6a"]}
+{"module":"internet","method":"mac","seed":1337,"test":"internet > 1337 > mac > with separator","args":[":"],"results":["42:47:58:4f:b1:6a"]}
+{"module":"internet","method":"mac","seed":42,"test":"internet > 42 > mac > noArgs","args":[],"results":["5f:b9:22:0d:9b:0f"]}
+{"module":"internet","method":"mac","seed":42,"test":"internet > 42 > mac > with separator option","args":[{"separator":"-"}],"results":["5f-b9-22-0d-9b-0f"]}
+{"module":"internet","method":"mac","seed":42,"test":"internet > 42 > mac > with separator","args":[":"],"results":["5f:b9:22:0d:9b:0f"]}
+{"module":"internet","method":"password","seed":1211,"test":"internet > 1211 > password > noArgs","args":[],"results":["yu6biBbnj_oJsr5"]}
+{"module":"internet","method":"password","seed":1211,"test":"internet > 1211 > password > with length option","args":[{"length":10}],"results":["yu6biBbnj_"]}
+{"module":"internet","method":"password","seed":1211,"test":"internet > 1211 > password > with length, memorable, pattern and prefix option","args":[{"length":10,"memorable":false,"pattern":{"$regexp":"[0-9]","flags":""},"prefix":"test"}],"results":["test653618"]}
+{"module":"internet","method":"password","seed":1211,"test":"internet > 1211 > password > with memorable option","args":[{"memorable":false}],"results":["yu6biBbnj_oJsr5"]}
+{"module":"internet","method":"password","seed":1211,"test":"internet > 1211 > password > with pattern option","args":[{"pattern":{"$regexp":"[0-9]","flags":""}}],"results":["653618425553389"]}
+{"module":"internet","method":"password","seed":1211,"test":"internet > 1211 > password > with prefix option","args":[{"prefix":"test"}],"results":["testyu6biBbnj_o"]}
+{"module":"internet","method":"password","seed":1337,"test":"internet > 1337 > password > noArgs","args":[],"results":["90LR9fEKllCHXi2"]}
+{"module":"internet","method":"password","seed":1337,"test":"internet > 1337 > password > with length option","args":[{"length":10}],"results":["90LR9fEKll"]}
+{"module":"internet","method":"password","seed":1337,"test":"internet > 1337 > password > with length, memorable, pattern and prefix option","args":[{"length":10,"memorable":false,"pattern":{"$regexp":"[0-9]","flags":""},"prefix":"test"}],"results":["test909213"]}
+{"module":"internet","method":"password","seed":1337,"test":"internet > 1337 > password > with memorable option","args":[{"memorable":false}],"results":["90LR9fEKllCHXi2"]}
+{"module":"internet","method":"password","seed":1337,"test":"internet > 1337 > password > with pattern option","args":[{"pattern":{"$regexp":"[0-9]","flags":""}}],"results":["909213209301777"]}
+{"module":"internet","method":"password","seed":1337,"test":"internet > 1337 > password > with prefix option","args":[{"prefix":"test"}],"results":["test90LR9fEKllC"]}
+{"module":"internet","method":"password","seed":42,"test":"internet > 42 > password > noArgs","args":[],"results":["DfYsZdp522RJCLk"]}
+{"module":"internet","method":"password","seed":42,"test":"internet > 42 > password > with length option","args":[{"length":10}],"results":["DfYsZdp522"]}
+{"module":"internet","method":"password","seed":42,"test":"internet > 42 > password > with length, memorable, pattern and prefix option","args":[{"length":10,"memorable":false,"pattern":{"$regexp":"[0-9]","flags":""},"prefix":"test"}],"results":["test522319"]}
+{"module":"internet","method":"password","seed":42,"test":"internet > 42 > password > with memorable option","args":[{"memorable":false}],"results":["DfYsZdp522RJCLk"]}
+{"module":"internet","method":"password","seed":42,"test":"internet > 42 > password > with pattern option","args":[{"pattern":{"$regexp":"[0-9]","flags":""}}],"results":["522319233860266"]}
+{"module":"internet","method":"password","seed":42,"test":"internet > 42 > password > with prefix option","args":[{"prefix":"test"}],"results":["testDfYsZdp522R"]}
+{"module":"internet","method":"port","seed":1211,"test":"internet > 1211 > port","args":[],"results":[60851]}
+{"module":"internet","method":"port","seed":1337,"test":"internet > 1337 > port","args":[],"results":[17172]}
+{"module":"internet","method":"port","seed":42,"test":"internet > 42 > port","args":[],"results":[24546]}
+{"module":"internet","method":"protocol","seed":1211,"test":"internet > 1211 > protocol","args":[],"results":["https"]}
+{"module":"internet","method":"protocol","seed":1337,"test":"internet > 1337 > protocol","args":[],"results":["http"]}
+{"module":"internet","method":"protocol","seed":42,"test":"internet > 42 > protocol","args":[],"results":["http"]}
+{"module":"internet","method":"url","seed":1211,"test":"internet > 1211 > url > noArgs","args":[],"results":["https://unknown-decongestant.org"]}
+{"module":"internet","method":"url","seed":1211,"test":"internet > 1211 > url > with slash appended","args":[{"appendSlash":true}],"results":["https://velvety-tarragon.com/"]}
+{"module":"internet","method":"url","seed":1211,"test":"internet > 1211 > url > without slash appended and with http protocol","args":[{"appendSlash":false,"protocol":"http"}],"results":["http://velvety-tarragon.com"]}
+{"module":"internet","method":"url","seed":1337,"test":"internet > 1337 > url > noArgs","args":[],"results":["https://cumbersome-duster.info/"]}
+{"module":"internet","method":"url","seed":1337,"test":"internet > 1337 > url > with slash appended","args":[{"appendSlash":true}],"results":["https://fatal-co-producer.com/"]}
+{"module":"internet","method":"url","seed":1337,"test":"internet > 1337 > url > without slash appended and with http protocol","args":[{"appendSlash":false,"protocol":"http"}],"results":["http://fatal-co-producer.com"]}
+{"module":"internet","method":"url","seed":42,"test":"internet > 42 > url > noArgs","args":[],"results":["https://weird-rawhide.name/"]}
+{"module":"internet","method":"url","seed":42,"test":"internet > 42 > url > with slash appended","args":[{"appendSlash":true}],"results":["https://hospitable-unit.net/"]}
+{"module":"internet","method":"url","seed":42,"test":"internet > 42 > url > without slash appended and with http protocol","args":[{"appendSlash":false,"protocol":"http"}],"results":["http://hospitable-unit.net"]}
+{"module":"internet","method":"userAgent","seed":1211,"test":"internet > 1211 > userAgent","args":[],"results":["Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.67.68 (KHTML, like Gecko) Version/16_1 Mobile/15E148 Safari/584.81"]}
+{"module":"internet","method":"userAgent","seed":1337,"test":"internet > 1337 > userAgent","args":[],"results":["Mozilla/5.0 (Linux; Android 6; SM-G998B) AppleWebKit/568.32 (KHTML, like Gecko) Chrome/94.2.20.15 Mobile Safari/544.38"]}
+{"module":"internet","method":"userAgent","seed":42,"test":"internet > 42 > userAgent","args":[],"results":["Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:131.0) Gecko/20100101 Firefox/118.0"]}
+{"module":"internet","method":"username","seed":1211,"test":"internet > 1211 > username > noArgs","args":[],"results":["Dallas35"]}
+{"module":"internet","method":"username","seed":1211,"test":"internet > 1211 > username > with Chinese names","args":[{"firstName":"大羽","lastName":"陳"}],"results":["hlzp8d_tpv89"]}
+{"module":"internet","method":"username","seed":1211,"test":"internet > 1211 > username > with Cyrillic names","args":[{"firstName":"Фёдор","lastName":"Достоевский"}],"results":["Fedor_Dostoevskii89"]}
+{"module":"internet","method":"username","seed":1211,"test":"internet > 1211 > username > with Latin names","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane_Doe89"]}
+{"module":"internet","method":"username","seed":1211,"test":"internet > 1211 > username > with accented names","args":[{"firstName":"Hélene","lastName":"Müller"}],"results":["Helene_Muller89"]}
+{"module":"internet","method":"username","seed":1211,"test":"internet > 1211 > username > with all option","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane_Doe89"]}
+{"module":"internet","method":"username","seed":1211,"test":"internet > 1211 > username > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane67"]}
+{"module":"internet","method":"username","seed":1211,"test":"internet > 1211 > username > with lastName option","args":[{"lastName":"Doe"}],"results":["Dallas_Doe"]}
+{"module":"internet","method":"username","seed":1337,"test":"internet > 1337 > username > noArgs","args":[],"results":["Elda97"]}
+{"module":"internet","method":"username","seed":1337,"test":"internet > 1337 > username > with Chinese names","args":[{"firstName":"大羽","lastName":"陳"}],"results":["hlzp8d.tpv15"]}
+{"module":"internet","method":"username","seed":1337,"test":"internet > 1337 > username > with Cyrillic names","args":[{"firstName":"Фёдор","lastName":"Достоевский"}],"results":["Fedor.Dostoevskii15"]}
+{"module":"internet","method":"username","seed":1337,"test":"internet > 1337 > username > with Latin names","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane.Doe15"]}
+{"module":"internet","method":"username","seed":1337,"test":"internet > 1337 > username > with accented names","args":[{"firstName":"Hélene","lastName":"Müller"}],"results":["Helene.Muller15"]}
+{"module":"internet","method":"username","seed":1337,"test":"internet > 1337 > username > with all option","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane.Doe15"]}
+{"module":"internet","method":"username","seed":1337,"test":"internet > 1337 > username > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane.Gorczany"]}
+{"module":"internet","method":"username","seed":1337,"test":"internet > 1337 > username > with lastName option","args":[{"lastName":"Doe"}],"results":["Elda.Doe"]}
+{"module":"internet","method":"username","seed":42,"test":"internet > 42 > username > noArgs","args":[],"results":["Nikita.Cormier"]}
+{"module":"internet","method":"username","seed":42,"test":"internet > 42 > username > with Chinese names","args":[{"firstName":"大羽","lastName":"陳"}],"results":["hlzp8d.tpv"]}
+{"module":"internet","method":"username","seed":42,"test":"internet > 42 > username > with Cyrillic names","args":[{"firstName":"Фёдор","lastName":"Достоевский"}],"results":["Fedor.Dostoevskii"]}
+{"module":"internet","method":"username","seed":42,"test":"internet > 42 > username > with Latin names","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane.Doe"]}
+{"module":"internet","method":"username","seed":42,"test":"internet > 42 > username > with accented names","args":[{"firstName":"Hélene","lastName":"Müller"}],"results":["Helene.Muller"]}
+{"module":"internet","method":"username","seed":42,"test":"internet > 42 > username > with all option","args":[{"firstName":"Jane","lastName":"Doe"}],"results":["Jane.Doe"]}
+{"module":"internet","method":"username","seed":42,"test":"internet > 42 > username > with firstName option","args":[{"firstName":"Jane"}],"results":["Jane.Reynolds-Mitchell15"]}
+{"module":"internet","method":"username","seed":42,"test":"internet > 42 > username > with lastName option","args":[{"lastName":"Doe"}],"results":["Nikita_Doe15"]}
