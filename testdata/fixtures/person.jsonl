@@ -1,0 +1,81 @@
+{"module":"person","method":"bio","seed":1211,"test":"person > 1211 > bio","args":[],"results":["decongestant supporter, parent 🥊"]}
+{"module":"person","method":"bio","seed":1337,"test":"person > 1337 > bio","args":[],"results":["creator, engineer, friend"]}
+{"module":"person","method":"bio","seed":42,"test":"person > 42 > bio","args":[],"results":["traveler, philosopher, model"]}
+{"module":"person","method":"firstName","seed":1211,"test":"person > 1211 > firstName > noArgs","args":[],"results":["Dallas"]}
+{"module":"person","method":"firstName","seed":1211,"test":"person > 1211 > firstName > with sex","args":["male"],"results":["Schuyler"]}
+{"module":"person","method":"firstName","seed":1337,"test":"person > 1337 > firstName > noArgs","args":[],"results":["Elda"]}
+{"module":"person","method":"firstName","seed":1337,"test":"person > 1337 > firstName > with sex","args":["male"],"results":["Chet"]}
+{"module":"person","method":"firstName","seed":42,"test":"person > 42 > firstName > noArgs","args":[],"results":["Nikita"]}
+{"module":"person","method":"firstName","seed":42,"test":"person > 42 > firstName > with sex","args":["male"],"results":["Vernon"]}
+{"module":"person","method":"fullName","seed":1211,"test":"person > 1211 > fullName > noArgs","args":[],"results":["Dallas Parisian-Pfannerstill"]}
+{"module":"person","method":"fullName","seed":1211,"test":"person > 1211 > fullName > with all (sex)","args":[{"firstName":"John","lastName":"Doe","sex":"female"}],"results":["John Doe PhD"]}
+{"module":"person","method":"fullName","seed":1211,"test":"person > 1211 > fullName > with firstName","args":[{"firstName":"John"}],"results":["Mr. John Ernser MD"]}
+{"module":"person","method":"fullName","seed":1211,"test":"person > 1211 > fullName > with lastName","args":[{"lastName":"Doe"}],"results":["Mr. Dallas Doe MD"]}
+{"module":"person","method":"fullName","seed":1211,"test":"person > 1211 > fullName > with sex","args":[{"sex":"female"}],"results":["Schuyler Zieme"]}
+{"module":"person","method":"fullName","seed":1337,"test":"person > 1337 > fullName > noArgs","args":[],"results":["Elda Hamilton"]}
+{"module":"person","method":"fullName","seed":1337,"test":"person > 1337 > fullName > with all (sex)","args":[{"firstName":"John","lastName":"Doe","sex":"female"}],"results":["John Doe"]}
+{"module":"person","method":"fullName","seed":1337,"test":"person > 1337 > fullName > with firstName","args":[{"firstName":"John"}],"results":["John Gorczany"]}
+{"module":"person","method":"fullName","seed":1337,"test":"person > 1337 > fullName > with lastName","args":[{"lastName":"Doe"}],"results":["Elda Doe"]}
+{"module":"person","method":"fullName","seed":1337,"test":"person > 1337 > fullName > with sex","args":[{"sex":"female"}],"results":["Candace Klocko"]}
+{"module":"person","method":"fullName","seed":42,"test":"person > 42 > fullName > noArgs","args":[],"results":["Nikita Cormier"]}
+{"module":"person","method":"fullName","seed":42,"test":"person > 42 > fullName > with all (sex)","args":[{"firstName":"John","lastName":"Doe","sex":"female"}],"results":["John Doe"]}
+{"module":"person","method":"fullName","seed":42,"test":"person > 42 > fullName > with firstName","args":[{"firstName":"John"}],"results":["John Reynolds-Mitchell"]}
+{"module":"person","method":"fullName","seed":42,"test":"person > 42 > fullName > with lastName","args":[{"lastName":"Doe"}],"results":["Nikita Doe"]}
+{"module":"person","method":"fullName","seed":42,"test":"person > 42 > fullName > with sex","args":[{"sex":"female"}],"results":["Valentina Mitchell"]}
+{"module":"person","method":"gender","seed":1211,"test":"person > 1211 > gender","args":[],"results":["Trigender"]}
+{"module":"person","method":"gender","seed":1337,"test":"person > 1337 > gender","args":[],"results":["Demigender"]}
+{"module":"person","method":"gender","seed":42,"test":"person > 42 > gender","args":[],"results":["Gender nonconforming"]}
+{"module":"person","method":"jobArea","seed":1211,"test":"person > 1211 > jobArea","args":[],"results":["Factors"]}
+{"module":"person","method":"jobArea","seed":1337,"test":"person > 1337 > jobArea","args":[],"results":["Functionality"]}
+{"module":"person","method":"jobArea","seed":42,"test":"person > 42 > jobArea","args":[],"results":["Identity"]}
+{"module":"person","method":"jobDescriptor","seed":1211,"test":"person > 1211 > jobDescriptor","args":[],"results":["Chief"]}
+{"module":"person","method":"jobDescriptor","seed":1337,"test":"person > 1337 > jobDescriptor","args":[],"results":["Future"]}
+{"module":"person","method":"jobDescriptor","seed":42,"test":"person > 42 > jobDescriptor","args":[],"results":["National"]}
+{"module":"person","method":"jobTitle","seed":1211,"test":"person > 1211 > jobTitle","args":[],"results":["Chief Interactions Manager"]}
+{"module":"person","method":"jobTitle","seed":1337,"test":"person > 1337 > jobTitle","args":[],"results":["Future Marketing Engineer"]}
+{"module":"person","method":"jobTitle","seed":42,"test":"person > 42 > jobTitle","args":[],"results":["National Usability Producer"]}
+{"module":"person","method":"jobType","seed":1211,"test":"person > 1211 > jobType","args":[],"results":["Representative"]}
+{"module":"person","method":"jobType","seed":1337,"test":"person > 1337 > jobType","args":[],"results":["Engineer"]}
+{"module":"person","method":"jobType","seed":42,"test":"person > 42 > jobType","args":[],"results":["Coordinator"]}
+{"module":"person","method":"lastName","seed":1211,"test":"person > 1211 > lastName > noArgs","args":[],"results":["Ernser"]}
+{"module":"person","method":"lastName","seed":1211,"test":"person > 1211 > lastName > with sex","args":["male"],"results":["Trantow"]}
+{"module":"person","method":"lastName","seed":1337,"test":"person > 1337 > lastName > noArgs","args":[],"results":["Gorczany"]}
+{"module":"person","method":"lastName","seed":1337,"test":"person > 1337 > lastName > with sex","args":["male"],"results":["Corwin"]}
+{"module":"person","method":"lastName","seed":42,"test":"person > 42 > lastName > noArgs","args":[],"results":["Reynolds-Mitchell"]}
+{"module":"person","method":"lastName","seed":42,"test":"person > 42 > lastName > with sex","args":["male"],"results":["Wilkinson"]}
+{"module":"person","method":"middleName","seed":1211,"test":"person > 1211 > middleName > noArgs","args":[],"results":["Elein"]}
+{"module":"person","method":"middleName","seed":1211,"test":"person > 1211 > middleName > with sex","args":["male"],"results":["Skylar"]}
+{"module":"person","method":"middleName","seed":1337,"test":"person > 1337 > middleName > noArgs","args":[],"results":["Dawn"]}
+{"module":"person","method":"middleName","seed":1337,"test":"person > 1337 > middleName > with sex","args":["male"],"results":["Cameron"]}
+{"module":"person","method":"middleName","seed":42,"test":"person > 42 > middleName > noArgs","args":[],"results":["Rebel"]}
+{"module":"person","method":"middleName","seed":42,"test":"person > 42 > middleName > with sex","args":["male"],"results":["Warren"]}
+{"module":"person","method":"prefix","seed":1211,"test":"person > 1211 > prefix > noArgs","args":[],"results":["Dr."]}
+{"module":"person","method":"prefix","seed":1211,"test":"person > 1211 > prefix > with sex","args":["male"],"results":["Dr."]}
+{"module":"person","method":"prefix","seed":1337,"test":"person > 1337 > prefix > noArgs","args":[],"results":["Miss"]}
+{"module":"person","method":"prefix","seed":1337,"test":"person > 1337 > prefix > with sex","args":["male"],"results":["Mr."]}
+{"module":"person","method":"prefix","seed":42,"test":"person > 42 > prefix > noArgs","args":[],"results":["Dr."]}
+{"module":"person","method":"prefix","seed":42,"test":"person > 42 > prefix > with sex","args":["male"],"results":["Mr."]}
+{"module":"person","method":"sex","seed":1211,"test":"person > 1211 > sex > noArgs","args":[],"results":["male"]}
+{"module":"person","method":"sex","seed":1211,"test":"person > 1211 > sex > with sex","args":["male"],"results":["male"]}
+{"module":"person","method":"sex","seed":1337,"test":"person > 1337 > sex > noArgs","args":[],"results":["female"]}
+{"module":"person","method":"sex","seed":1337,"test":"person > 1337 > sex > with sex","args":["male"],"results":["female"]}
+{"module":"person","method":"sex","seed":42,"test":"person > 42 > sex > noArgs","args":[],"results":["female"]}
+{"module":"person","method":"sex","seed":42,"test":"person > 42 > sex > with sex","args":["male"],"results":["female"]}
+{"module":"person","method":"sexType","seed":1211,"test":"person > 1211 > sexType > noArgs","args":[],"results":["male"]}
+{"module":"person","method":"sexType","seed":1211,"test":"person > 1211 > sexType > with includeGeneric=false","args":[{"includeGeneric":false}],"results":["male"]}
+{"module":"person","method":"sexType","seed":1211,"test":"person > 1211 > sexType > with includeGeneric=true","args":[{"includeGeneric":true}],"results":["male"]}
+{"module":"person","method":"sexType","seed":1337,"test":"person > 1337 > sexType > noArgs","args":[],"results":["female"]}
+{"module":"person","method":"sexType","seed":1337,"test":"person > 1337 > sexType > with includeGeneric=false","args":[{"includeGeneric":false}],"results":["female"]}
+{"module":"person","method":"sexType","seed":1337,"test":"person > 1337 > sexType > with includeGeneric=true","args":[{"includeGeneric":true}],"results":["female"]}
+{"module":"person","method":"sexType","seed":42,"test":"person > 42 > sexType > noArgs","args":[],"results":["female"]}
+{"module":"person","method":"sexType","seed":42,"test":"person > 42 > sexType > with includeGeneric=false","args":[{"includeGeneric":false}],"results":["female"]}
+{"module":"person","method":"sexType","seed":42,"test":"person > 42 > sexType > with includeGeneric=true","args":[{"includeGeneric":true}],"results":["generic"]}
+{"module":"person","method":"suffix","seed":1211,"test":"person > 1211 > suffix > noArgs","args":[],"results":["DVM"]}
+{"module":"person","method":"suffix","seed":1211,"test":"person > 1211 > suffix > with sex","args":["male"],"results":["DVM"]}
+{"module":"person","method":"suffix","seed":1337,"test":"person > 1337 > suffix > noArgs","args":[],"results":["I"]}
+{"module":"person","method":"suffix","seed":1337,"test":"person > 1337 > suffix > with sex","args":["male"],"results":["I"]}
+{"module":"person","method":"suffix","seed":42,"test":"person > 42 > suffix > noArgs","args":[],"results":["III"]}
+{"module":"person","method":"suffix","seed":42,"test":"person > 42 > suffix > with sex","args":["male"],"results":["III"]}
+{"module":"person","method":"zodiacSign","seed":1211,"test":"person > 1211 > zodiacSign","args":[],"results":["Capricorn"]}
+{"module":"person","method":"zodiacSign","seed":1337,"test":"person > 1337 > zodiacSign","args":[],"results":["Taurus"]}
+{"module":"person","method":"zodiacSign","seed":42,"test":"person > 42 > zodiacSign","args":[],"results":["Gemini"]}

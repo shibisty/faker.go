@@ -1,6 +1,7 @@
 package faker
 
 import (
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -104,9 +105,12 @@ func TestFillStructTypeConversions(t *testing.T) {
 		{"string into float", &struct {
 			X float64 `fake:"email"`
 		}{}, "cannot convert"},
-		{"int into string", &struct {
-			X string `fake:"int"`
+		{"struct into string", &struct {
+			X string `fake:"airline.airline"`
 		}{}, "expected string"},
+		{"array of the wrong length", &struct {
+			X [2]float64 `fake:"color.hsl"`
+		}{}, "cannot put 3 values"},
 		{"string into bool", &struct {
 			X bool `fake:"email"`
 		}{}, "expected bool"},
@@ -254,14 +258,18 @@ func TestFillStructEmbeddedError(t *testing.T) {
 }
 
 // generate does not panic on any tag.
+var hugeNumber = regexp.MustCompile(`\d{5,}|\de\d`)
+
 func FuzzGenerate(f *testing.F) {
-	for _, seed := range []string{"int:1,2", "float:a,b", "words:-5", "password:-1", "birthday:90,1", ":", "", "paragraphs:1000000000"} {
+	for _, seed := range []string{"int:1,2", "float:a,b", "words:-5", "password:-1", "birthday:90,1", ":", "", "paragraphs:1000000000",
+		"number.int:min=1,max=6", "finance.iban:countryCode=DE", "helpers.fromRegExp:[A-Z]{3,5}", "{{person.firstName}}",
+		"helpers.arrayElement:[a,b]", "string.alpha:length.min=2,length.max=4", "date.past:years=3", "color.rgb:format=css"} {
 		f.Add(seed)
 	}
 	fk := New(1)
 	f.Fuzz(func(t *testing.T, tag string) {
-		// huge N for words/paragraphs is not a generator bug but just load; cap it
-		if strings.Count(tag, "0") > 4 {
+		// huge counts and lengths are not generator bugs but just load; cap them
+		if strings.Count(tag, "0") > 4 || hugeNumber.MatchString(tag) {
 			t.Skip()
 		}
 		_, _ = fk.generate(tag)

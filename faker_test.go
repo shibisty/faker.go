@@ -61,7 +61,7 @@ func TestEmailFormat(t *testing.T) {
 		if !strings.Contains(email, "@") {
 			t.Fatalf("email is missing '@': %q", email)
 		}
-		if strings.ContainsAny(email, "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя") {
+		if strings.ContainsAny(email, cyrillic) {
 			t.Fatalf("email should be transliterated into Latin characters: %q", email)
 		}
 	}

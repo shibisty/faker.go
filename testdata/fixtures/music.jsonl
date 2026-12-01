@@ -1,0 +1,12 @@
+{"module":"music","method":"album","seed":1211,"test":"music > 1211 > album","args":[],"results":["Tu Veneno Mortal"]}
+{"module":"music","method":"album","seed":1337,"test":"music > 1337 > album","args":[],"results":["Dulce Beat"]}
+{"module":"music","method":"album","seed":42,"test":"music > 42 > album","args":[],"results":["Heard It In A Past Life"]}
+{"module":"music","method":"artist","seed":1211,"test":"music > 1211 > artist","args":[],"results":["Tove Lo"]}
+{"module":"music","method":"artist","seed":1337,"test":"music > 1337 > artist","args":[],"results":["Evanescence"]}
+{"module":"music","method":"artist","seed":42,"test":"music > 42 > artist","args":[],"results":["James TW"]}
+{"module":"music","method":"genre","seed":1211,"test":"music > 1211 > genre","args":[],"results":["Swing"]}
+{"module":"music","method":"genre","seed":1337,"test":"music > 1337 > genre","args":[],"results":["Drinking Songs"]}
+{"module":"music","method":"genre","seed":42,"test":"music > 42 > genre","args":[],"results":["German Folk"]}
+{"module":"music","method":"songName","seed":1211,"test":"music > 1211 > songName","args":[],"results":["Wedding Bell Blues"]}
+{"module":"music","method":"songName","seed":1337,"test":"music > 1337 > songName","args":[],"results":["Frankenstein"]}
+{"module":"music","method":"songName","seed":42,"test":"music > 42 > songName","args":[],"results":["I Honestly Love You"]}

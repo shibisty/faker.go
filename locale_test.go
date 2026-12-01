@@ -6,103 +6,68 @@ import (
 	"regexp"
 	"strings"
 	"testing"
-	"unicode"
 )
 
-const cyrillic = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюяІЇЄҐіїєґ"
+// The faker.js locales used below are registered by the blank import of
+// faker/locales/all in locales_test.go (same test binary).
 
-func TestLocales(t *testing.T) {
-	got := Locales()
-	for _, code := range got {
-		if _, ok := locales[code]; !ok {
-			t.Errorf("Locales() lists %q, but there is no data for it", code)
+const cyrillic = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюяІіЇїЄєҐґ"
+
+func TestLegacyLocales(t *testing.T) {
+	for _, code := range Locales() {
+		f := New(1)
+		f.Locale = code
+		if f.Definitions() == nil {
+			t.Errorf("legacy locale %q is not available", code)
 		}
 	}
-	if len(got) != len(locales) {
-		t.Errorf("Locales() = %v, data has %d locales", got, len(locales))
-	}
 }
 
-func TestLocaleFallbackAndAlias(t *testing.T) {
-	f := New(1)
-
-	f.Locale = "xx"
-	if f.loc() != locales["en"] {
-		t.Error("unknown locale should fall back to en")
+// personNames returns every first and last name of a faker.js locale.
+func personNames(f *Faker) map[string]bool {
+	names := map[string]bool{}
+	person := f.Definitions()["person"].(map[string]any)
+	for _, key := range []string{"first_name", "last_name"} {
+		entry, _ := person[key].(map[string]any)
+		for _, list := range entry {
+			for _, n := range toStrings(list) {
+				names[n] = true
+			}
+		}
 	}
-	f.Locale = ""
-	if f.loc() != locales["en"] {
-		t.Error("empty locale should fall back to en")
-	}
-	f.Locale = "uk"
-	if f.loc() != locales["ua"] {
-		t.Error(`"uk" should be an alias for "ua"`)
-	}
+	return names
 }
 
-// For each locale: data is non-empty, names come from its own set, phone and zip code formats match.
-func TestPersonAndAddressPerLocale(t *testing.T) {
-	cases := []struct {
+var phoneChars = regexp.MustCompile(`^[0-9+()\-. x]+$`)
+
+// Person, Location and Phone use the faker.js data of the locale.
+func TestPersonAndLocationPerLocale(t *testing.T) {
+	for _, tc := range []struct {
 		locale   string
-		phone    *regexp.Regexp
-		zip      *regexp.Regexp
-		street   *regexp.Regexp
 		cyrillic bool
-	}{
-		{"en", regexp.MustCompile(`^\+1-[2-9]\d{2}-[2-9]\d{2}-\d{4}$`), regexp.MustCompile(`^\d{5}$`), regexp.MustCompile(`^\d{1,4} .+$`), false},
-		{"ru", regexp.MustCompile(`^\+7 \(9\d{2}\) \d{3}-\d{2}-\d{2}$`), regexp.MustCompile(`^\d{6}$`), regexp.MustCompile(`^.+, д\. \d{1,3}$`), true},
-		{"ua", regexp.MustCompile(`^\+380 \((50|63|66|67|68|73|93|95|96|97|98|99)\) \d{3}-\d{2}-\d{2}$`), regexp.MustCompile(`^\d{5}$`), regexp.MustCompile(`^.+, буд\. \d{1,3}$`), true},
-	}
-
-	for _, tc := range cases {
+	}{{"en", false}, {"ru", true}, {"ua", true}, {"de", false}, {"fr", false}, {"es", false}, {"pl", false}} {
 		t.Run(tc.locale, func(t *testing.T) {
 			f := New(3)
 			f.Locale = tc.locale
-			l := locales[tc.locale]
-
-			for _, list := range [][]string{l.firstMale, l.firstFemale, l.lastMale, l.lastFemale, l.cities, l.streets} {
-				if len(list) == 0 {
-					t.Fatal("locale has an empty data list")
-				}
+			names := personNames(f)
+			if len(names) == 0 {
+				t.Fatal("no person data")
 			}
-
 			for i := 0; i < 100; i++ {
-				first := f.Person.FirstName()
-				if !contains(l.firstMale, first) && !contains(l.firstFemale, first) {
+				if first := f.Person.FirstName(); !names[first] {
 					t.Fatalf("FirstName %q is not from the %s data", first, tc.locale)
 				}
-				last := f.Person.LastName()
-				if !contains(l.lastMale, last) && !contains(l.lastFemale, last) {
-					t.Fatalf("LastName %q is not from the %s data", last, tc.locale)
-				}
-
 				full := f.Person.FullName()
-				parts := strings.SplitN(full, " ", 2)
-				if len(parts) != 2 {
-					t.Fatalf("FullName %q should be 'first last'", full)
-				}
-				maleFirst := contains(l.firstMale, parts[0])
-				if maleFirst && !contains(l.lastMale, parts[1]) || !maleFirst && !contains(l.lastFemale, parts[1]) {
-					t.Fatalf("FullName %q: first and last name genders do not match", full)
-				}
 				if got := strings.ContainsAny(full, cyrillic); got != tc.cyrillic {
 					t.Fatalf("FullName %q: cyrillic = %v, want %v", full, got, tc.cyrillic)
 				}
-
-				if p := f.Person.Phone(); !tc.phone.MatchString(p) {
-					t.Fatalf("Phone %q does not match %s", p, tc.phone)
+				if p := f.Person.Phone(); !phoneChars.MatchString(p) {
+					t.Fatalf("Phone %q", p)
 				}
-				if z := f.Address.ZipCode(); !tc.zip.MatchString(z) {
-					t.Fatalf("ZipCode %q does not match %s", z, tc.zip)
-				}
-				if s := f.Address.Street(); !tc.street.MatchString(s) {
-					t.Fatalf("Street %q does not match %s", s, tc.street)
-				}
-				if c := f.Address.City(); !contains(l.cities, c) {
-					t.Fatalf("City %q is not from the %s data", c, tc.locale)
-				}
-				if c := f.Address.Country(); !contains(countries, c) {
-					t.Fatalf("Country %q is unknown", c)
+				for _, v := range []string{f.Address.City(), f.Address.Street(), f.Address.ZipCode(), f.Address.Country()} {
+					if v == "" || strings.Contains(v, "{{") {
+						t.Fatalf("address part %q", v)
+					}
 				}
 				if a := f.Address.FullAddress(); strings.Count(a, ", ") < 2 {
 					t.Fatalf("FullAddress %q has too few parts", a)
@@ -112,63 +77,26 @@ func TestPersonAndAddressPerLocale(t *testing.T) {
 	}
 }
 
-// Email and username are always ASCII, for any locale, including Ukrainian letters and the apostrophe.
+var (
+	asciiEmail    = regexp.MustCompile(`^[A-Za-z0-9._+\-!#$%&'*/=?^` + "`" + `{|}~]+@[a-z0-9.\-]+$`)
+	asciiUsername = regexp.MustCompile(`^[\x21-\x7e]+$`)
+)
+
+// faker.js transliterates usernames (and so emails) to ASCII in every locale.
 func TestEmailAndUsernameAreASCII(t *testing.T) {
-	emailRe := regexp.MustCompile(`^[a-z]+\.[a-z]+\d{1,3}@[a-z0-9.-]+$`)
-	userRe := regexp.MustCompile(`^[a-z]+\d{1,4}$`)
-
-	for _, locale := range Locales() {
+	for _, code := range AvailableLocales() {
 		f := New(11)
-		f.Locale = locale
-		for i := 0; i < 300; i++ {
-			if e := f.Internet.Email(); !emailRe.MatchString(e) {
-				t.Fatalf("locale %s: email %q is not plain ASCII local@domain", locale, e)
-			}
-			if u := f.Person.Username(); !userRe.MatchString(u) {
-				t.Fatalf("locale %s: username %q", locale, u)
-			}
-			if u := f.Internet.Username(); !userRe.MatchString(u) {
-				t.Fatalf("locale %s: Internet.Username %q", locale, u)
-			}
+		f.Locale = code
+		if !f.hasDef("internet", "free_email") {
+			continue
 		}
-	}
-}
-
-// All names of all locales transliterate to Latin with nothing left over.
-func TestTransliterateCoversAllNames(t *testing.T) {
-	for code, l := range locales {
-		for _, list := range [][]string{l.firstMale, l.firstFemale, l.lastMale, l.lastFemale} {
-			for _, name := range list {
-				out := transliterate(name)
-				for _, r := range out {
-					if r > unicode.MaxASCII {
-						t.Errorf("locale %s: transliterate(%q) = %q keeps non-ASCII %q", code, name, out, r)
-						break
-					}
-				}
+		for i := 0; i < 30; i++ {
+			if e := f.Internet.Email(); !asciiEmail.MatchString(e) {
+				t.Fatalf("locale %s: Email %q is not plain ASCII", code, e)
 			}
-		}
-	}
-}
-
-func TestTransliterate(t *testing.T) {
-	cases := map[string]string{
-		"Иван":        "ivan",
-		"Щукин":       "schukin",
-		"Объём":       "obem",
-		"Їжак":        "yizhak",
-		"Євген":       "yevgen",
-		"Ґанок":       "ganok",
-		"Ірина":       "irina",
-		"Мар'яна":     "maryana",
-		"Мар’яна":     "maryana",
-		"John Smith":  "john smith",
-		"":            "",
-		"Тест-123_ok": "test-123_ok",
-	}
-	for in, want := range cases {
-		if got := transliterate(in); got != want {
-			t.Errorf("transliterate(%q) = %q, want %q", in, got, want)
+			if u := f.Internet.Username(); !asciiUsername.MatchString(u) {
+				t.Fatalf("locale %s: Username %q is not plain ASCII", code, u)
+			}
 		}
 	}
 }
@@ -177,127 +105,115 @@ func TestInternet(t *testing.T) {
 	f := New(5)
 	for i := 0; i < 100; i++ {
 		u := f.Internet.URL()
-		parsed, err := url.Parse(u)
-		if err != nil || parsed.Scheme != "https" || parsed.Host == "" {
+		if parsed, err := url.Parse(u); err != nil || parsed.Scheme != "https" || parsed.Host == "" {
 			t.Fatalf("URL %q is not a valid https URL", u)
 		}
-
-		ip := f.Internet.IPv4()
-		if parsed := net.ParseIP(ip); parsed == nil || parsed.To4() == nil {
-			t.Fatalf("IPv4 %q is not a valid IPv4 address", ip)
+		if ip := net.ParseIP(f.Internet.IPv4()); ip == nil || ip.To4() == nil {
+			t.Fatal("IPv4 is not valid")
 		}
-
-		if ua := f.Internet.UserAgent(); !contains(userAgents, ua) {
-			t.Fatalf("UserAgent %q is not from the data", ua)
+		if ip := net.ParseIP(f.Internet.IPv6()); ip == nil || ip.To4() != nil {
+			t.Fatal("IPv6 is not valid")
+		}
+		if ip := f.Internet.IPv4(IPOptions{Network: "private-c"}); !strings.HasPrefix(ip, "192.168.") {
+			t.Fatalf("private-c IPv4 %q", ip)
+		}
+		if ip := f.Internet.IPv6(IPOptions{Network: "documentation"}); !strings.HasPrefix(ip, "2001:0db8:") {
+			t.Fatalf("documentation IPv6 %q", ip)
+		}
+		if mac, err := net.ParseMAC(f.Internet.MAC()); err != nil || len(mac) != 6 {
+			t.Fatalf("MAC: %v", err)
+		}
+		if ua := f.Internet.UserAgent(); ua == "" || strings.Contains(ua, "{{") {
+			t.Fatalf("UserAgent %q", ua)
+		}
+		if p := f.Internet.Port(); p < 1 || p > 65535 {
+			t.Fatalf("Port %d", p)
+		}
+	}
+	if ip := f.Internet.IPv4(IPOptions{CIDRBlock: "10.1.2.3/32"}); ip != "10.1.2.3" {
+		t.Errorf("/32 block: %q", ip)
+	}
+	for _, bad := range []IPOptions{{CIDRBlock: "1.2.3/8"}, {CIDRBlock: "1.2.3.4/33"}, {CIDRBlock: "300.1.1.1/8"}} {
+		expectPanic(t, "IPv4 "+bad.CIDRBlock, func() { f.Internet.IPv4(bad) })
+	}
+	for _, bad := range []IPOptions{{Network: "nope"}, {CIDRBlock: "::1"}, {CIDRBlock: "1::2::3/64"}, {CIDRBlock: "::1/129"}} {
+		expectPanic(t, "IPv6 "+bad.CIDRBlock+bad.Network, func() { f.Internet.IPv6(bad) })
+	}
+	if ip := f.Internet.IPv6(IPOptions{CIDRBlock: "::ffff:192.0.2.1/120"}); !strings.HasPrefix(ip, "0000:0000:0000:0000:0000:ffff:c000:02") {
+		t.Errorf("IPv6 with embedded IPv4: %q", ip)
+	}
+	if m := f.Internet.MAC("-"); strings.Count(m, "-") != 5 {
+		t.Errorf("MAC with dashes %q", m)
+	}
+	if m := f.Internet.MAC("/"); strings.Count(m, ":") != 5 {
+		t.Errorf("MAC with an invalid separator %q", m)
+	}
+	if e := f.Internet.ExampleEmail(EmailOptions{FirstName: "Jane", LastName: "Doe", AllowSpecialCharacters: true}); !strings.Contains(e, "@example.") {
+		t.Errorf("ExampleEmail %q", e)
+	}
+	if n := f.Internet.DisplayName(NameOptions{FirstName: "O'Neil", LastName: "Van Dam"}); strings.ContainsAny(n, "' ") {
+		t.Errorf("DisplayName %q", n)
+	}
+	if u := f.Internet.Username(NameOptions{FirstName: "Йосип"}); strings.ContainsAny(u, cyrillic) {
+		t.Errorf("Username %q", u)
+	}
+	if c := f.Internet.HTTPStatusCode("serverError"); c < 500 || c > 599 {
+		t.Errorf("server error %d", c)
+	}
+	if jwt := f.Internet.JWT(); strings.Count(jwt, ".") != 2 {
+		t.Errorf("JWT %q", jwt)
+	}
+	if jwt := f.Internet.JWT(JWTOptions{Header: map[string]any{"alg": "none"}, Payload: map[string]any{"sub": "1"}}); !strings.HasPrefix(jwt, "eyJhbGciOiJub25lIn0.eyJzdWIiOiIxIn0.") {
+		t.Errorf("JWT with header and payload %q", jwt)
+	}
+	for _, s := range []string{f.Internet.Protocol(), f.Internet.HTTPMethod(), f.Internet.DomainName(), f.Internet.IP(),
+		f.Internet.Emoji(), f.Internet.Emoji("flag"), f.Internet.JWTAlgorithm()} {
+		if s == "" {
+			t.Error("empty internet value")
 		}
 	}
 }
 
 func TestPassword(t *testing.T) {
 	f := New(5)
-	const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*"
-
-	cases := []struct {
-		args []int
+	word := regexp.MustCompile(`^\w+$`)
+	for _, tc := range []struct {
+		opts PasswordOptions
 		want int
 	}{
-		{nil, 12},
-		{[]int{20}, 20},
-		{[]int{1}, 1},
-		{[]int{0}, 12},
-		{[]int{-5}, 12},
+		{PasswordOptions{}, 15},
+		{PasswordOptions{Length: 20}, 20},
+		{PasswordOptions{Length: 1}, 1},
+		{PasswordOptions{Length: 8, Prefix: "pre"}, 8},
+	} {
+		p := f.Internet.Password(tc.opts)
+		if len(p) != tc.want || !word.MatchString(p) {
+			t.Errorf("Password(%+v) = %q, want %d word characters", tc.opts, p, tc.want)
+		}
 	}
-	for _, tc := range cases {
-		p := f.Internet.Password(tc.args...)
-		if len(p) != tc.want {
-			t.Errorf("Password(%v) length = %d, want %d", tc.args, len(p), tc.want)
-		}
-		for _, r := range p {
-			if !strings.ContainsRune(chars, r) {
-				t.Errorf("Password(%v) = %q contains unexpected %q", tc.args, p, r)
-			}
-		}
+	memorable := f.Internet.Password(PasswordOptions{Length: 10, Memorable: true})
+	if !regexp.MustCompile(`^([bcdfghjklmnpqrstvwxyz][aeiou])+$`).MatchString(memorable) {
+		t.Errorf("memorable password %q", memorable)
+	}
+	if p := f.Internet.Password(PasswordOptions{Length: 6, Pattern: regexp.MustCompile(`[A-Z]`)}); !regexp.MustCompile(`^[A-Z]{6}$`).MatchString(p) {
+		t.Errorf("password with pattern %q", p)
 	}
 }
 
-func TestCompany(t *testing.T) {
+func TestCompanyAndPhone(t *testing.T) {
 	f := New(5)
 	for i := 0; i < 50; i++ {
-		name := f.Company.Name()
-		parts := strings.SplitN(name, " ", 2)
-		if len(parts) != 2 || !contains(companyPrefixes, parts[0]) || !contains(companySuffixes, parts[1]) {
-			t.Fatalf("Company.Name %q is not prefix+suffix", name)
-		}
-		if j := f.Company.JobTitle(); !contains(jobTitles, j) {
-			t.Fatalf("JobTitle %q is not from the data", j)
-		}
-	}
-}
-
-func contains(list []string, s string) bool {
-	for _, v := range list {
-		if v == s {
-			return true
-		}
-	}
-	return false
-}
-
-func TestEuropeanLocales(t *testing.T) {
-	ascii := regexp.MustCompile(`^[a-z0-9._]+@[a-z0-9.-]+$`)
-	zips := map[string]*regexp.Regexp{
-		"de": regexp.MustCompile(`^\d{5}$`),
-		"fr": regexp.MustCompile(`^\d{5}$`),
-		"es": regexp.MustCompile(`^\d{5}$`),
-		"pl": regexp.MustCompile(`^\d{2}-\d{3}$`),
-	}
-	phones := map[string]string{"de": "+49 ", "fr": "+33 ", "es": "+34 6", "pl": "+48 "}
-	for loc, zip := range zips {
-		f := New(11)
-		f.Locale = loc
-		for i := 0; i < 200; i++ {
-			if e := f.Internet.Email(); !ascii.MatchString(e) {
-				t.Fatalf("%s: non-ASCII email %q", loc, e)
-			}
-			if u := f.Person.Username(); strings.ContainsFunc(u, func(r rune) bool { return r > 127 }) {
-				t.Fatalf("%s: non-ASCII username %q", loc, u)
-			}
-			if z := f.Address.ZipCode(); !zip.MatchString(z) {
-				t.Fatalf("%s: zip %q", loc, z)
-			}
-			if p := f.Person.Phone(); !strings.HasPrefix(p, phones[loc]) {
-				t.Fatalf("%s: phone %q", loc, p)
-			}
-			if f.Address.City() == "" || f.Address.Street() == "" || f.Person.FullName() == "" {
-				t.Fatalf("%s: empty value", loc)
+		for _, s := range []string{f.Company.Name(), f.Company.CatchPhrase(), f.Company.BuzzPhrase(), f.Company.JobTitle()} {
+			if s == "" || strings.Contains(s, "{{") {
+				t.Fatalf("company value %q", s)
 			}
 		}
-	}
-}
-
-func TestPolishGenderedLastNames(t *testing.T) {
-	female := map[string]bool{}
-	for _, n := range plFirstNamesFemale {
-		female[n] = true
-	}
-	f := New(5)
-	f.Locale = "pl"
-	for i := 0; i < 200; i++ {
-		first, last, _ := strings.Cut(f.Person.FullName(), " ")
-		if female[first] && strings.HasSuffix(last, "ski") || !female[first] && strings.HasSuffix(last, "ska") {
-			t.Fatalf("gender mismatch: %s %s", first, last)
+		if imei := strings.ReplaceAll(f.Phone.IMEI(), "-", ""); len(imei) != 15 || !LuhnCheck(imei) {
+			t.Fatalf("IMEI %q", imei)
 		}
 	}
-}
-
-func TestTransliterateLatin(t *testing.T) {
-	for in, want := range map[string]string{
-		"Müller": "mueller", "Schröder": "schroeder", "Weiß": "weiss",
-		"Élodie": "elodie", "Lefèvre": "lefevre", "Muñoz": "munoz",
-		"Łukasz": "lukasz", "Wiśniewska": "wisniewska", "Dąbrowski": "dabrowski",
-	} {
-		if got := transliterate(in); got != want {
-			t.Errorf("transliterate(%q) = %q, want %q", in, got, want)
-		}
+	if n := f.Phone.Number(PhoneOptions{Style: PhoneInternational}); !strings.HasPrefix(n, "+1") {
+		t.Errorf("international %q", n)
 	}
+	expectPanic(t, "unknown phone style", func() { f.Phone.Number(PhoneOptions{Style: "nope"}) })
 }

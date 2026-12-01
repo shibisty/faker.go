@@ -1,0 +1,9 @@
+{"module":"datatype","method":"boolean","seed":1211,"test":"datatype > 1211 > boolean > noArgs","args":[],"results":[false,false,true,false,false]}
+{"module":"datatype","method":"boolean","seed":1211,"test":"datatype > 1211 > boolean > with probability option","args":[{"probability":0.13}],"results":[false]}
+{"module":"datatype","method":"boolean","seed":1211,"test":"datatype > 1211 > boolean > with probability","args":[0.42],"results":[false]}
+{"module":"datatype","method":"boolean","seed":1337,"test":"datatype > 1337 > boolean > noArgs","args":[],"results":[true,true,true,true,true]}
+{"module":"datatype","method":"boolean","seed":1337,"test":"datatype > 1337 > boolean > with probability option","args":[{"probability":0.13}],"results":[false]}
+{"module":"datatype","method":"boolean","seed":1337,"test":"datatype > 1337 > boolean > with probability","args":[0.42],"results":[true]}
+{"module":"datatype","method":"boolean","seed":42,"test":"datatype > 42 > boolean > noArgs","args":[],"results":[true,false,false,false,true]}
+{"module":"datatype","method":"boolean","seed":42,"test":"datatype > 42 > boolean > with probability option","args":[{"probability":0.13}],"results":[false]}
+{"module":"datatype","method":"boolean","seed":42,"test":"datatype > 42 > boolean > with probability","args":[0.42],"results":[true]}

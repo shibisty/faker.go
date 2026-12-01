@@ -1,0 +1,132 @@
+{"module":"word","method":"adjective","seed":1211,"test":"word > 1211 > adjective > noArgs","args":[],"results":["velvety"]}
+{"module":"word","method":"adjective","seed":1211,"test":"word > 1211 > adjective > with length = 4","args":[4],"results":["vain"]}
+{"module":"word","method":"adjective","seed":1211,"test":"word > 1211 > adjective > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["well-documented"]}
+{"module":"word","method":"adjective","seed":1211,"test":"word > 1211 > adjective > with options.length","args":[{"length":4}],"results":["vain"]}
+{"module":"word","method":"adjective","seed":1211,"test":"word > 1211 > adjective > with options.strategy","args":[{"strategy":"shortest"}],"results":["wee"]}
+{"module":"word","method":"adjective","seed":1337,"test":"word > 1337 > adjective > noArgs","args":[],"results":["fatal"]}
+{"module":"word","method":"adjective","seed":1337,"test":"word > 1337 > adjective > with length = 4","args":[4],"results":["fake"]}
+{"module":"word","method":"adjective","seed":1337,"test":"word > 1337 > adjective > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["black-and-white"]}
+{"module":"word","method":"adjective","seed":1337,"test":"word > 1337 > adjective > with options.length","args":[{"length":4}],"results":["fake"]}
+{"module":"word","method":"adjective","seed":1337,"test":"word > 1337 > adjective > with options.strategy","args":[{"strategy":"shortest"}],"results":["far"]}
+{"module":"word","method":"adjective","seed":42,"test":"word > 42 > adjective > noArgs","args":[],"results":["hospitable"]}
+{"module":"word","method":"adjective","seed":42,"test":"word > 42 > adjective > with length = 4","args":[4],"results":["last"]}
+{"module":"word","method":"adjective","seed":42,"test":"word > 42 > adjective > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["inconsequential"]}
+{"module":"word","method":"adjective","seed":42,"test":"word > 42 > adjective > with options.length","args":[{"length":4}],"results":["last"]}
+{"module":"word","method":"adjective","seed":42,"test":"word > 42 > adjective > with options.strategy","args":[{"strategy":"shortest"}],"results":["hot"]}
+{"module":"word","method":"adverb","seed":1211,"test":"word > 1211 > adverb > noArgs","args":[],"results":["viciously"]}
+{"module":"word","method":"adverb","seed":1211,"test":"word > 1211 > adverb > with length = 4","args":[4],"results":["well"]}
+{"module":"word","method":"adverb","seed":1211,"test":"word > 1211 > adverb > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["enthusiastically"]}
+{"module":"word","method":"adverb","seed":1211,"test":"word > 1211 > adverb > with options.length","args":[{"length":4}],"results":["well"]}
+{"module":"word","method":"adverb","seed":1211,"test":"word > 1211 > adverb > with options.strategy","args":[{"strategy":"shortest"}],"results":["too"]}
+{"module":"word","method":"adverb","seed":1337,"test":"word > 1337 > adverb > noArgs","args":[],"results":["frankly"]}
+{"module":"word","method":"adverb","seed":1337,"test":"word > 1337 > adverb > with length = 4","args":[4],"results":["less"]}
+{"module":"word","method":"adverb","seed":1337,"test":"word > 1337 > adverb > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["enthusiastically"]}
+{"module":"word","method":"adverb","seed":1337,"test":"word > 1337 > adverb > with options.length","args":[{"length":4}],"results":["less"]}
+{"module":"word","method":"adverb","seed":1337,"test":"word > 1337 > adverb > with options.strategy","args":[{"strategy":"shortest"}],"results":["far"]}
+{"module":"word","method":"adverb","seed":42,"test":"word > 42 > adverb > noArgs","args":[],"results":["jaggedly"]}
+{"module":"word","method":"adverb","seed":42,"test":"word > 42 > adverb > with length = 4","args":[4],"results":["less"]}
+{"module":"word","method":"adverb","seed":42,"test":"word > 42 > adverb > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["enthusiastically"]}
+{"module":"word","method":"adverb","seed":42,"test":"word > 42 > adverb > with options.length","args":[{"length":4}],"results":["less"]}
+{"module":"word","method":"adverb","seed":42,"test":"word > 42 > adverb > with options.strategy","args":[{"strategy":"shortest"}],"results":["not"]}
+{"module":"word","method":"conjunction","seed":1211,"test":"word > 1211 > conjunction > noArgs","args":[],"results":["whoever"]}
+{"module":"word","method":"conjunction","seed":1211,"test":"word > 1211 > conjunction > with length = 4","args":[4],"results":["when"]}
+{"module":"word","method":"conjunction","seed":1211,"test":"word > 1211 > conjunction > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["incidentally"]}
+{"module":"word","method":"conjunction","seed":1211,"test":"word > 1211 > conjunction > with options.length","args":[{"length":4}],"results":["when"]}
+{"module":"word","method":"conjunction","seed":1211,"test":"word > 1211 > conjunction > with options.strategy","args":[{"strategy":"shortest"}],"results":["so"]}
+{"module":"word","method":"conjunction","seed":1337,"test":"word > 1337 > conjunction > noArgs","args":[],"results":["how"]}
+{"module":"word","method":"conjunction","seed":1337,"test":"word > 1337 > conjunction > with length = 4","args":[4],"results":["once"]}
+{"module":"word","method":"conjunction","seed":1337,"test":"word > 1337 > conjunction > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["consequently"]}
+{"module":"word","method":"conjunction","seed":1337,"test":"word > 1337 > conjunction > with options.length","args":[{"length":4}],"results":["once"]}
+{"module":"word","method":"conjunction","seed":1337,"test":"word > 1337 > conjunction > with options.strategy","args":[{"strategy":"shortest"}],"results":["if"]}
+{"module":"word","method":"conjunction","seed":42,"test":"word > 42 > conjunction > noArgs","args":[],"results":["instead"]}
+{"module":"word","method":"conjunction","seed":42,"test":"word > 42 > conjunction > with length = 4","args":[4],"results":["once"]}
+{"module":"word","method":"conjunction","seed":42,"test":"word > 42 > conjunction > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["consequently"]}
+{"module":"word","method":"conjunction","seed":42,"test":"word > 42 > conjunction > with options.length","args":[{"length":4}],"results":["once"]}
+{"module":"word","method":"conjunction","seed":42,"test":"word > 42 > conjunction > with options.strategy","args":[{"strategy":"shortest"}],"results":["if"]}
+{"module":"word","method":"interjection","seed":1211,"test":"word > 1211 > interjection > noArgs","args":[],"results":["er"]}
+{"module":"word","method":"interjection","seed":1211,"test":"word > 1211 > interjection > with length = 4","args":[4],"results":["pish"]}
+{"module":"word","method":"interjection","seed":1211,"test":"word > 1211 > interjection > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["gadzooks"]}
+{"module":"word","method":"interjection","seed":1211,"test":"word > 1211 > interjection > with options.length","args":[{"length":4}],"results":["pish"]}
+{"module":"word","method":"interjection","seed":1211,"test":"word > 1211 > interjection > with options.strategy","args":[{"strategy":"shortest"}],"results":["um"]}
+{"module":"word","method":"interjection","seed":1337,"test":"word > 1337 > interjection > noArgs","args":[],"results":["ew"]}
+{"module":"word","method":"interjection","seed":1337,"test":"word > 1337 > interjection > with length = 4","args":[4],"results":["geez"]}
+{"module":"word","method":"interjection","seed":1337,"test":"word > 1337 > interjection > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["gadzooks"]}
+{"module":"word","method":"interjection","seed":1337,"test":"word > 1337 > interjection > with options.length","args":[{"length":4}],"results":["geez"]}
+{"module":"word","method":"interjection","seed":1337,"test":"word > 1337 > interjection > with options.strategy","args":[{"strategy":"shortest"}],"results":["ah"]}
+{"module":"word","method":"interjection","seed":42,"test":"word > 42 > interjection > noArgs","args":[],"results":["yahoo"]}
+{"module":"word","method":"interjection","seed":42,"test":"word > 42 > interjection > with length = 4","args":[4],"results":["pfft"]}
+{"module":"word","method":"interjection","seed":42,"test":"word > 42 > interjection > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["gadzooks"]}
+{"module":"word","method":"interjection","seed":42,"test":"word > 42 > interjection > with options.length","args":[{"length":4}],"results":["pfft"]}
+{"module":"word","method":"interjection","seed":42,"test":"word > 42 > interjection > with options.strategy","args":[{"strategy":"shortest"}],"results":["ah"]}
+{"module":"word","method":"noun","seed":1211,"test":"word > 1211 > noun > noArgs","args":[],"results":["trash"]}
+{"module":"word","method":"noun","seed":1211,"test":"word > 1211 > noun > with length = 4","args":[4],"results":["tray"]}
+{"module":"word","method":"noun","seed":1211,"test":"word > 1211 > noun > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["cross-contamination"]}
+{"module":"word","method":"noun","seed":1211,"test":"word > 1211 > noun > with options.length","args":[{"length":4}],"results":["tray"]}
+{"module":"word","method":"noun","seed":1211,"test":"word > 1211 > noun > with options.strategy","args":[{"strategy":"shortest"}],"results":["ad"]}
+{"module":"word","method":"noun","seed":1337,"test":"word > 1337 > noun > noArgs","args":[],"results":["diversity"]}
+{"module":"word","method":"noun","seed":1337,"test":"word > 1337 > noun > with length = 4","args":[4],"results":["draw"]}
+{"module":"word","method":"noun","seed":1337,"test":"word > 1337 > noun > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["cross-contamination"]}
+{"module":"word","method":"noun","seed":1337,"test":"word > 1337 > noun > with options.length","args":[{"length":4}],"results":["draw"]}
+{"module":"word","method":"noun","seed":1337,"test":"word > 1337 > noun > with options.strategy","args":[{"strategy":"shortest"}],"results":["CD"]}
+{"module":"word","method":"noun","seed":42,"test":"word > 42 > noun > noArgs","args":[],"results":["gerbil"]}
+{"module":"word","method":"noun","seed":42,"test":"word > 42 > noun > with length = 4","args":[4],"results":["fund"]}
+{"module":"word","method":"noun","seed":42,"test":"word > 42 > noun > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["cross-contamination"]}
+{"module":"word","method":"noun","seed":42,"test":"word > 42 > noun > with options.length","args":[{"length":4}],"results":["fund"]}
+{"module":"word","method":"noun","seed":42,"test":"word > 42 > noun > with options.strategy","args":[{"strategy":"shortest"}],"results":["CD"]}
+{"module":"word","method":"preposition","seed":1211,"test":"word > 1211 > preposition > noArgs","args":[],"results":["upon"]}
+{"module":"word","method":"preposition","seed":1211,"test":"word > 1211 > preposition > with length = 4","args":[4],"results":["vice"]}
+{"module":"word","method":"preposition","seed":1211,"test":"word > 1211 > preposition > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["notwithstanding"]}
+{"module":"word","method":"preposition","seed":1211,"test":"word > 1211 > preposition > with options.length","args":[{"length":4}],"results":["vice"]}
+{"module":"word","method":"preposition","seed":1211,"test":"word > 1211 > preposition > with options.strategy","args":[{"strategy":"shortest"}],"results":["a"]}
+{"module":"word","method":"preposition","seed":1337,"test":"word > 1337 > preposition > noArgs","args":[],"results":["barring"]}
+{"module":"word","method":"preposition","seed":1337,"test":"word > 1337 > preposition > with length = 4","args":[4],"results":["into"]}
+{"module":"word","method":"preposition","seed":1337,"test":"word > 1337 > preposition > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["notwithstanding"]}
+{"module":"word","method":"preposition","seed":1337,"test":"word > 1337 > preposition > with options.length","args":[{"length":4}],"results":["into"]}
+{"module":"word","method":"preposition","seed":1337,"test":"word > 1337 > preposition > with options.strategy","args":[{"strategy":"shortest"}],"results":["a"]}
+{"module":"word","method":"preposition","seed":42,"test":"word > 42 > preposition > noArgs","args":[],"results":["concerning"]}
+{"module":"word","method":"preposition","seed":42,"test":"word > 42 > preposition > with length = 4","args":[4],"results":["like"]}
+{"module":"word","method":"preposition","seed":42,"test":"word > 42 > preposition > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["notwithstanding"]}
+{"module":"word","method":"preposition","seed":42,"test":"word > 42 > preposition > with options.length","args":[{"length":4}],"results":["like"]}
+{"module":"word","method":"preposition","seed":42,"test":"word > 42 > preposition > with options.strategy","args":[{"strategy":"shortest"}],"results":["a"]}
+{"module":"word","method":"sample","seed":1211,"test":"word > 1211 > sample > noArgs","args":[],"results":["sneaky"]}
+{"module":"word","method":"sample","seed":1211,"test":"word > 1211 > sample > with length = 4","args":[4],"results":["some"]}
+{"module":"word","method":"sample","seed":1211,"test":"word > 1211 > sample > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["well-documented"]}
+{"module":"word","method":"sample","seed":1211,"test":"word > 1211 > sample > with options.length","args":[{"length":4}],"results":["some"]}
+{"module":"word","method":"sample","seed":1211,"test":"word > 1211 > sample > with options.strategy","args":[{"strategy":"shortest"}],"results":["raw"]}
+{"module":"word","method":"sample","seed":1337,"test":"word > 1337 > sample > noArgs","args":[],"results":["how"]}
+{"module":"word","method":"sample","seed":1337,"test":"word > 1337 > sample > with length = 4","args":[4],"results":["once"]}
+{"module":"word","method":"sample","seed":1337,"test":"word > 1337 > sample > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["consequently"]}
+{"module":"word","method":"sample","seed":1337,"test":"word > 1337 > sample > with options.length","args":[{"length":4}],"results":["once"]}
+{"module":"word","method":"sample","seed":1337,"test":"word > 1337 > sample > with options.strategy","args":[{"strategy":"shortest"}],"results":["if"]}
+{"module":"word","method":"sample","seed":42,"test":"word > 42 > sample > noArgs","args":[],"results":["bleakly"]}
+{"module":"word","method":"sample","seed":42,"test":"word > 42 > sample > with length = 4","args":[4],"results":["even"]}
+{"module":"word","method":"sample","seed":42,"test":"word > 42 > sample > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["enthusiastically"]}
+{"module":"word","method":"sample","seed":42,"test":"word > 42 > sample > with options.length","args":[{"length":4}],"results":["even"]}
+{"module":"word","method":"sample","seed":42,"test":"word > 42 > sample > with options.strategy","args":[{"strategy":"shortest"}],"results":["far"]}
+{"module":"word","method":"verb","seed":1211,"test":"word > 1211 > verb > noArgs","args":[],"results":["transplant"]}
+{"module":"word","method":"verb","seed":1211,"test":"word > 1211 > verb > with length = 4","args":[4],"results":["warp"]}
+{"module":"word","method":"verb","seed":1211,"test":"word > 1211 > verb > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["internationalize"]}
+{"module":"word","method":"verb","seed":1211,"test":"word > 1211 > verb > with options.length","args":[{"length":4}],"results":["warp"]}
+{"module":"word","method":"verb","seed":1211,"test":"word > 1211 > verb > with options.strategy","args":[{"strategy":"shortest"}],"results":["tut"]}
+{"module":"word","method":"verb","seed":1337,"test":"word > 1337 > verb > noArgs","args":[],"results":["downshift"]}
+{"module":"word","method":"verb","seed":1337,"test":"word > 1337 > verb > with length = 4","args":[4],"results":["form"]}
+{"module":"word","method":"verb","seed":1337,"test":"word > 1337 > verb > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["institutionalize"]}
+{"module":"word","method":"verb","seed":1337,"test":"word > 1337 > verb > with options.length","args":[{"length":4}],"results":["form"]}
+{"module":"word","method":"verb","seed":1337,"test":"word > 1337 > verb > with options.strategy","args":[{"strategy":"shortest"}],"results":["gad"]}
+{"module":"word","method":"verb","seed":42,"test":"word > 42 > verb > noArgs","args":[],"results":["glow"]}
+{"module":"word","method":"verb","seed":42,"test":"word > 42 > verb > with length = 4","args":[4],"results":["hole"]}
+{"module":"word","method":"verb","seed":42,"test":"word > 42 > verb > with options.length and options.strategy","args":[{"length":{"min":18,"max":20},"strategy":"closest"}],"results":["institutionalize"]}
+{"module":"word","method":"verb","seed":42,"test":"word > 42 > verb > with options.length","args":[{"length":4}],"results":["hole"]}
+{"module":"word","method":"verb","seed":42,"test":"word > 42 > verb > with options.strategy","args":[{"strategy":"shortest"}],"results":["jot"]}
+{"module":"word","method":"words","seed":1211,"test":"word > 1211 > words > noArgs","args":[],"results":["happy unnaturally phew"]}
+{"module":"word","method":"words","seed":1211,"test":"word > 1211 > words > with count = 4","args":[4],"results":["sneaky jam-packed willow gracefully"]}
+{"module":"word","method":"words","seed":1211,"test":"word > 1211 > words > with options.count range","args":[{"count":{"min":18,"max":20}}],"results":["happy unnaturally phew sedately converse horn consistency pinion so elderly when thorn object muted via mythology compassionate crushing fairly parched"]}
+{"module":"word","method":"words","seed":1211,"test":"word > 1211 > words > with options.count","args":[{"count":4}],"results":["sneaky jam-packed willow gracefully"]}
+{"module":"word","method":"words","seed":1337,"test":"word > 1337 > words > noArgs","args":[],"results":["wallaby"]}
+{"module":"word","method":"words","seed":1337,"test":"word > 1337 > words > with count = 4","args":[4],"results":["how yet smooth councilman"]}
+{"module":"word","method":"words","seed":1337,"test":"word > 1337 > words > with options.count range","args":[{"count":{"min":18,"max":20}}],"results":["wallaby drat deserted into aggravating yuck vol busily ouch inasmuch haze scientific everlasting or gee harmful phew now"]}
+{"module":"word","method":"words","seed":1337,"test":"word > 1337 > words > with options.count","args":[{"count":4}],"results":["how yet smooth councilman"]}
+{"module":"word","method":"words","seed":42,"test":"word > 42 > words > noArgs","args":[],"results":["unnaturally dreamily"]}
+{"module":"word","method":"words","seed":42,"test":"word > 42 > words > with count = 4","args":[4],"results":["bleakly custody gee psst"]}
+{"module":"word","method":"words","seed":42,"test":"word > 42 > words > with options.count range","args":[{"count":{"min":18,"max":20}}],"results":["unnaturally dreamily chapel mozzarella through amendment dependable brilliant indeed whenever after happily relieve although atop upon provided skyline brr"]}
+{"module":"word","method":"words","seed":42,"test":"word > 42 > words > with options.count","args":[{"count":4}],"results":["bleakly custody gee psst"]}

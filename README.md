@@ -12,22 +12,27 @@
 
 Unlike most faker libraries, **faker.go** provides both a familiar API (`faker.js` style) and automatic struct population using tags, making it ideal for database seeding and testing.
 
+> **faker.go is a Go port of [faker.js](https://fakerjs.dev) v10.6**: all 28 modules and
+> all 78 locales. For the same seed it produces the same values as faker.js; every seeded
+> call of faker.js' own test suite is replayed against it (`helpers.enumValue` is the
+> only method left out: Go has no TypeScript enums).
+
 ---
 
 ## Features
 
 - ✅ Zero external dependencies
-- ✅ Familiar API inspired by `faker.js`
-- ✅ Automatic struct population with `fake:"..."` tags
-- ✅ Deterministic output for a given seed
-- ✅ Locales: English, Russian, Ukrainian, German, French, Spanish, Polish
+- ✅ The faker.js API in Go: 28 modules, 269 methods (`faker.person.firstName()` → `f.Person.FirstName()`)
+- ✅ Deterministic output for a given seed — the same values as faker.js
+- ✅ 78 locales from faker.js, imported only when used (`import _ "faker/locales/uk"`)
+- ✅ Automatic struct population with `fake:"..."` tags, including every faker.js method
+- ✅ faker.js templates: `f.Helpers.Fake("{{person.firstName}} {{location.city}}")`
 - ✅ Custom generators for struct tags (`faker.Register`)
 - ✅ Nested structs, pointers and slices in `FillStruct`
-- ✅ UUID v4 generator
+- ✅ Valid check digits: IBAN, credit cards (Luhn), ISBN, UPC, VIN, IMEI, ABA routing numbers
 - ✅ Unique value generation
 - ✅ Generic helpers
 - ✅ Perfect for database seeders
-- ✅ Small and fast
 
 ---
 
@@ -69,10 +74,10 @@ func main() {
 Example output:
 
 ```
-Donna Rodriguez
-mark.sanchez594@test.io
-Dallas
-Fusion Technologies
+Nikita Cormier
+Moises.Singh-Durgan18@gmail.com
+Lolaville
+Schaden - Metz
 ```
 
 ---
@@ -89,6 +94,17 @@ fmt.Println(f.Person.FullName())
 ```
 
 Perfect for reproducible tests. Determinism holds when one `Faker` is used from a single goroutine.
+
+The random source is faker.js' MT19937 Mersenne Twister, so ported modules return exactly
+what faker.js returns for the same seed:
+
+```go
+f := faker.New(42)               // faker.seed(42)
+f.Number.IntBetween(1, 100)      // 38          faker.number.int({ min: 1, max: 100 })
+f.String.AlphaN(8)               // "XMFiidTF"  faker.string.alpha(8)
+```
+
+`f.Seed(n)` restarts the sequence; `faker.NewWithRandomizer` plugs in another `faker.Randomizer`.
 `Date` generators count from the current time; set `f.RefDate` to a fixed moment to make dates reproducible too:
 
 ```go
@@ -100,103 +116,275 @@ f.RefDate = time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
 
 # Locales
 
+All 78 faker.js locales are available. `en` is built in; import any other locale for its
+side effect (or `faker/locales/all` for every one) and set `Locale`:
+
 ```go
-f := faker.New()   // English ("en") by default
-f.Locale = "ru"    // Russian
-f.Locale = "ua"    // Ukrainian ("uk" works too)
-f.Locale = "de"    // German; also "fr", "es", "pl"
+import (
+    "faker"
+    _ "faker/locales/uk"
+    _ "faker/locales/de_AT" // also registers de, its fallback
+)
+
+f := faker.New(42)
+f.Locale = "uk"            // "ua" works too
+f.Person.FullName()        // Ukrainian names from faker.js
+f.Locale = "de_AT"
+f.Location.City()          // data of de_AT, then de, en, base
 ```
 
-`faker.Locales()` returns the list of supported codes. Unknown codes fall back to English.
+A locale falls back along its faker.js chain (`de_AT` → `de` → `en` → `base`), and entries a
+locale marks as not applicable (for example `person.prefix` in `ru`) panic as in faker.js.
+Using a locale that is not imported panics with a hint about the missing import.
+`faker.AvailableLocales()` lists the registered codes, `faker.LocaleInfo("uk")` returns
+title, endonym and script, and `faker.RegisterLocale` adds your own locale data (faker.js
+JSON layout) with a fallback chain. `f.Definitions()` returns the merged data, and
+`f.Helpers.Fake("{{location.city_name}}")` reads any entry.
 
-Locale affects names, phone numbers, cities, streets and zip codes:
+Every ported module uses the locale data.
 
-| Locale | Name | Phone | Street | Zip |
-|---|---|---|---|---|
-| `en` | James Brown | +1-263-812-7508 | 6347 River Rd | 5 digits |
-| `ru` | Александр Зайцев | +7 (963) 412-08-72 | пр. Мира, д. 53 | 6 digits |
-| `ua` | Олександр Лисенко | +380 (67) 412-08-72 | просп. Незалежності, буд. 53 | 5 digits |
-| `de` | Finn Müller | +49 151 79674760 | Schillerstraße 128 | 5 digits |
-| `fr` | Raphaël Martin | +33 6 77 79 16 17 | 145 rue Pasteur | 5 digits |
-| `es` | Lucas González | +34 650 777 779 | Calle Mayor, 118 | 5 digits |
-| `pl` | Tomasz Piotrowski | +48 777 779 916 | ul. Mickiewicza 145 | `NN-NNN` |
-
-Last names follow the gender in `ru`, `ua` and `pl` (`Kowalski` / `Kowalska`) when generated with `FullName()`.
-
-Emails and usernames are always ASCII: Cyrillic names are transliterated (`Євген` → `yevgen`)
-and Latin diacritics are folded (`Müller` → `mueller`, `Łukasz` → `lukasz`, `Élodie` → `elodie`).
-Lorem always generates classic Latin placeholder text regardless of locale.
+Usernames and emails are ASCII, made the way faker.js makes them: names are NFKD-normalized
+without accents (`Müller` → `Muller`), Cyrillic, Greek, Arabic, Armenian, Hebrew and Farsi
+letters are transliterated (`Андрій` → `Andruui`), and other characters become base-36 codes.
 
 ---
 
 # Person
 
 ```go
-f.Person.FirstName()
+f.Person.FirstName()                    // or FirstName(faker.SexFemale)
 f.Person.LastName()
-f.Person.FullName()   // first and last name of the same gender
-f.Person.Username()
-f.Person.Phone()
+f.Person.MiddleName()
+f.Person.FullName()                     // may include a prefix or suffix
+f.Person.FullName(faker.FullNameOptions{Sex: faker.SexMale})
+f.Person.Prefix()                       // "Dr."
+f.Person.Sex()                          // "female"
+f.Person.Gender()                       // "Agender"
+f.Person.JobTitle()                     // "Global Accounts Engineer"
+f.Person.ZodiacSign()
 ```
+
+`Person.Username()` and `Person.Phone()` are kept from earlier versions (deprecated): they
+call `Internet.Username()` and `Phone.Number()`.
 
 ---
 
 # Internet
 
 ```go
-f.Internet.Email()
-f.Internet.Username()
-f.Internet.URL()
-f.Internet.IPv4()
-f.Internet.Password()     // 12 characters
-f.Internet.Password(20)   // custom length
+f.Internet.Email()                      // "Moises.Singh-Durgan18@gmail.com"
+f.Internet.Email(faker.EmailOptions{FirstName: "Jane", LastName: "Doe", Provider: "acme.dev"})
+f.Internet.ExampleEmail()               // @example.com/.net/.org
+f.Internet.Username()                   // ASCII, transliterated like faker.js
+f.Internet.DisplayName()
+f.Internet.URL()                        // "https://pretty-mantel.biz/"
+f.Internet.DomainName()
+f.Internet.IPv4()                       // IPv4(faker.IPOptions{Network: "private-a"}) or {CIDRBlock: "10.0.0.0/8"}
+f.Internet.IPv6()
+f.Internet.MAC()
+f.Internet.Port()
+f.Internet.Password()                   // 15 characters, faker.js rules
+f.Internet.Password(faker.PasswordOptions{Length: 20, Memorable: true})
 f.Internet.UserAgent()
+f.Internet.HTTPMethod()
+f.Internet.HTTPStatusCode()             // HTTPStatusCode("clientError")
+f.Internet.Emoji()
+f.Internet.JWT()
 ```
 
 ---
 
-# Address
+# Location
 
 ```go
-f.Address.City()
-f.Address.Street()
-f.Address.ZipCode()
-f.Address.Country()
-f.Address.FullAddress()
+f.Location.City()
+f.Location.StreetAddress()              // StreetAddress(true) adds the apartment
+f.Location.Street()                     // without a building number
+f.Location.ZipCode()                    // locale format
+f.Location.ZipCode(faker.ZipCodeOptions{State: "CA"}) // en_US
+f.Location.State()                      // State(faker.StateOptions{Abbreviated: true})
+f.Location.Country()
+f.Location.CountryCode()                // CountryCode(faker.Alpha3)
+f.Location.Latitude()                   // 4 fraction digits
+f.Location.NearbyGPSCoordinate(faker.NearbyOptions{Origin: &[2]float64{50.45, 30.52}, Radius: 5, IsMetric: true})
+f.Location.TimeZone()                   // "Europe/Kyiv"
 ```
+
+`f.Address` (`City`, `Street`, `ZipCode`, `Country`, `FullAddress`) still works and
+forwards to `f.Location` (deprecated).
 
 ---
 
-# Company
+# Finance
 
 ```go
-f.Company.Name()
-f.Company.JobTitle()
+f.Finance.Amount()                      // "617.87"
+f.Finance.Amount(faker.AmountOptions{Min: faker.Ptr(1000.0), Max: faker.Ptr(5000.0), Symbol: "$", AutoFormat: true}) // "$2,431.12"
+f.Finance.IBAN(faker.IBANOptions{CountryCode: "DE", Formatted: true}) // valid checksum
+f.Finance.BIC()
+f.Finance.CreditCardNumber("visa")      // Luhn-valid
+f.Finance.CreditCardCVV()
+f.Finance.Currency()                    // faker.Currency{Code: "UAH", Name: ..., Symbol: "₴"}
+f.Finance.BitcoinAddress()
+f.Finance.EthereumAddress()
+f.Finance.RoutingNumber()               // ABA check digit
+f.Finance.VATNumber("DE")
+f.Finance.PIN()
+
+faker.IBANValid("DE89 3704 0044 0532 0130 00") // true
+faker.LuhnCheck("4111 1111 1111 1111")         // true
 ```
 
 ---
 
-# Lorem Ipsum
+# Commerce
+
+```go
+f.Commerce.ProductName()                // "Ergonomic Wooden Chair"
+f.Commerce.Price()                      // "828.99" (last digit tends to 9, 5, 0)
+f.Commerce.Price(faker.PriceOptions{Min: faker.Ptr(5.0), Max: faker.Ptr(50.0), Symbol: "€"})
+f.Commerce.Department()
+f.Commerce.ISBN()                       // ISBN(faker.ISBNOptions{Variant: 10})
+f.Commerce.UPC()
+```
+
+---
+
+# Company and Phone
+
+```go
+f.Company.Name()                        // "Schaden - Metz"
+f.Company.CatchPhrase()                 // "Upgradable systematic flexibility"
+f.Company.BuzzPhrase()                  // "cultivate synergistic e-markets"
+
+f.Phone.Number()                        // "650-610-9983 x06414", locale formats
+f.Phone.Number(faker.PhoneOptions{Style: faker.PhoneInternational}) // "+16506109983"
+f.Phone.IMEI()                          // Luhn-valid
+```
+
+`Company.JobTitle()` is deprecated in favor of `Person.JobTitle()`.
+
+---
+
+# Lorem and Word
 
 ```go
 f.Lorem.Word()
-f.Lorem.Words(5)
-f.Lorem.Sentence()
-f.Lorem.Sentences(3)
-f.Lorem.Paragraph()
-f.Lorem.Paragraphs(2, "\n\n")
+f.Lorem.Words()                         // 3 words; Words(faker.Exactly(5)) or Words(faker.Between(2, 6))
+f.Lorem.Sentence()                      // 3-10 words
+f.Lorem.Sentences(faker.SentencesOptions{Count: faker.Exactly(3)})
+f.Lorem.Paragraph()                     // 3 sentences
+f.Lorem.Paragraphs(faker.ParagraphsOptions{Count: faker.Exactly(2), Separator: faker.Ptr("\n\n")})
+f.Lorem.Lines()
+f.Lorem.Slug()
+f.Lorem.Text()
+
+f.Word.Noun()                           // also Adjective, Adverb, Verb, Conjunction, Interjection, Preposition
+f.Word.Noun(faker.WordOptions{Length: faker.Exactly(5)})
+f.Word.Sample()
+f.Word.Words()
 ```
 
 ---
 
 # Date & Time
 
+Dates are UTC with millisecond precision, relative to `f.RefDate` (now when unset) or the
+`RefDate` option.
+
 ```go
-f.Date.Past(2)                 // within the last 2 years
-f.Date.Future(1)               // within the next year
-f.Date.Between(start, end)     // in [start, end)
-f.Date.Birthday(18, 65)        // for an age between 18 and 65
+f.Date.Past()                           // within the last year
+f.Date.Past(faker.YearRangeOptions{Years: faker.Exactly(2)})      // within 2 years
+f.Date.Future(faker.YearRangeOptions{Years: faker.Between(1, 3)}) // 1 to 3 years ahead
+f.Date.Recent()                         // within the last day; Soon() for the next
+f.Date.Between(start, end)              // in [start, end]
+f.Date.Betweens(start, end)             // 3 sorted dates
+f.Date.Anytime()
+f.Date.Birthdate()                      // age 18-80
+f.Date.Birthdate(faker.BirthdateOptions{Mode: faker.BirthdateAge, Min: 18, Max: 65})
+f.Date.Month()                          // Month(faker.CalendarOptions{Abbreviated: true})
+f.Date.Weekday()
+f.Date.TimeZone()
 ```
+
+`Date.Birthday(minAge, maxAge)` is kept from earlier versions (deprecated).
+
+---
+
+# More modules
+
+Every faker.js module is available on `Faker`:
+
+```go
+f.Airline.Airline()          // faker.Airline{Name: "Aegean Airlines", IATACode: "A3"}
+f.Airline.Seat()             // "24D"
+f.Animal.Dog()               // also Cat, Bird, Horse, PetName, Type, ...
+f.Book.Title()               // also Author, Genre, Publisher, Series, Format
+f.Color.Human()              // "lavender"
+f.Color.RGB()                // "#5ff3bb"; RGB(faker.RGBOptions{Format: "css"}) gives "rgb(95, 243, 187)"
+f.Color.HSL()                // []float64{135, 0.96, 0.73}; faker.ColorCSS(values, "hsl") formats it
+f.Database.Column()          // also Type, Collation, Engine, MongodbObjectID
+f.Food.Dish()                // also Description, Fruit, Ingredient, Spice, ...
+f.Git.CommitEntry()          // also Branch, CommitMessage, CommitSha, CommitDate
+f.Hacker.Phrase()
+f.Image.URL()                // also Avatar, PersonPortrait, DataURI, URLPicsumPhotos
+f.Medical.Condition()        // also BloodType, DrugName, Symptom, ...
+f.Music.SongName()           // also Album, Artist, Genre
+f.Science.ChemicalElement()  // faker.ChemicalElement{Symbol: "H", Name: "Hydrogen", AtomicNumber: 1}
+f.System.FileName()          // also MimeType, FilePath, Cron, NetworkInterface, Semver, ...
+f.Vehicle.VIN()              // valid check digit; also Vehicle, Manufacturer, Model, VRM, ...
+```
+
+`faker.Methods()` lists all 260+ methods by their faker.js names (`"vehicle.vin"`), which
+`f.Helpers.Fake("{{vehicle.vin}}")` can call.
+
+---
+
+# Number, String, Datatype (faker.js)
+
+```go
+f.Number.Int()                       // 0 … 2^53-1
+f.Number.IntMax(10)                  // 0 … 10
+f.Number.IntBetween(1, 6)            // 1 … 6
+f.Number.Int(faker.IntOptions{Max: faker.Ptr[int64](100), MultipleOf: 5})
+f.Number.Float(faker.FloatOptions{Max: faker.Ptr(100.0), FractionDigits: faker.Ptr(2)})
+f.Number.Hex(faker.MinMax{Max: faker.Ptr[int64](255)}) // "a3"
+f.Number.RomanNumeral()              // "MCMXCIV"
+f.Number.BigInt()                    // *big.Int
+
+f.Datatype.Boolean()                 // or Boolean(0.9) for 90% true
+
+f.String.AlphaN(5)                   // "tXMFi"
+f.String.Alphanumeric(faker.AlphaOptions{Length: faker.Between(8, 12), Casing: faker.CasingUpper})
+f.String.Numeric(faker.NumericOptions{Length: faker.Exactly(6), NoLeadingZeros: true})
+f.String.Hexadecimal(faker.PrefixedOptions{Length: faker.Exactly(6), Prefix: faker.Ptr("#")})
+f.String.UUID()                      // v4; UUID(faker.UUIDOptions{Version: 7}) for v7
+f.String.ULID()
+f.String.Nanoid()
+```
+
+Options follow faker.js. Fields whose zero value is a valid choice (such as `Max`) are
+pointers — use `faker.Ptr`. Lengths are `faker.Exactly(n)` or `faker.Between(min, max)`.
+Invalid options panic with `*faker.Error`, the way faker.js throws `FakerError`.
+
+# Helpers (faker.js)
+
+```go
+f.Helpers.Fake("Order #{{string.numeric(6)}}: {{number.int({\"min\": 1, \"max\": 9})}} items")
+                                      // "Order #397511: 1 items"
+f.Helpers.FromRegExp("[A-Z]{3}-[0-9]{4}") // "HNL-2612"
+f.Helpers.ReplaceSymbols("##-??")    // "48-QX"
+f.Helpers.ReplaceCreditCardSymbols() // Luhn-valid "6453-…"
+f.Helpers.Slugify("Héllo Wörld")     // "Hello-World"
+
+faker.ArrayElement(f, items)
+faker.ArrayElements(f, items, faker.Between(1, 3))
+faker.WeightedArrayElement(f, []faker.Weighted[string]{{Weight: 9, Value: "ok"}, {Weight: 1, Value: "error"}})
+faker.Shuffle(f, items)
+faker.Multiple(f, func(i int) string { return f.String.AlphaN(4) }, faker.Exactly(5))
+```
+
+`faker.Methods()` lists every method name usable in `Fake` templates.
 
 ---
 
@@ -254,7 +442,7 @@ Embedded structs are filled recursively. An embedded `*Base` is filled only if i
 |---|---|
 | `first_name`, `last_name`, `full_name`, `username`, `phone` | Person |
 | `email`, `url`, `ipv4`, `password[:length]` | Internet |
-| `city`, `street`, `country`, `zip_code`, `address` | Address |
+| `city`, `street`, `country`, `zip_code`, `address` | Location |
 | `company`, `job_title` | Company |
 | `word`, `words[:n]`, `sentence`, `sentences[:n]`, `paragraph`, `paragraphs[:n]` | Lorem |
 | `bool`, `uuid` | Utility |
@@ -262,11 +450,42 @@ Embedded structs are filled recursively. An embedded `*Base` is filled only if i
 | `date_past[:years]`, `date_future[:years]`, `birthday[:minAge,maxAge]` | `time.Time` |
 | `fill` | Fill a nested struct / `*struct` / slice of them recursively |
 | `-` | Skip the field |
+| `module.method[:args]`, `{{...}}` | Any faker.js method or template (see below) |
 | any registered name | Custom generator (see below) |
 
 Numeric values are converted to the field type (`int8`…`int64`, `uint8`…`uint64`, `float32`, `float64`),
 and values are converted to named types of the same kind (`type Status string`).
 An unknown tag or an incompatible field type returns an error that names the field.
+
+## faker.js methods in tags
+
+Every faker.js method works as a tag under its faker.js name (`faker.Methods()` lists them):
+
+```go
+type Order struct {
+    ID       string    `fake:"string.uuid"`
+    Customer string    `fake:"{{person.firstName}} {{person.lastName}}"`   // a Fake template
+    Status   string    `fake:"helpers.arrayElement:[new,paid,shipped]"`
+    Items    int       `fake:"number.int:min=1,max=5"`
+    Total    float64   `fake:"commerce.price:min=5,max=500"`              // "217.99" → 217.99
+    IBAN     string    `fake:"finance.iban:countryCode=DE,formatted=true"`
+    Code     string    `fake:"string.alpha:length.min=4,length.max=6,casing=upper"`
+    Plate    string    `fake:"helpers.fromRegExp:[A-Z]{3}-[0-9]{3}"`
+    Color    []float64 `fake:"color.hsl"`                                // a list fills the slice
+    Created  time.Time `fake:"date.past:years=2"`
+    Shipped  string    `fake:"date.soon"`                                // ISO 8601 string
+}
+```
+
+- Arguments follow faker.js: positional values (`number.int:100`) and `key=value` options, which form
+  one options object (`length.min=4` nests). Values are JSON literals when they parse
+  (`10`, `true`, `"text"`), otherwise strings; `[a,b]` is a list. Commas inside `()`, `[]`, `{}` or quotes
+  do not split arguments, and `\,` is a literal comma.
+- A tag containing `{{` is evaluated with `f.Helpers.Fake`.
+- Results are converted: numbers into any numeric or string field, numeric strings
+  (`finance.amount`, `commerce.price`) into numeric fields, dates into `time.Time` or an ISO 8601 string,
+  `*big.Int` into integer, string or `*big.Int` fields, and list results into slices or arrays.
+- Invalid arguments return an error (faker.js would throw), for example `number.int:min=9,max=1`.
 
 ## Nested structs, pointers and slices
 
@@ -319,16 +538,36 @@ type Product struct {
 # Example Seeder
 
 ```go
-users := make([]User, 0, 1000)
+type Order struct {
+    ID     string    `fake:"string.uuid"`
+    Status string    `fake:"helpers.arrayElement:[new,paid,shipped]"`
+    Total  float64   `fake:"commerce.price:min=5,max=500"`
+    Placed time.Time `fake:"date.past:years=1"`
+}
 
-for i := 0; i < 1000; i++ {
-    users = append(users, User{
-        Name:  f.Person.FullName(),
-        Email: f.Unique().Email(),
-        Age:   f.IntRange(18, 65),
-    })
+type User struct {
+    ID     int64     // left to the database
+    Name   string    `fake:"person.fullName"`
+    Email  string    `fake:"-"`                     // set below, unique
+    Age    int       `fake:"number.int:min=18,max=80"`
+    City   string    `fake:"location.city"`
+    Orders []Order   `fake:"fill" fakesize:"1,3"`
+}
+
+f := faker.New(7)
+f.RefDate = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC) // dates relative to a fixed day
+
+var users []User
+if err := f.FillSlice(&users, 1000); err != nil {
+    return err
+}
+for i := range users {
+    users[i].Email = f.Unique().Email()
 }
 ```
+
+With a seed and a fixed `RefDate` the data are the same on every run, so a seeded database
+is reproducible. `example_test.go` holds this seeder as a runnable example.
 
 ---
 
@@ -348,6 +587,27 @@ In a checkout, run `gtr install` once (it generates `go.mod`), then:
 gtr run test -- -race -cover
 ```
 
+`testdata/fixtures` holds every seeded call of faker.js' own test suite and `TestFakerJSFixtures`
+replays them against the port; `testdata/locales.jsonl` checks the data of every locale.
+`internal/jsmath` ports V8's `Math.pow`, `sin`, `cos` and `log10` so that floats are bit-identical,
+and `TestNoFusedMultiplyAdd` checks that no product is fused into an FMA instruction on arm64 or
+amd64 v3 (JavaScript never fuses). In float code, wrap a product that feeds an addition in
+`float64(...)`.
+
+Generated files come from a faker.js checkout (Node, pnpm, bash and python3 required) and are
+committed, so users of the package need none of these tools:
+
+```bash
+scripts/fixtures/export.sh /path/to/faker-js   # testdata/fixtures (after `pnpm install` there)
+scripts/locales/export.sh  /path/to/faker-js   # localedata/, locales/, *_data.go, nfkd_table.go,
+                                               # testdata/locales.jsonl
+```
+
+To follow a new faker.js release: run both scripts, then `go test ./...` shows every method whose
+output changed.
+
+faker.go is a port of faker.js; see [NOTICE](NOTICE) for its license.
+
 With the `go` shim (`gtr self shims`), plain go commands work too:
 
 ```bash
@@ -360,7 +620,8 @@ go test -run '^$' -fuzz=FuzzGenerate -fuzztime=30s .
 # Why another faker library?
 
 - No dependencies
-- Small footprint
+- faker.js compatible: the same methods, data and — for a seed — the same values
+- Small footprint: only `en` data are built in (about 400 KB); other locales are opt-in packages
 - Deterministic output
 - Generic helpers
 - Struct tag support

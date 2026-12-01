@@ -1,0 +1,120 @@
+{"module":"system","method":"commonFileExt","seed":1211,"test":"system > 1211 > commonFileExt","args":[],"results":["shtml"]}
+{"module":"system","method":"commonFileExt","seed":1337,"test":"system > 1337 > commonFileExt","args":[],"results":["wav"]}
+{"module":"system","method":"commonFileExt","seed":42,"test":"system > 42 > commonFileExt","args":[],"results":["png"]}
+{"module":"system","method":"commonFileName","seed":1211,"test":"system > 1211 > commonFileName > noArgs","args":[],"results":["happy_unnaturally_phew.png"]}
+{"module":"system","method":"commonFileName","seed":1211,"test":"system > 1211 > commonFileName > with extension","args":["ext"],"results":["happy_unnaturally_phew.ext"]}
+{"module":"system","method":"commonFileName","seed":1337,"test":"system > 1337 > commonFileName > noArgs","args":[],"results":["wallaby.mp4"]}
+{"module":"system","method":"commonFileName","seed":1337,"test":"system > 1337 > commonFileName > with extension","args":["ext"],"results":["wallaby.ext"]}
+{"module":"system","method":"commonFileName","seed":42,"test":"system > 42 > commonFileName > noArgs","args":[],"results":["unnaturally_dreamily.m3a"]}
+{"module":"system","method":"commonFileName","seed":42,"test":"system > 42 > commonFileName > with extension","args":["ext"],"results":["unnaturally_dreamily.ext"]}
+{"module":"system","method":"commonFileType","seed":1211,"test":"system > 1211 > commonFileType","args":[],"results":["application"]}
+{"module":"system","method":"commonFileType","seed":1337,"test":"system > 1337 > commonFileType","args":[],"results":["audio"]}
+{"module":"system","method":"commonFileType","seed":42,"test":"system > 42 > commonFileType","args":[],"results":["audio"]}
+{"module":"system","method":"cron","seed":1211,"test":"system > 1211 > cron > noArgs","args":[],"results":["55 * ? * *"]}
+{"module":"system","method":"cron","seed":1211,"test":"system > 1211 > cron > with includeNonStandard false","args":[{"includeNonStandard":false}],"results":["55 * ? * *"]}
+{"module":"system","method":"cron","seed":1211,"test":"system > 1211 > cron > with includeNonStandard true","args":[{"includeNonStandard":true}],"results":["55 * ? * *"]}
+{"module":"system","method":"cron","seed":1211,"test":"system > 1211 > cron > with includeYear false","args":[{"includeYear":false}],"results":["55 * ? * *"]}
+{"module":"system","method":"cron","seed":1211,"test":"system > 1211 > cron > with includeYear true","args":[{"includeYear":true}],"results":["55 * ? * * *"]}
+{"module":"system","method":"cron","seed":1337,"test":"system > 1337 > cron > noArgs","args":[],"results":["* * 9 6 *"]}
+{"module":"system","method":"cron","seed":1337,"test":"system > 1337 > cron > with includeNonStandard false","args":[{"includeNonStandard":false}],"results":["* * 9 6 *"]}
+{"module":"system","method":"cron","seed":1337,"test":"system > 1337 > cron > with includeNonStandard true","args":[{"includeNonStandard":true}],"results":["@monthly"]}
+{"module":"system","method":"cron","seed":1337,"test":"system > 1337 > cron > with includeYear false","args":[{"includeYear":false}],"results":["* * 9 6 *"]}
+{"module":"system","method":"cron","seed":1337,"test":"system > 1337 > cron > with includeYear true","args":[{"includeYear":true}],"results":["* * 9 6 * 2004"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > noArgs","args":[],"results":["* * ? 8 *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeNonStandard false","args":[{"includeNonStandard":false}],"results":["* * ? 8 *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeNonStandard true","args":[{"includeNonStandard":true}],"results":["* * ? 8 *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeYear false","args":[{"includeYear":false}],"results":["* * ? 8 *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeYear true","args":[{"includeYear":true}],"results":["* * ? 8 * *"]}
+{"module":"system","method":"directoryPath","seed":1211,"test":"system > 1211 > directoryPath","args":[],"results":["/var/log"]}
+{"module":"system","method":"directoryPath","seed":1337,"test":"system > 1337 > directoryPath","args":[],"results":["/home"]}
+{"module":"system","method":"directoryPath","seed":42,"test":"system > 42 > directoryPath","args":[],"results":["/net"]}
+{"module":"system","method":"fileExt","seed":1211,"test":"system > 1211 > fileExt > noArgs","args":[],"results":["mp4"]}
+{"module":"system","method":"fileExt","seed":1211,"test":"system > 1211 > fileExt > with mimeType","args":["application/json"],"results":["map"]}
+{"module":"system","method":"fileExt","seed":1337,"test":"system > 1337 > fileExt > noArgs","args":[],"results":["xul"]}
+{"module":"system","method":"fileExt","seed":1337,"test":"system > 1337 > fileExt > with mimeType","args":["application/json"],"results":["json"]}
+{"module":"system","method":"fileExt","seed":42,"test":"system > 42 > fileExt > noArgs","args":[],"results":["docx"]}
+{"module":"system","method":"fileExt","seed":42,"test":"system > 42 > fileExt > with mimeType","args":["application/json"],"results":["json"]}
+{"module":"system","method":"fileName","seed":1211,"test":"system > 1211 > fileName > noArgs","args":[],"results":["happy_unnaturally_phew.vss"]}
+{"module":"system","method":"fileName","seed":1211,"test":"system > 1211 > fileName > with extensionCount range","args":[{"extensionCount":{"min":0,"max":2}}],"results":["happy_unnaturally_phew.mpg4"]}
+{"module":"system","method":"fileName","seed":1211,"test":"system > 1211 > fileName > with extensionCount","args":[{"extensionCount":2}],"results":["happy_unnaturally_phew.vss.mpg4"]}
+{"module":"system","method":"fileName","seed":1337,"test":"system > 1337 > fileName > noArgs","args":[],"results":["wallaby.jpg"]}
+{"module":"system","method":"fileName","seed":1337,"test":"system > 1337 > fileName > with extensionCount range","args":[{"extensionCount":{"min":0,"max":2}}],"results":["wallaby.distz.rar"]}
+{"module":"system","method":"fileName","seed":1337,"test":"system > 1337 > fileName > with extensionCount","args":[{"extensionCount":2}],"results":["wallaby.jpg.distz"]}
+{"module":"system","method":"fileName","seed":42,"test":"system > 42 > fileName > noArgs","args":[],"results":["unnaturally_dreamily.mar"]}
+{"module":"system","method":"fileName","seed":42,"test":"system > 42 > fileName > with extensionCount range","args":[{"extensionCount":{"min":0,"max":2}}],"results":["unnaturally_dreamily"]}
+{"module":"system","method":"fileName","seed":42,"test":"system > 42 > fileName > with extensionCount","args":[{"extensionCount":2}],"results":["unnaturally_dreamily.mar.xlw"]}
+{"module":"system","method":"filePath","seed":1211,"test":"system > 1211 > filePath","args":[],"results":["/var/log/record_tired_gripper.mpg4"]}
+{"module":"system","method":"filePath","seed":1337,"test":"system > 1337 > filePath","args":[],"results":["/home/mmm.distz"]}
+{"module":"system","method":"filePath","seed":42,"test":"system > 42 > filePath","args":[],"results":["/net/supposing_dreamily_embarrassment.xlsx"]}
+{"module":"system","method":"fileType","seed":1211,"test":"system > 1211 > fileType","args":[],"results":["video"]}
+{"module":"system","method":"fileType","seed":1337,"test":"system > 1337 > fileType","args":[],"results":["audio"]}
+{"module":"system","method":"fileType","seed":42,"test":"system > 42 > fileType","args":[],"results":["font"]}
+{"module":"system","method":"mimeType","seed":1211,"test":"system > 1211 > mimeType","args":[],"results":["video/mp2t"]}
+{"module":"system","method":"mimeType","seed":1337,"test":"system > 1337 > mimeType","args":[],"results":["application/vnd.oasis.opendocument.text"]}
+{"module":"system","method":"mimeType","seed":42,"test":"system > 42 > mimeType","args":[],"results":["application/x-bzip"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > noArgs","args":[],"results":["P9wwp6s6d6"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceSchema\":\"index\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"index"}],"results":["wwo8"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"mac"}],"results":["wwxe3faac5bdcad"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"pci"}],"results":["wwp2s9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"slot"}],"results":["wws8f9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"en","interfaceSchema":"index"}],"results":["eno9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"en","interfaceSchema":"mac"}],"results":["enxee3faac5bdca"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"en","interfaceSchema":"pci"}],"results":["enp8s2"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"en","interfaceSchema":"slot"}],"results":["ens9d9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"en\"}","args":[{"interfaceType":"en","interfaceSchema":{"$undefined":true}}],"results":["enp2s9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"wl","interfaceSchema":"index"}],"results":["wlo9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"wl","interfaceSchema":"mac"}],"results":["wlxee3faac5bdca"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"wl","interfaceSchema":"pci"}],"results":["wlp8s2"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"wl","interfaceSchema":"slot"}],"results":["wls9d9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"wl\"}","args":[{"interfaceType":"wl","interfaceSchema":{"$undefined":true}}],"results":["wlp2s9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"ww","interfaceSchema":"index"}],"results":["wwo9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"ww","interfaceSchema":"mac"}],"results":["wwxee3faac5bdca"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"ww","interfaceSchema":"pci"}],"results":["wwp8s2"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"ww","interfaceSchema":"slot"}],"results":["wws9d9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {\"interfaceType\":\"ww\"}","args":[{"interfaceType":"ww","interfaceSchema":{"$undefined":true}}],"results":["wwp2s9"]}
+{"module":"system","method":"networkInterface","seed":1211,"test":"system > 1211 > networkInterface > with {}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":{"$undefined":true}}],"results":["P9wwp6s6d6"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > noArgs","args":[],"results":["eno2"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceSchema\":\"index\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"index"}],"results":["eno1"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"mac"}],"results":["enx247584fb16a2"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"pci"}],"results":["P2enp4s3d9"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"slot"}],"results":["ens1f4d5"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"en","interfaceSchema":"index"}],"results":["eno2"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"en","interfaceSchema":"mac"}],"results":["enx4247584fb16a"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"en","interfaceSchema":"pci"}],"results":["P1enp2s4f5d9"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"en","interfaceSchema":"slot"}],"results":["ens2f2d3"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"en\"}","args":[{"interfaceType":"en","interfaceSchema":{"$undefined":true}}],"results":["ens1f4d5"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"wl","interfaceSchema":"index"}],"results":["wlo2"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"wl","interfaceSchema":"mac"}],"results":["wlx4247584fb16a"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"wl","interfaceSchema":"pci"}],"results":["P1wlp2s4f5d9"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"wl","interfaceSchema":"slot"}],"results":["wls2f2d3"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"wl\"}","args":[{"interfaceType":"wl","interfaceSchema":{"$undefined":true}}],"results":["wls1f4d5"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"ww","interfaceSchema":"index"}],"results":["wwo2"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"ww","interfaceSchema":"mac"}],"results":["wwx4247584fb16a"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"ww","interfaceSchema":"pci"}],"results":["P1wwp2s4f5d9"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"ww","interfaceSchema":"slot"}],"results":["wws2f2d3"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {\"interfaceType\":\"ww\"}","args":[{"interfaceType":"ww","interfaceSchema":{"$undefined":true}}],"results":["wws1f4d5"]}
+{"module":"system","method":"networkInterface","seed":1337,"test":"system > 1337 > networkInterface > with {}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":{"$undefined":true}}],"results":["eno2"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > noArgs","args":[],"results":["wlp5s1f0"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceSchema\":\"index\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"index"}],"results":["wlo9"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"mac"}],"results":["wlxfb9220d9b0fd"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"pci"}],"results":["wlp7s5f1d8"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":"slot"}],"results":["wls9"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"en","interfaceSchema":"index"}],"results":["eno3"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"en","interfaceSchema":"mac"}],"results":["enx5fb9220d9b0f"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"en","interfaceSchema":"pci"}],"results":["P9enp7s5f1d8"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"en\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"en","interfaceSchema":"slot"}],"results":["ens3"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"en\"}","args":[{"interfaceType":"en","interfaceSchema":{"$undefined":true}}],"results":["ens9"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"wl","interfaceSchema":"index"}],"results":["wlo3"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"wl","interfaceSchema":"mac"}],"results":["wlx5fb9220d9b0f"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"wl","interfaceSchema":"pci"}],"results":["P9wlp7s5f1d8"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"wl\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"wl","interfaceSchema":"slot"}],"results":["wls3"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"wl\"}","args":[{"interfaceType":"wl","interfaceSchema":{"$undefined":true}}],"results":["wls9"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"index\"}","args":[{"interfaceType":"ww","interfaceSchema":"index"}],"results":["wwo3"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"mac\"}","args":[{"interfaceType":"ww","interfaceSchema":"mac"}],"results":["wwx5fb9220d9b0f"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"pci\"}","args":[{"interfaceType":"ww","interfaceSchema":"pci"}],"results":["P9wwp7s5f1d8"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"ww\",\"interfaceSchema\":\"slot\"}","args":[{"interfaceType":"ww","interfaceSchema":"slot"}],"results":["wws3"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {\"interfaceType\":\"ww\"}","args":[{"interfaceType":"ww","interfaceSchema":{"$undefined":true}}],"results":["wws9"]}
+{"module":"system","method":"networkInterface","seed":42,"test":"system > 42 > networkInterface > with {}","args":[{"interfaceType":{"$undefined":true},"interfaceSchema":{"$undefined":true}}],"results":["wlp5s1f0"]}
+{"module":"system","method":"semver","seed":1211,"test":"system > 1211 > semver","args":[],"results":["9.18.4"]}
+{"module":"system","method":"semver","seed":1337,"test":"system > 1337 > semver","args":[],"results":["2.3.5"]}
+{"module":"system","method":"semver","seed":42,"test":"system > 42 > semver","args":[],"results":["3.19.15"]}

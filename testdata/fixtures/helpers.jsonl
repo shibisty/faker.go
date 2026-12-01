@@ -1,0 +1,177 @@
+{"module":"helpers","method":"arrayElement","seed":1211,"test":"helpers > 1211 > arrayElement > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":["!"]}
+{"module":"helpers","method":"arrayElement","seed":1337,"test":"helpers > 1337 > arrayElement > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":["l"]}
+{"module":"helpers","method":"arrayElement","seed":42,"test":"helpers > 42 > arrayElement > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":["o"]}
+{"module":"helpers","method":"arrayElements","seed":1211,"test":"helpers > 1211 > arrayElements > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[[" ","W","l","l","d"]]}
+{"module":"helpers","method":"arrayElements","seed":1211,"test":"helpers > 1211 > arrayElements > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["l","l","!"]]}
+{"module":"helpers","method":"arrayElements","seed":1211,"test":"helpers > 1211 > arrayElements > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":[["H","e","r","o","l","!","o"," ","W","l","l","d"]]}
+{"module":"helpers","method":"arrayElements","seed":1337,"test":"helpers > 1337 > arrayElements > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["l","e"]]}
+{"module":"helpers","method":"arrayElements","seed":1337,"test":"helpers > 1337 > arrayElements > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["l","e","l"]]}
+{"module":"helpers","method":"arrayElements","seed":1337,"test":"helpers > 1337 > arrayElements > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":[["l","o","l","e"]]}
+{"module":"helpers","method":"arrayElements","seed":42,"test":"helpers > 42 > arrayElements > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["r","!"]]}
+{"module":"helpers","method":"arrayElements","seed":42,"test":"helpers > 42 > arrayElements > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["o","d","o"]]}
+{"module":"helpers","method":"arrayElements","seed":42,"test":"helpers > 42 > arrayElements > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":[["d","e"," ","r","!"]]}
+{"module":"helpers","method":"arraySamples","seed":1211,"test":"helpers > 1211 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["d","l","!","r","r"]]}
+{"module":"helpers","method":"arraySamples","seed":1211,"test":"helpers > 1211 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["!","d","l"]]}
+{"module":"helpers","method":"arraySamples","seed":1337,"test":"helpers > 1337 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["e","l"]]}
+{"module":"helpers","method":"arraySamples","seed":1337,"test":"helpers > 1337 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["l","e","l"]]}
+{"module":"helpers","method":"arraySamples","seed":42,"test":"helpers > 42 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["!","r"]]}
+{"module":"helpers","method":"arraySamples","seed":42,"test":"helpers > 42 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["o","!","r"]]}
+{"module":"helpers","method":"enumValue","seed":1211,"test":"helpers > 1211 > enumValue > with default enum","args":[{"0":"Red","1":"Green","2":"Blue","Red":0,"Green":1,"Blue":2}],"results":[2]}
+{"module":"helpers","method":"enumValue","seed":1211,"test":"helpers > 1211 > enumValue > with enum starting from some index","args":[{"200":"Ok","400":"BadRequest","401":"Unauthorized","Ok":200,"BadRequest":400,"Unauthorized":401}],"results":[401]}
+{"module":"helpers","method":"enumValue","seed":1211,"test":"helpers > 1211 > enumValue > with mixed enum","args":[{"0":"Foo","1":"Bar","Foo":0,"Bar":1,"FooName":"Foo","BarName":"Bar"}],"results":["Bar"]}
+{"module":"helpers","method":"enumValue","seed":1211,"test":"helpers > 1211 > enumValue > with string enum","args":[{"BR":"Brazil","USA":"United States of America"}],"results":["United States of America"]}
+{"module":"helpers","method":"enumValue","seed":1337,"test":"helpers > 1337 > enumValue > with default enum","args":[{"0":"Red","1":"Green","2":"Blue","Red":0,"Green":1,"Blue":2}],"results":[0]}
+{"module":"helpers","method":"enumValue","seed":1337,"test":"helpers > 1337 > enumValue > with enum starting from some index","args":[{"200":"Ok","400":"BadRequest","401":"Unauthorized","Ok":200,"BadRequest":400,"Unauthorized":401}],"results":[200]}
+{"module":"helpers","method":"enumValue","seed":1337,"test":"helpers > 1337 > enumValue > with mixed enum","args":[{"0":"Foo","1":"Bar","Foo":0,"Bar":1,"FooName":"Foo","BarName":"Bar"}],"results":[1]}
+{"module":"helpers","method":"enumValue","seed":1337,"test":"helpers > 1337 > enumValue > with string enum","args":[{"BR":"Brazil","USA":"United States of America"}],"results":["Brazil"]}
+{"module":"helpers","method":"enumValue","seed":42,"test":"helpers > 42 > enumValue > with default enum","args":[{"0":"Red","1":"Green","2":"Blue","Red":0,"Green":1,"Blue":2}],"results":[1]}
+{"module":"helpers","method":"enumValue","seed":42,"test":"helpers > 42 > enumValue > with enum starting from some index","args":[{"200":"Ok","400":"BadRequest","401":"Unauthorized","Ok":200,"BadRequest":400,"Unauthorized":401}],"results":[400]}
+{"module":"helpers","method":"enumValue","seed":42,"test":"helpers > 42 > enumValue > with mixed enum","args":[{"0":"Foo","1":"Bar","Foo":0,"Bar":1,"FooName":"Foo","BarName":"Bar"}],"results":[1]}
+{"module":"helpers","method":"enumValue","seed":42,"test":"helpers > 42 > enumValue > with string enum","args":[{"BR":"Brazil","USA":"United States of America"}],"results":["Brazil"]}
+{"module":"helpers","method":"fake","seed":1211,"test":"helpers > 1211 > fake > with a dynamic template","args":["my string: {{string.sample}}"],"results":["my string: wt5}_`hAal"]}
+{"module":"helpers","method":"fake","seed":1211,"test":"helpers > 1211 > fake > with a static template","args":["my test string"],"results":["my test string"]}
+{"module":"helpers","method":"fake","seed":1211,"test":"helpers > 1211 > fake > with empty string","args":[""],"results":[""]}
+{"module":"helpers","method":"fake","seed":1211,"test":"helpers > 1211 > fake > with multiple dynamic templates","args":[["{{string.sample}}","{{location.city_name}}","{{location.streetAddress}}"]],"results":["396 St George's Road"]}
+{"module":"helpers","method":"fake","seed":1211,"test":"helpers > 1211 > fake > with multiple static templates","args":[["A","B","C"]],"results":["C"]}
+{"module":"helpers","method":"fake","seed":1337,"test":"helpers > 1337 > fake > with a dynamic template","args":["my string: {{string.sample}}"],"results":["my string: 9/:K>Q9{e+"]}
+{"module":"helpers","method":"fake","seed":1337,"test":"helpers > 1337 > fake > with a static template","args":["my test string"],"results":["my test string"]}
+{"module":"helpers","method":"fake","seed":1337,"test":"helpers > 1337 > fake > with empty string","args":[""],"results":[""]}
+{"module":"helpers","method":"fake","seed":1337,"test":"helpers > 1337 > fake > with multiple dynamic templates","args":[["{{string.sample}}","{{location.city_name}}","{{location.streetAddress}}"]],"results":["/:K>Q9{e+D"]}
+{"module":"helpers","method":"fake","seed":1337,"test":"helpers > 1337 > fake > with multiple static templates","args":[["A","B","C"]],"results":["A"]}
+{"module":"helpers","method":"fake","seed":42,"test":"helpers > 42 > fake > with a dynamic template","args":["my string: {{string.sample}}"],"results":["my string: CyeX//&qXb"]}
+{"module":"helpers","method":"fake","seed":42,"test":"helpers > 42 > fake > with a static template","args":["my test string"],"results":["my test string"]}
+{"module":"helpers","method":"fake","seed":42,"test":"helpers > 42 > fake > with empty string","args":[""],"results":[""]}
+{"module":"helpers","method":"fake","seed":42,"test":"helpers > 42 > fake > with multiple dynamic templates","args":[["{{string.sample}}","{{location.city_name}}","{{location.streetAddress}}"]],"results":["Waterloo"]}
+{"module":"helpers","method":"fake","seed":42,"test":"helpers > 42 > fake > with multiple static templates","args":[["A","B","C"]],"results":["B"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with case insensitive flag","args":[{"$regexp":"[A-D0-9]{10}","flags":"i"}],"results":["88C9445D46"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with dynamic RegExp","args":[{"$regexp":"[A-D0-9]-[A-D0-9]-A","flags":""}],"results":["8-8-A"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with dynamic string","args":["[A-D0-9]-[A-D0-9]-A"],"results":["8-8-A"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with negation and case insensitive flag","args":[{"$regexp":"[^a-t0-7]{10}","flags":"i"}],"results":["yyVzvvwWvx"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with negation","args":[{"$regexp":"[^A-Za-y0-9]{10}","flags":""}],"results":["zzzzzzzzzz"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with optional character","args":[{"$regexp":"A?-[A-D0-9]?-[a-d0-4]?","flags":""}],"results":["A-D-2"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with optional repetition","args":[{"$regexp":"A*-[A-D0-9]*-[a-d0-4]*","flags":""}],"results":["A-56-21"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with quantifier ranges","args":[{"$regexp":"A{2,6}-[A-D0-9]{4,6}-[a-d0-4]{6,8}","flags":""}],"results":["AAAAAA-D95560-3213d33b"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with quantifier","args":[{"$regexp":"A{2}-[A-D0-9]{4}-[a-d0-4]{6}","flags":""}],"results":["AA-88D9-222d23"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with required repetition","args":[{"$regexp":"A+-[A-D0-9]+-[a-d0-4]+","flags":""}],"results":["A-D-2"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with static RegExp","args":[{"$regexp":"Hello World!","flags":""}],"results":["Hello World!"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with static string","args":["Hello World!"],"results":["Hello World!"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with wildcard character and min max quantifier","args":[{"$regexp":".{1,5}","flags":""}],"results":["TdZFG"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with wildcard character and quantifier","args":[{"$regexp":".{3}","flags":""}],"results":["VTd"]}
+{"module":"helpers","method":"fromRegExp","seed":1211,"test":"helpers > 1211 > fromRegExp > with wildcard character","args":[{"$regexp":".","flags":""}],"results":["V"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with case insensitive flag","args":[{"$regexp":"[A-D0-9]{10}","flags":"i"}],"results":["CBc0c1C95B"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with dynamic RegExp","args":[{"$regexp":"[A-D0-9]-[A-D0-9]-A","flags":""}],"results":["D-C-A"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with dynamic string","args":["[A-D0-9]-[A-D0-9]-A"],"results":["D-C-A"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with negation and case insensitive flag","args":[{"$regexp":"[^a-t0-7]{10}","flags":"i"}],"results":["VUVYWZVzw9"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with negation","args":[{"$regexp":"[^A-Za-y0-9]{10}","flags":""}],"results":["zzzzzzzzzz"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with optional character","args":[{"$regexp":"A?-[A-D0-9]?-[a-d0-4]?","flags":""}],"results":["--"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with optional repetition","args":[{"$regexp":"A*-[A-D0-9]*-[a-d0-4]*","flags":""}],"results":["AAAAAAAA-B-"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with quantifier ranges","args":[{"$regexp":"A{2,6}-[A-D0-9]{4,6}-[a-d0-4]{6,8}","flags":""}],"results":["AAA-D203-42bd1b"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with quantifier","args":[{"$regexp":"A{2}-[A-D0-9]{4}-[a-d0-4]{6}","flags":""}],"results":["AA-DCD2-c0c42b"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with required repetition","args":[{"$regexp":"A+-[A-D0-9]+-[a-d0-4]+","flags":""}],"results":["AAAAAAAAA-6-4"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with static RegExp","args":[{"$regexp":"Hello World!","flags":""}],"results":["Hello World!"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with static string","args":["Hello World!"],"results":["Hello World!"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with wildcard character and min max quantifier","args":[{"$regexp":".{1,5}","flags":""}],"results":["9h"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with wildcard character and quantifier","args":[{"$regexp":".{3}","flags":""}],"results":["g9h"]}
+{"module":"helpers","method":"fromRegExp","seed":1337,"test":"helpers > 1337 > fromRegExp > with wildcard character","args":[{"$regexp":".","flags":""}],"results":["g"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with case insensitive flag","args":[{"$regexp":"[A-D0-9]{10}","flags":"i"}],"results":["D952BBa724"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with dynamic RegExp","args":[{"$regexp":"[A-D0-9]-[A-D0-9]-A","flags":""}],"results":["1-9-A"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with dynamic string","args":["[A-D0-9]-[A-D0-9]-A"],"results":["1-9-A"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with negation and case insensitive flag","args":[{"$regexp":"[^a-t0-7]{10}","flags":"i"}],"results":["XzwuUU8yuv"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with negation","args":[{"$regexp":"[^A-Za-y0-9]{10}","flags":""}],"results":["zzzzzzzzzz"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with optional character","args":[{"$regexp":"A?-[A-D0-9]?-[a-d0-4]?","flags":""}],"results":["-6-b"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with optional repetition","args":[{"$regexp":"A*-[A-D0-9]*-[a-d0-4]*","flags":""}],"results":["AA--2a4"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with quantifier ranges","args":[{"$regexp":"A{2,6}-[A-D0-9]{4,6}-[a-d0-4]{6,8}","flags":""}],"results":["AAA-64CCA8-2a43bbb"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with quantifier","args":[{"$regexp":"A{2}-[A-D0-9]{4}-[a-d0-4]{6}","flags":""}],"results":["AA-1964-bba312"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with required repetition","args":[{"$regexp":"A+-[A-D0-9]+-[a-d0-4]+","flags":""}],"results":["AA-C-2a4"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with static RegExp","args":[{"$regexp":"Hello World!","flags":""}],"results":["Hello World!"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with static string","args":["Hello World!"],"results":["Hello World!"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with wildcard character and min max quantifier","args":[{"$regexp":".{1,5}","flags":""}],"results":["WJ"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with wildcard character and quantifier","args":[{"$regexp":".{3}","flags":""}],"results":["nWJ"]}
+{"module":"helpers","method":"fromRegExp","seed":42,"test":"helpers > 42 > fromRegExp > with wildcard character","args":[{"$regexp":".","flags":""}],"results":["n"]}
+{"module":"helpers","method":"maybe","seed":1211,"test":"helpers > 1211 > maybe > with only value","args":[{"$function":true}],"results":[{"$undefined":true}]}
+{"module":"helpers","method":"maybe","seed":1211,"test":"helpers > 1211 > maybe > with value and probability","args":[{"$function":true},{"probability":0.1}],"results":[{"$undefined":true}]}
+{"module":"helpers","method":"maybe","seed":1337,"test":"helpers > 1337 > maybe > with only value","args":[{"$function":true}],"results":["Hello World!"]}
+{"module":"helpers","method":"maybe","seed":1337,"test":"helpers > 1337 > maybe > with value and probability","args":[{"$function":true},{"probability":0.1}],"results":[{"$undefined":true}]}
+{"module":"helpers","method":"maybe","seed":42,"test":"helpers > 42 > maybe > with only value","args":[{"$function":true}],"results":["Hello World!"]}
+{"module":"helpers","method":"maybe","seed":42,"test":"helpers > 42 > maybe > with value and probability","args":[{"$function":true},{"probability":0.1}],"results":[{"$undefined":true}]}
+{"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with SMF method","args":[{"$function":true}],"results":[["turtle","tiger","dog"]]}
+{"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with method and count range","args":[{"$function":true},{"count":{"min":1,"max":10}}],"results":[[8047677172150962,2031760796090808,8982492793493979,6052754546149918,6168278835146506,6882283339307904,3188826061611959,6251585130600839,7319276504492921,6921998649901472]]}
+{"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with method and count","args":[{"$function":true},{"count":5}],"results":[[8363366038243348,8047677172150962,2031760796090808,8982492793493979,6052754546149918]]}
+{"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with method using index","args":[{"$function":true}],"results":[[0,3,6]]}
+{"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with only method","args":[{"$function":true}],"results":[[8363366038243348,8047677172150962,2031760796090808]]}
+{"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with SMF method","args":[{"$function":true}],"results":[["eagle","cow","elephant"]]}
+{"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with method and count range","args":[{"$function":true},{"count":{"min":1,"max":10}}],"results":[[1429298155729043,2505140979113303,4137158724208997]]}
+{"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with method and count","args":[{"$function":true},{"count":5}],"results":[[2360108457524098,1429298155729043,2505140979113303,4137158724208997,2891315829344705]]}
+{"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with method using index","args":[{"$function":true}],"results":[[0,3,6]]}
+{"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with only method","args":[{"$function":true}],"results":[[2360108457524098,1429298155729043,2505140979113303]]}
+{"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with SMF method","args":[{"$function":true}],"results":[["frog","whale","polar bear"]]}
+{"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with method and count range","args":[{"$function":true},{"count":{"min":1,"max":10}}],"results":[[8563273192166996,6593215287158609,5392236252703920,1405290981918817]]}
+{"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with method and count","args":[{"$function":true},{"count":5}],"results":[[3373557479352566,8563273192166996,6593215287158609,5392236252703920,1405290981918817]]}
+{"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with method using index","args":[{"$function":true}],"results":[[0,3,6]]}
+{"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with only method","args":[{"$function":true}],"results":[[3373557479352566,8563273192166996,6593215287158609]]}
+{"module":"helpers","method":"mustache","seed":1211,"test":"helpers > 1211 > mustache > template with method","args":["Hello {{name}}!",{"name":{"$function":true}}],"results":["Hello John!"]}
+{"module":"helpers","method":"mustache","seed":1211,"test":"helpers > 1211 > mustache > template with string","args":["Hello {{name}}!",{"name":"John"}],"results":["Hello John!"]}
+{"module":"helpers","method":"mustache","seed":1337,"test":"helpers > 1337 > mustache > template with method","args":["Hello {{name}}!",{"name":{"$function":true}}],"results":["Hello John!"]}
+{"module":"helpers","method":"mustache","seed":1337,"test":"helpers > 1337 > mustache > template with string","args":["Hello {{name}}!",{"name":"John"}],"results":["Hello John!"]}
+{"module":"helpers","method":"mustache","seed":42,"test":"helpers > 42 > mustache > template with method","args":["Hello {{name}}!",{"name":{"$function":true}}],"results":["Hello John!"]}
+{"module":"helpers","method":"mustache","seed":42,"test":"helpers > 42 > mustache > template with string","args":["Hello {{name}}!",{"name":"John"}],"results":["Hello John!"]}
+{"module":"helpers","method":"objectEntry","seed":1211,"test":"helpers > 1211 > objectEntry > simple","args":[{"a":1,"b":2,"c":3}],"results":[["c",3]]}
+{"module":"helpers","method":"objectEntry","seed":1337,"test":"helpers > 1337 > objectEntry > simple","args":[{"a":1,"b":2,"c":3}],"results":[["a",1]]}
+{"module":"helpers","method":"objectEntry","seed":42,"test":"helpers > 42 > objectEntry > simple","args":[{"a":1,"b":2,"c":3}],"results":[["b",2]]}
+{"module":"helpers","method":"objectKey","seed":1211,"test":"helpers > 1211 > objectKey > simple","args":[{"a":1,"b":2,"c":3}],"results":["c"]}
+{"module":"helpers","method":"objectKey","seed":1337,"test":"helpers > 1337 > objectKey > simple","args":[{"a":1,"b":2,"c":3}],"results":["a"]}
+{"module":"helpers","method":"objectKey","seed":42,"test":"helpers > 42 > objectKey > simple","args":[{"a":1,"b":2,"c":3}],"results":["b"]}
+{"module":"helpers","method":"objectValue","seed":1211,"test":"helpers > 1211 > objectValue > simple","args":[{"a":1,"b":2,"c":3}],"results":[3]}
+{"module":"helpers","method":"objectValue","seed":1337,"test":"helpers > 1337 > objectValue > simple","args":[{"a":1,"b":2,"c":3}],"results":[1]}
+{"module":"helpers","method":"objectValue","seed":42,"test":"helpers > 42 > objectValue > simple","args":[{"a":1,"b":2,"c":3}],"results":[2]}
+{"module":"helpers","method":"rangeToNumber","seed":1211,"test":"helpers > 1211 > rangeToNumber > with number","args":[5],"results":[5]}
+{"module":"helpers","method":"rangeToNumber","seed":1211,"test":"helpers > 1211 > rangeToNumber > with range","args":[{"min":1,"max":10}],"results":[10]}
+{"module":"helpers","method":"rangeToNumber","seed":1337,"test":"helpers > 1337 > rangeToNumber > with number","args":[5],"results":[5]}
+{"module":"helpers","method":"rangeToNumber","seed":1337,"test":"helpers > 1337 > rangeToNumber > with range","args":[{"min":1,"max":10}],"results":[3]}
+{"module":"helpers","method":"rangeToNumber","seed":42,"test":"helpers > 42 > rangeToNumber > with number","args":[5],"results":[5]}
+{"module":"helpers","method":"rangeToNumber","seed":42,"test":"helpers > 42 > rangeToNumber > with range","args":[{"min":1,"max":10}],"results":[4]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":1211,"test":"helpers > 1211 > replaceCreditCardSymbols > noArgs","args":[],"results":["6453-9829-6673-6876-8482"]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":1211,"test":"helpers > 1211 > replaceCreditCardSymbols > only symbols","args":["####-[4-9]-##!!-L"],"results":["8296-9-6747-7"]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":1211,"test":"helpers > 1211 > replaceCreditCardSymbols > some string","args":["^1234567890ß´°!\"§$%&/()=?`+#*,..-;:_L"],"results":["^1234567890ß´°9\"§$%&/()=?`+8*,..-;:_NaN"]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":1337,"test":"helpers > 1337 > replaceCreditCardSymbols > noArgs","args":[],"results":["6453-2124-3529-7136-1945"]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":1337,"test":"helpers > 1337 > replaceCreditCardSymbols > only symbols","args":["####-[4-9]-##!!-L"],"results":["1243-5-5297-1"]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":1337,"test":"helpers > 1337 > replaceCreditCardSymbols > some string","args":["^1234567890ß´°!\"§$%&/()=?`+#*,..-;:_L"],"results":["^1234567890ß´°4\"§$%&/()=?`+1*,..-;:_NaN"]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":42,"test":"helpers > 42 > replaceCreditCardSymbols > noArgs","args":[],"results":["6453-3975-1108-6709-8213"]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":42,"test":"helpers > 42 > replaceCreditCardSymbols > only symbols","args":["####-[4-9]-##!!-L"],"results":["9751-6-1086-7"]}
+{"module":"helpers","method":"replaceCreditCardSymbols","seed":42,"test":"helpers > 42 > replaceCreditCardSymbols > some string","args":["^1234567890ß´°!\"§$%&/()=?`+#*,..-;:_L"],"results":["^1234567890ß´°4\"§$%&/()=?`+9*,..-;:_NaN"]}
+{"module":"helpers","method":"replaceSymbols","seed":1211,"test":"helpers > 1211 > replaceSymbols > noArgs","args":[],"results":[""]}
+{"module":"helpers","method":"replaceSymbols","seed":1211,"test":"helpers > 1211 > replaceSymbols > only symbols","args":["#?*#?*"],"results":["9XZ6R3"]}
+{"module":"helpers","method":"replaceSymbols","seed":1211,"test":"helpers > 1211 > replaceSymbols > some string","args":["^1234567890ß´°!\"§$%&/()=?`+#*,..-;:_"],"results":["^1234567890ß´°!\"§$%&/()=Y`+8Z,..-;:_"]}
+{"module":"helpers","method":"replaceSymbols","seed":1337,"test":"helpers > 1337 > replaceSymbols > noArgs","args":[],"results":[""]}
+{"module":"helpers","method":"replaceSymbols","seed":1337,"test":"helpers > 1337 > replaceSymbols > only symbols","args":["#?*#?*"],"results":["2EL3NZ"]}
+{"module":"helpers","method":"replaceSymbols","seed":1337,"test":"helpers > 1337 > replaceSymbols > some string","args":["^1234567890ß´°!\"§$%&/()=?`+#*,..-;:_"],"results":["^1234567890ß´°!\"§$%&/()=G`+1L,..-;:_"]}
+{"module":"helpers","method":"replaceSymbols","seed":42,"test":"helpers > 42 > replaceSymbols > noArgs","args":[],"results":[""]}
+{"module":"helpers","method":"replaceSymbols","seed":42,"test":"helpers > 42 > replaceSymbols > only symbols","args":["#?*#?*"],"results":["3Y51EW"]}
+{"module":"helpers","method":"replaceSymbols","seed":42,"test":"helpers > 42 > replaceSymbols > some string","args":["^1234567890ß´°!\"§$%&/()=?`+#*,..-;:_"],"results":["^1234567890ß´°!\"§$%&/()=J`+95,..-;:_"]}
+{"module":"helpers","method":"shuffle","seed":1211,"test":"helpers > 1211 > shuffle > with array and inplace false","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"inplace":false}],"results":[["H","o","l","d","e","W","o"," ","r","l","l","!"]]}
+{"module":"helpers","method":"shuffle","seed":1211,"test":"helpers > 1211 > shuffle > with array and inplace true","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"inplace":true}],"results":[["H","o","l","d","e","W","o"," ","r","l","l","!"]]}
+{"module":"helpers","method":"shuffle","seed":1211,"test":"helpers > 1211 > shuffle > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":[["H","o","l","d","e","W","o"," ","r","l","l","!"]]}
+{"module":"helpers","method":"shuffle","seed":1337,"test":"helpers > 1337 > shuffle > with array and inplace false","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"inplace":false}],"results":[[" ","W","H","o","r","d","!","l","o","l","e","l"]]}
+{"module":"helpers","method":"shuffle","seed":1337,"test":"helpers > 1337 > shuffle > with array and inplace true","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"inplace":true}],"results":[[" ","W","H","o","r","d","!","l","o","l","e","l"]]}
+{"module":"helpers","method":"shuffle","seed":1337,"test":"helpers > 1337 > shuffle > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":[[" ","W","H","o","r","d","!","l","o","l","e","l"]]}
+{"module":"helpers","method":"shuffle","seed":42,"test":"helpers > 42 > shuffle > with array and inplace false","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"inplace":false}],"results":[["W","r","l","l","!","H","l","e"," ","o","d","o"]]}
+{"module":"helpers","method":"shuffle","seed":42,"test":"helpers > 42 > shuffle > with array and inplace true","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"inplace":true}],"results":[["W","r","l","l","!","H","l","e"," ","o","d","o"]]}
+{"module":"helpers","method":"shuffle","seed":42,"test":"helpers > 42 > shuffle > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":[["W","r","l","l","!","H","l","e"," ","o","d","o"]]}
+{"module":"helpers","method":"slugify","seed":1211,"test":"helpers > 1211 > slugify > noArgs","args":[],"results":[""]}
+{"module":"helpers","method":"slugify","seed":1211,"test":"helpers > 1211 > slugify > some string","args":["hello world"],"results":["hello-world"]}
+{"module":"helpers","method":"slugify","seed":1337,"test":"helpers > 1337 > slugify > noArgs","args":[],"results":[""]}
+{"module":"helpers","method":"slugify","seed":1337,"test":"helpers > 1337 > slugify > some string","args":["hello world"],"results":["hello-world"]}
+{"module":"helpers","method":"slugify","seed":42,"test":"helpers > 42 > slugify > noArgs","args":[],"results":[""]}
+{"module":"helpers","method":"slugify","seed":42,"test":"helpers > 42 > slugify > some string","args":["hello world"],"results":["hello-world"]}
+{"module":"helpers","method":"uniqueArray","seed":1211,"test":"helpers > 1211 > uniqueArray > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["r","H"," "]]}
+{"module":"helpers","method":"uniqueArray","seed":1211,"test":"helpers > 1211 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["wt5}_`hAal","h]nIqp5W3C","|hExR{5<bQ"]]}
+{"module":"helpers","method":"uniqueArray","seed":1337,"test":"helpers > 1337 > uniqueArray > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["o"," ","H"]]}
+{"module":"helpers","method":"uniqueArray","seed":1337,"test":"helpers > 1337 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["9/:K>Q9{e+","D[,|JjjBGW","g2;_O1G3Rn"]]}
+{"module":"helpers","method":"uniqueArray","seed":42,"test":"helpers > 42 > uniqueArray > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["l","e","r"]]}
+{"module":"helpers","method":"uniqueArray","seed":42,"test":"helpers > 42 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["CyeX//&qXb","\"{n412=QI<","Y-<CKj3PX%"]]}
+{"module":"helpers","method":"weightedArrayElement","seed":1211,"test":"helpers > 1211 > weightedArrayElement > with array with percentages","args":[[{"weight":0.5,"value":"sunny"},{"weight":0.4,"value":"rainy"},{"weight":0.1,"value":"snowy"}]],"results":["snowy"]}
+{"module":"helpers","method":"weightedArrayElement","seed":1211,"test":"helpers > 1211 > weightedArrayElement > with array","args":[[{"weight":5,"value":"sunny"},{"weight":4,"value":"rainy"},{"weight":1,"value":"snowy"}]],"results":["snowy"]}
+{"module":"helpers","method":"weightedArrayElement","seed":1337,"test":"helpers > 1337 > weightedArrayElement > with array with percentages","args":[[{"weight":0.5,"value":"sunny"},{"weight":0.4,"value":"rainy"},{"weight":0.1,"value":"snowy"}]],"results":["sunny"]}
+{"module":"helpers","method":"weightedArrayElement","seed":1337,"test":"helpers > 1337 > weightedArrayElement > with array","args":[[{"weight":5,"value":"sunny"},{"weight":4,"value":"rainy"},{"weight":1,"value":"snowy"}]],"results":["sunny"]}
+{"module":"helpers","method":"weightedArrayElement","seed":42,"test":"helpers > 42 > weightedArrayElement > with array with percentages","args":[[{"weight":0.5,"value":"sunny"},{"weight":0.4,"value":"rainy"},{"weight":0.1,"value":"snowy"}]],"results":["sunny"]}
+{"module":"helpers","method":"weightedArrayElement","seed":42,"test":"helpers > 42 > weightedArrayElement > with array","args":[[{"weight":5,"value":"sunny"},{"weight":4,"value":"rainy"},{"weight":1,"value":"snowy"}]],"results":["sunny"]}

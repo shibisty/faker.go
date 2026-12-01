@@ -2,31 +2,35 @@ package faker
 
 import "fmt"
 
-// AddressGen is the faker.Address namespace, the counterpart of faker.location in faker.js.
+// AddressGen is the address API of earlier faker.go versions.
+//
+// Deprecated: use f.Location (faker.js location).
 type AddressGen struct{ f *Faker }
 
 // City returns a city for the locale.
-func (a *AddressGen) City() string {
-	return PickOne(a.f, a.f.loc().cities)
-}
+//
+// Deprecated: use Location.City.
+func (a *AddressGen) City() string { return a.f.Location.City() }
 
-// Street returns a street with a house number in the locale format.
-func (a *AddressGen) Street() string {
-	l := a.f.loc()
-	return l.street(a.f, l.streets)
-}
+// Street returns a street with a building number.
+//
+// Deprecated: use Location.StreetAddress.
+func (a *AddressGen) Street() string { return a.f.Location.StreetAddress() }
 
-// Country returns a country name (in English for all locales).
-func (a *AddressGen) Country() string {
-	return PickOne(a.f, countries)
-}
+// Country returns a country name.
+//
+// Deprecated: use Location.Country.
+func (a *AddressGen) Country() string { return a.f.Location.Country() }
 
 // ZipCode returns a zip code in the locale format.
-func (a *AddressGen) ZipCode() string {
-	return a.f.loc().zip(a.f)
-}
+//
+// Deprecated: use Location.ZipCode.
+func (a *AddressGen) ZipCode() string { return a.f.Location.ZipCode() }
 
 // FullAddress joins the street, city, country and zip code into one string.
+//
+// Deprecated: use Location.StreetAddress, Location.City, ... or
+// Location.PostalAddress.
 func (a *AddressGen) FullAddress() string {
 	return fmt.Sprintf("%s, %s, %s %s", a.Street(), a.City(), a.Country(), a.ZipCode())
 }
