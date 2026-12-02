@@ -1,6 +1,8 @@
-faker.go is a port of faker.js (https://github.com/faker-js/faker) to Go.
+faker.go is a port of faker.js (https://github.com/faker-js/faker) 10.6.0 to Go.
 The ported code, locale data and the test fixtures in testdata/fixtures are
-derived from faker.js, which is distributed under the following license.
+derived from faker.js 10.6.0; faker.go's extensions (extensions/,
+testdata/extensions/) from faker.js commit 8d7e0f2e95e5b03f6de9e8fa6d7e87560ff68703.
+faker.js is distributed under the following license.
 
 Faker - Copyright (c) 2022-2025
 

@@ -47,7 +47,7 @@ var (
 
 func init() {
 	RegisterLocale("base", baseJSON, "base")
-	RegisterLocale("en", enJSON, "en", "base")
+	RegisterLocale("en", ExtendLocale("en", enJSON), "en", "base")
 	// Expressions only see locale data when the locale is registered; an
 	// unregistered locale fails when a method needs its data.
 	definitionsHook = func(f *Faker) map[string]any {

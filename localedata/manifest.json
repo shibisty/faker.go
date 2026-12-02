@@ -393,15 +393,6 @@
   "title": "Indonesian (Indonesia)"
  },
  {
-  "code": "is_IS",
-  "chain": [
-   "is_IS",
-   "en",
-   "base"
-  ],
-  "title": "Icelandic (Iceland)"
- },
- {
   "code": "it",
   "chain": [
    "it",
@@ -708,5 +699,14 @@
    "base"
   ],
   "title": "Zulu (South Africa)"
+ },
+ {
+  "code": "is_IS",
+  "chain": [
+   "is_IS",
+   "en",
+   "base"
+  ],
+  "title": "Icelandic (Iceland)"
  }
 ]

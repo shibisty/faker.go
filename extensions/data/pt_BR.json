@@ -1,0 +1,1 @@
+{"location": {"street_address": {"normal": "{{location.street}}, {{location.buildingNumber}}", "full": "{{location.street}}, {{location.buildingNumber}} - {{location.secondaryAddress}}"}}, "person": {"job_title_pattern": ["{{person.jobType}} de {{person.jobArea}} {{person.jobDescriptor}}"]}}

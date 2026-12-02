@@ -22,6 +22,6 @@
 {"module":"company","method":"catchPhraseNoun","seed":1211,"test":"company > 1211 > catchPhraseNoun","args":[],"results":["system engine"]}
 {"module":"company","method":"catchPhraseNoun","seed":1337,"test":"company > 1337 > catchPhraseNoun","args":[],"results":["customer loyalty"]}
 {"module":"company","method":"catchPhraseNoun","seed":42,"test":"company > 42 > catchPhraseNoun","args":[],"results":["frame"]}
-{"module":"company","method":"name","seed":1211,"test":"company > 1211 > name","args":[],"results":["Zieme, Runolfsdottir and Schultz"]}
-{"module":"company","method":"name","seed":1337,"test":"company > 1337 > name","args":[],"results":["Klocko - Gerhold"]}
-{"module":"company","method":"name","seed":42,"test":"company > 42 > name","args":[],"results":["Mitchell Group"]}
+{"module":"company","method":"name","seed":1211,"test":"company > 1211 > name","args":[],"results":["Zieme, Runolfsdottir and Schulist"]}
+{"module":"company","method":"name","seed":1337,"test":"company > 1337 > name","args":[],"results":["Koelpin - Gibson"]}
+{"module":"company","method":"name","seed":42,"test":"company > 42 > name","args":[],"results":["Miller Group"]}

@@ -30,22 +30,33 @@ type localeFixture struct {
 	Methods []string `json:"methods"`
 }
 
+// testdata/extensions/locales.jsonl holds the same for the locales that
+// faker.go's extensions change (extensions/README.md); its records replace
+// those of faker.js 10.6.
 func loadLocaleFixtures(t *testing.T) []localeFixture {
 	t.Helper()
-	file, err := os.Open("testdata/locales.jsonl")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer file.Close()
 	var out []localeFixture
-	sc := bufio.NewScanner(file)
-	sc.Buffer(make([]byte, 1<<20), 1<<24)
-	for sc.Scan() {
-		var fx localeFixture
-		if err := json.Unmarshal(sc.Bytes(), &fx); err != nil {
+	index := map[string]int{}
+	for _, name := range []string{"testdata/locales.jsonl", "testdata/extensions/locales.jsonl"} {
+		file, err := os.Open(name)
+		if err != nil {
 			t.Fatal(err)
 		}
-		out = append(out, fx)
+		sc := bufio.NewScanner(file)
+		sc.Buffer(make([]byte, 1<<20), 1<<24)
+		for sc.Scan() {
+			var fx localeFixture
+			if err := json.Unmarshal(sc.Bytes(), &fx); err != nil {
+				t.Fatal(err)
+			}
+			if i, ok := index[fx.Code]; ok {
+				out[i] = fx
+				continue
+			}
+			index[fx.Code] = len(out)
+			out = append(out, fx)
+		}
+		file.Close()
 	}
 	return out
 }

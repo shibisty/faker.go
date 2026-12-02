@@ -12,19 +12,22 @@
 
 Unlike most faker libraries, **faker.go** provides both a familiar API (`faker.js` style) and automatic struct population using tags, making it ideal for database seeding and testing.
 
-> **faker.go is a Go port of [faker.js](https://fakerjs.dev) v10.6**: all 28 modules and
-> all 78 locales. For the same seed it produces the same values as faker.js; every seeded
-> call of faker.js' own test suite is replayed against it (`helpers.enumValue` is the
-> only method left out: Go has no TypeScript enums).
+> **faker.go is a Go port of [faker.js](https://fakerjs.dev) 10.6.0**: all 27 modules and
+> all 77 locales. For the same seed it produces the same values as faker.js 10.6.0; every
+> seeded call of faker.js' own test suite is replayed against it (`helpers.enumValue` is
+> the only method left out: Go has no TypeScript enums). On top of the release faker.go
+> has its own [extensions](extensions/README.md): the `medical` module,
+> `finance.vatNumber`, the `is_IS` locale, more locale data, and a few faker.js fixes made
+> after 10.6.0.
 
 ---
 
 ## Features
 
 - ✅ Zero external dependencies
-- ✅ The faker.js API in Go: 28 modules, 269 methods (`faker.person.firstName()` → `f.Person.FirstName()`)
+- ✅ The faker.js API in Go: 27 modules (+ `medical`), 269 methods (`faker.person.firstName()` → `f.Person.FirstName()`)
 - ✅ Deterministic output for a given seed — the same values as faker.js
-- ✅ 78 locales from faker.js, imported only when used (`import _ "faker/locales/uk"`)
+- ✅ 77 locales from faker.js (+ `is_IS`), imported only when used (`import _ "faker/locales/uk"`)
 - ✅ Automatic struct population with `fake:"..."` tags, including every faker.js method
 - ✅ faker.js templates: `f.Helpers.Fake("{{person.firstName}} {{location.city}}")`
 - ✅ Custom generators for struct tags (`faker.Register`)
@@ -74,10 +77,10 @@ func main() {
 Example output:
 
 ```
-Nikita Cormier
-Moises.Singh-Durgan18@gmail.com
+Nikita Crist
+Moises.Sipes-Effertz18@gmail.com
 Lolaville
-Schaden - Metz
+Schaden - Medhurst
 ```
 
 ---
@@ -172,7 +175,7 @@ call `Internet.Username()` and `Phone.Number()`.
 # Internet
 
 ```go
-f.Internet.Email()                      // "Moises.Singh-Durgan18@gmail.com"
+f.Internet.Email()                      // "Moises.Sipes-Effertz18@gmail.com"
 f.Internet.Email(faker.EmailOptions{FirstName: "Jane", LastName: "Doe", Provider: "acme.dev"})
 f.Internet.ExampleEmail()               // @example.com/.net/.org
 f.Internet.Username()                   // ASCII, transliterated like faker.js
@@ -253,7 +256,7 @@ f.Commerce.UPC()
 # Company and Phone
 
 ```go
-f.Company.Name()                        // "Schaden - Metz"
+f.Company.Name()                        // "Schaden - Medhurst"
 f.Company.CatchPhrase()                 // "Upgradable systematic flexibility"
 f.Company.BuzzPhrase()                  // "cultivate synergistic e-markets"
 

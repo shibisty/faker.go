@@ -1,0 +1,12 @@
+{"module":"helpers","method":"arraySamples","seed":1211,"test":"helpers > 1211 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["d","l","!","r","r"]]}
+{"module":"helpers","method":"arraySamples","seed":1211,"test":"helpers > 1211 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["!","d","l"]]}
+{"module":"helpers","method":"arraySamples","seed":1337,"test":"helpers > 1337 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["e","l"]]}
+{"module":"helpers","method":"arraySamples","seed":1337,"test":"helpers > 1337 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["l","e","l"]]}
+{"module":"helpers","method":"arraySamples","seed":42,"test":"helpers > 42 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["!","r"]]}
+{"module":"helpers","method":"arraySamples","seed":42,"test":"helpers > 42 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["o","!","r"]]}
+{"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with SMF method","args":[{"$function":true}],"results":[["turtle","tiger","dog"]]}
+{"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with SMF method","args":[{"$function":true}],"results":[["eagle","cow","elephant"]]}
+{"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with SMF method","args":[{"$function":true}],"results":[["frog","whale","polar bear"]]}
+{"module":"helpers","method":"uniqueArray","seed":1211,"test":"helpers > 1211 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["wt5}_`hAal","h]nIqp5W3C","|hExR{5<bQ"]]}
+{"module":"helpers","method":"uniqueArray","seed":1337,"test":"helpers > 1337 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["9/:K>Q9{e+","D[,|JjjBGW","g2;_O1G3Rn"]]}
+{"module":"helpers","method":"uniqueArray","seed":42,"test":"helpers > 42 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["CyeX//&qXb","\"{n412=QI<","Y-<CKj3PX%"]]}
