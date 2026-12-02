@@ -1,0 +1,12 @@
+{"module":"finance","method":"currencySymbol","seed":1211,"test":"finance > 1211 > currencySymbol","args":[],"results":["лв"]}
+{"module":"finance","method":"currencySymbol","seed":1337,"test":"finance > 1337 > currencySymbol","args":[],"results":["RD$"]}
+{"module":"finance","method":"currencySymbol","seed":42,"test":"finance > 42 > currencySymbol","args":[],"results":["Ft"]}
+{"module":"finance","method":"vatNumber","seed":1211,"test":"finance > 1211 > vatNumber > noArgs","args":[],"results":["SI92966736"]}
+{"module":"finance","method":"vatNumber","seed":1211,"test":"finance > 1211 > vatNumber > with a variable length countryCode option","args":[{"countryCode":"RO"}],"results":["RO9296673687"]}
+{"module":"finance","method":"vatNumber","seed":1211,"test":"finance > 1211 > vatNumber > with countryCode option","args":[{"countryCode":"DE"}],"results":["DE982966736"]}
+{"module":"finance","method":"vatNumber","seed":1337,"test":"finance > 1337 > vatNumber > noArgs","args":[],"results":["EE124352971"]}
+{"module":"finance","method":"vatNumber","seed":1337,"test":"finance > 1337 > vatNumber > with a variable length countryCode option","args":[{"countryCode":"RO"}],"results":["RO324"]}
+{"module":"finance","method":"vatNumber","seed":1337,"test":"finance > 1337 > vatNumber > with countryCode option","args":[{"countryCode":"DE"}],"results":["DE212435297"]}
+{"module":"finance","method":"vatNumber","seed":42,"test":"finance > 42 > vatNumber > noArgs","args":[],"results":["FI97511086"]}
+{"module":"finance","method":"vatNumber","seed":42,"test":"finance > 42 > vatNumber > with a variable length countryCode option","args":[{"countryCode":"RO"}],"results":["RO4751108670"]}
+{"module":"finance","method":"vatNumber","seed":42,"test":"finance > 42 > vatNumber > with countryCode option","args":[{"countryCode":"DE"}],"results":["DE397511086"]}

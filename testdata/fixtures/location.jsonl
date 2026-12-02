@@ -129,7 +129,7 @@
 {"module":"location","method":"state","seed":42,"test":"location > 42 > state > with options","args":[{"abbreviated":true}],"results":["ME"]}
 {"module":"location","method":"street","seed":1211,"test":"location > 1211 > street","args":[],"results":["W Chestnut Street"]}
 {"module":"location","method":"street","seed":1337,"test":"location > 1337 > street","args":[],"results":["Jennie Gateway"]}
-{"module":"location","method":"street","seed":42,"test":"location > 42 > street","args":[],"results":["Mitchell Crest"]}
+{"module":"location","method":"street","seed":42,"test":"location > 42 > street","args":[],"results":["Miller Crest"]}
 {"module":"location","method":"streetAddress","seed":1211,"test":"location > 1211 > streetAddress > noArgs","args":[],"results":["929 S Broad Street"]}
 {"module":"location","method":"streetAddress","seed":1211,"test":"location > 1211 > streetAddress > with boolean","args":[false],"results":["929 S Broad Street"]}
 {"module":"location","method":"streetAddress","seed":1211,"test":"location > 1211 > streetAddress > with useFullAddress options","args":[{"useFullAddress":true}],"results":["929 S Broad Street Suite 468"]}

@@ -1,27 +1,27 @@
-{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > noArgs","args":[],"results":[{"$bigint":"928520153902584"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > noArgs","args":[],"results":[{"$bigint":"829667368768488"}]}
 {"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with big options","args":[{"min":{"$bigint":"6135715171537515454317351"},"max":{"$bigint":"32465761264574654845432354"}}],"results":[{"$bigint":"25442250580110979794946298"}]}
-{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"115"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"114"}]}
 {"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with boolean value","args":[true],"results":[{"$bigint":"1"}]}
-{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"928520153903060"}]}
-{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with number value","args":[42],"results":[{"$bigint":"39"}]}
-{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"61"}]}
-{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with string value","args":["69"],"results":[{"$bigint":"64"}]}
-{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > noArgs","args":[],"results":[{"$bigint":"262024675015581"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"784113589297853"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with number value","args":[42],"results":[{"$bigint":"12"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"44"}]}
+{"module":"number","method":"bigInt","seed":1211,"test":"number > 1211 > bigInt > with string value","args":["69"],"results":[{"$bigint":"28"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > noArgs","args":[],"results":[{"$bigint":"124352971361947"}]}
 {"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with big options","args":[{"min":{"$bigint":"6135715171537515454317351"},"max":{"$bigint":"32465761264574654845432354"}}],"results":[{"$bigint":"27379244885156992800029992"}]}
-{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"32"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"88"}]}
 {"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with boolean value","args":[true],"results":[{"$bigint":"0"}]}
-{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"262024675010357"}]}
-{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with number value","args":[42],"results":[{"$bigint":"11"}]}
-{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"-13"}]}
-{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with string value","args":["69"],"results":[{"$bigint":"18"}]}
-{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > noArgs","args":[],"results":[{"$bigint":"374540118847362"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"682275118016671"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with number value","args":[42],"results":[{"$bigint":"21"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"58"}]}
+{"module":"number","method":"bigInt","seed":1337,"test":"number > 1337 > bigInt > with string value","args":["69"],"results":[{"$bigint":"21"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > noArgs","args":[],"results":[{"$bigint":"975110867098211"}]}
 {"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with big options","args":[{"min":{"$bigint":"6135715171537515454317351"},"max":{"$bigint":"32465761264574654845432354"}}],"results":[{"$bigint":"19556777749482489605814694"}]}
-{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"46"}]}
-{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with boolean value","args":[true],"results":[{"$bigint":"0"}]}
-{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"374540118848147"}]}
-{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with number value","args":[42],"results":[{"$bigint":"16"}]}
-{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"-1"}]}
-{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with string value","args":["69"],"results":[{"$bigint":"26"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with bigint value","args":[{"$bigint":"123"}],"results":[{"$bigint":"25"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with boolean value","args":[true],"results":[{"$bigint":"1"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with multipleOf","args":[{"multipleOf":{"$bigint":"7919"}}],"results":[{"$bigint":"147890295638632"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with number value","args":[42],"results":[{"$bigint":"39"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with options","args":[{"min":-42,"max":69}],"results":[{"$bigint":"19"}]}
+{"module":"number","method":"bigInt","seed":42,"test":"number > 42 > bigInt > with string value","args":["69"],"results":[{"$bigint":"39"}]}
 {"module":"number","method":"binary","seed":1211,"test":"number > 1211 > binary > noArgs","args":[],"results":["1"]}
 {"module":"number","method":"binary","seed":1211,"test":"number > 1211 > binary > with options","args":[{"min":0,"max":10}],"results":["1010"]}
 {"module":"number","method":"binary","seed":1211,"test":"number > 1211 > binary > with value","args":[1],"results":["1"]}

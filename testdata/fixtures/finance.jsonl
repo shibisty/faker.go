@@ -61,20 +61,20 @@
 {"module":"finance","method":"creditCardNumber","seed":42,"test":"finance > 42 > creditCardNumber > with issuer option mastercard","args":[{"issuer":"mastercard"}],"results":["2696-7511-0867-0988"]}
 {"module":"finance","method":"creditCardNumber","seed":42,"test":"finance > 42 > creditCardNumber > with issuer option visa","args":[{"issuer":"visa"}],"results":["4975110867099"]}
 {"module":"finance","method":"creditCardNumber","seed":42,"test":"finance > 42 > creditCardNumber > with issuer","args":["visa"],"results":["4975110867099"]}
-{"module":"finance","method":"currency","seed":1211,"test":"finance > 1211 > currency","args":[],"results":[{"name":"CFA Franc BEAC","code":"XAF","symbol":"","numericCode":"950"}]}
-{"module":"finance","method":"currency","seed":1337,"test":"finance > 1337 > currency","args":[],"results":[{"name":"Fiji Dollar","code":"FJD","symbol":"$","numericCode":"242"}]}
-{"module":"finance","method":"currency","seed":42,"test":"finance > 42 > currency","args":[],"results":[{"name":"Indian Rupee","code":"INR","symbol":"₹","numericCode":"356"}]}
-{"module":"finance","method":"currencyCode","seed":1211,"test":"finance > 1211 > currencyCode","args":[],"results":["XAF"]}
-{"module":"finance","method":"currencyCode","seed":1337,"test":"finance > 1337 > currencyCode","args":[],"results":["FJD"]}
-{"module":"finance","method":"currencyCode","seed":42,"test":"finance > 42 > currencyCode","args":[],"results":["INR"]}
-{"module":"finance","method":"currencyName","seed":1211,"test":"finance > 1211 > currencyName","args":[],"results":["CFA Franc BEAC"]}
-{"module":"finance","method":"currencyName","seed":1337,"test":"finance > 1337 > currencyName","args":[],"results":["Fiji Dollar"]}
-{"module":"finance","method":"currencyName","seed":42,"test":"finance > 42 > currencyName","args":[],"results":["Indian Rupee"]}
-{"module":"finance","method":"currencyNumericCode","seed":1211,"test":"finance > 1211 > currencyNumericCode","args":[],"results":["950"]}
-{"module":"finance","method":"currencyNumericCode","seed":1337,"test":"finance > 1337 > currencyNumericCode","args":[],"results":["242"]}
-{"module":"finance","method":"currencyNumericCode","seed":42,"test":"finance > 42 > currencyNumericCode","args":[],"results":["356"]}
-{"module":"finance","method":"currencySymbol","seed":1211,"test":"finance > 1211 > currencySymbol","args":[],"results":["₫"]}
-{"module":"finance","method":"currencySymbol","seed":1337,"test":"finance > 1337 > currencySymbol","args":[],"results":["€"]}
+{"module":"finance","method":"currency","seed":1211,"test":"finance > 1211 > currency","args":[],"results":[{"name":"Vatu","code":"VUV","symbol":"","numericCode":"548"}]}
+{"module":"finance","method":"currency","seed":1337,"test":"finance > 1337 > currency","args":[],"results":[{"name":"Ethiopian Birr","code":"ETB","symbol":"","numericCode":"230"}]}
+{"module":"finance","method":"currency","seed":42,"test":"finance > 42 > currency","args":[],"results":[{"name":"New Israeli Sheqel","code":"ILS","symbol":"₪","numericCode":"376"}]}
+{"module":"finance","method":"currencyCode","seed":1211,"test":"finance > 1211 > currencyCode","args":[],"results":["VUV"]}
+{"module":"finance","method":"currencyCode","seed":1337,"test":"finance > 1337 > currencyCode","args":[],"results":["ETB"]}
+{"module":"finance","method":"currencyCode","seed":42,"test":"finance > 42 > currencyCode","args":[],"results":["ILS"]}
+{"module":"finance","method":"currencyName","seed":1211,"test":"finance > 1211 > currencyName","args":[],"results":["Vatu"]}
+{"module":"finance","method":"currencyName","seed":1337,"test":"finance > 1337 > currencyName","args":[],"results":["Ethiopian Birr"]}
+{"module":"finance","method":"currencyName","seed":42,"test":"finance > 42 > currencyName","args":[],"results":["New Israeli Sheqel"]}
+{"module":"finance","method":"currencyNumericCode","seed":1211,"test":"finance > 1211 > currencyNumericCode","args":[],"results":["548"]}
+{"module":"finance","method":"currencyNumericCode","seed":1337,"test":"finance > 1337 > currencyNumericCode","args":[],"results":["230"]}
+{"module":"finance","method":"currencyNumericCode","seed":42,"test":"finance > 42 > currencyNumericCode","args":[],"results":["376"]}
+{"module":"finance","method":"currencySymbol","seed":1211,"test":"finance > 1211 > currencySymbol","args":[],"results":["$"]}
+{"module":"finance","method":"currencySymbol","seed":1337,"test":"finance > 1337 > currencySymbol","args":[],"results":["$"]}
 {"module":"finance","method":"currencySymbol","seed":42,"test":"finance > 42 > currencySymbol","args":[],"results":["₪"]}
 {"module":"finance","method":"ethereumAddress","seed":1211,"test":"finance > 1211 > ethereumAddress","args":[],"results":["0xed4fefa7fbaec9dc4c48fa8ebf46fb7c8563cf3f"]}
 {"module":"finance","method":"ethereumAddress","seed":1337,"test":"finance > 1337 > ethereumAddress","args":[],"results":["0x536a7b5fa28d2f9bb79ca46ea394bc4f9bb0af32"]}
@@ -103,18 +103,9 @@
 {"module":"finance","method":"routingNumber","seed":1211,"test":"finance > 1211 > routingNumber","args":[],"results":["122482962"]}
 {"module":"finance","method":"routingNumber","seed":1337,"test":"finance > 1337 > routingNumber","args":[],"results":["051412430"]}
 {"module":"finance","method":"routingNumber","seed":42,"test":"finance > 42 > routingNumber","args":[],"results":["062197511"]}
-{"module":"finance","method":"transactionDescription","seed":1211,"test":"finance > 1211 > transactionDescription","args":[],"results":["withdrawal transaction at Pfannerstill - Powell using card ending with ****8768 for KHR 867.32 in account ***8251."]}
-{"module":"finance","method":"transactionDescription","seed":1337,"test":"finance > 1337 > transactionDescription","args":[],"results":["Payment of CHF 278.12 for invoice at Wood - Howard, processed with card ending ****6194 linked to account ***7734."]}
-{"module":"finance","method":"transactionDescription","seed":42,"test":"finance > 42 > transactionDescription","args":[],"results":["You made a withdrawal of SBD 598.66 at Streich - Aufderhar using card ending in ****9821 from account ***1354."]}
+{"module":"finance","method":"transactionDescription","seed":1211,"test":"finance > 1211 > transactionDescription","args":[],"results":["withdrawal transaction at Paucek - Powlowski using card ending with ****8768 for KES 867.32 in account ***8251."]}
+{"module":"finance","method":"transactionDescription","seed":1337,"test":"finance > 1337 > transactionDescription","args":[],"results":["Payment of CAD 278.12 for invoice at Wolf - Howe, processed with card ending ****6194 linked to account ***7734."]}
+{"module":"finance","method":"transactionDescription","seed":42,"test":"finance > 42 > transactionDescription","args":[],"results":["You made a withdrawal of SAR 598.66 at Streich - Aufderhar using card ending in ****9821 from account ***1354."]}
 {"module":"finance","method":"transactionType","seed":1211,"test":"finance > 1211 > transactionType","args":[],"results":["withdrawal"]}
 {"module":"finance","method":"transactionType","seed":1337,"test":"finance > 1337 > transactionType","args":[],"results":["invoice"]}
 {"module":"finance","method":"transactionType","seed":42,"test":"finance > 42 > transactionType","args":[],"results":["invoice"]}
-{"module":"finance","method":"vatNumber","seed":1211,"test":"finance > 1211 > vatNumber > noArgs","args":[],"results":["SI92966736"]}
-{"module":"finance","method":"vatNumber","seed":1211,"test":"finance > 1211 > vatNumber > with a variable length countryCode option","args":[{"countryCode":"RO"}],"results":["RO9296673687"]}
-{"module":"finance","method":"vatNumber","seed":1211,"test":"finance > 1211 > vatNumber > with countryCode option","args":[{"countryCode":"DE"}],"results":["DE982966736"]}
-{"module":"finance","method":"vatNumber","seed":1337,"test":"finance > 1337 > vatNumber > noArgs","args":[],"results":["EE124352971"]}
-{"module":"finance","method":"vatNumber","seed":1337,"test":"finance > 1337 > vatNumber > with a variable length countryCode option","args":[{"countryCode":"RO"}],"results":["RO324"]}
-{"module":"finance","method":"vatNumber","seed":1337,"test":"finance > 1337 > vatNumber > with countryCode option","args":[{"countryCode":"DE"}],"results":["DE212435297"]}
-{"module":"finance","method":"vatNumber","seed":42,"test":"finance > 42 > vatNumber > noArgs","args":[],"results":["FI97511086"]}
-{"module":"finance","method":"vatNumber","seed":42,"test":"finance > 42 > vatNumber > with a variable length countryCode option","args":[{"countryCode":"RO"}],"results":["RO4751108670"]}
-{"module":"finance","method":"vatNumber","seed":42,"test":"finance > 42 > vatNumber > with countryCode option","args":[{"countryCode":"DE"}],"results":["DE397511086"]}

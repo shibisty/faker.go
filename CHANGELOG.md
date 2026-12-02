@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.0 — 2026-12-02
+
+faker.go is now exactly a port of faker.js **10.6.0**. 0.2.0 was ported from a later
+faker.js (8d7e0f2e, unreleased): its locale data now come from the 10.6.0 release, and what
+faker.go has beyond the release moved to [extensions](extensions/README.md).
+
+### Changed
+- Locale data are faker.js 10.6.0's: for example en last names (473 instead of 534) and
+  currencies, ro, nl, hu, id_ID, ko, zh_CN, sv, tr, ... postcodes, states and phone
+  formats as in 10.6.0. **Seeded values that use these data differ from 0.2.0.**
+- `cell_phone` and `team` definitions of faker.js 10.6.0 are back in the locale data.
+
+### Added
+- `extensions/`: faker.go's own data on top of faker.js 10.6.0, merged when a locale is
+  registered (`faker.ExtendLocale`); never replaces faker.js data. It keeps everything
+  0.2.0 had that 10.6.0 lacks: the `medical` data (en, az), the `is_IS` locale, more az,
+  ko, tr, en_GB, pt_BR and uz_UZ_latin data.
+- `scripts/extensions/record.sh` regenerates the extensions and their fixtures
+  (`testdata/extensions/`), which the tests check next to the 10.6.0 fixtures.
+
+### Kept
+- The methods 10.6.0 does not have (`Medical`, `Finance.VatNumber`,
+  `Helpers.ArraySamples`, IPv6 subnets) and the faker.js fixes made after 10.6.0
+  (`jwt`, `cron`, `bigInt`, `int`, `float`, dates, `fromRegExp`, `git.branch`,
+  `currencySymbol`), listed in extensions/README.md.
+
 ## 0.2.0 — 2026-12-01
 
 faker.go is now a port of [faker.js](https://fakerjs.dev) (v10.6): all 28 modules, all 78

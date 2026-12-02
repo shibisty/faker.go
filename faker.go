@@ -8,7 +8,7 @@
 // Direct API calls, as in faker.js (faker.person.firstName() → f.Person.FirstName()):
 //
 //	f := faker.New(42)      // faker.seed(42)
-//	f.Person.FullName()     // "Nikita Cormier"
+//	f.Person.FullName()     // "Nikita Crist"
 //	f.Internet.Email()
 //	f.Location.City()
 //	f.Finance.IBAN(faker.IBANOptions{CountryCode: "DE"})

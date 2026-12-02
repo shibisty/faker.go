@@ -10,12 +10,6 @@
 {"module":"helpers","method":"arrayElements","seed":42,"test":"helpers > 42 > arrayElements > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["r","!"]]}
 {"module":"helpers","method":"arrayElements","seed":42,"test":"helpers > 42 > arrayElements > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["o","d","o"]]}
 {"module":"helpers","method":"arrayElements","seed":42,"test":"helpers > 42 > arrayElements > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"]],"results":[["d","e"," ","r","!"]]}
-{"module":"helpers","method":"arraySamples","seed":1211,"test":"helpers > 1211 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["d","l","!","r","r"]]}
-{"module":"helpers","method":"arraySamples","seed":1211,"test":"helpers > 1211 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["!","d","l"]]}
-{"module":"helpers","method":"arraySamples","seed":1337,"test":"helpers > 1337 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["e","l"]]}
-{"module":"helpers","method":"arraySamples","seed":1337,"test":"helpers > 1337 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["l","e","l"]]}
-{"module":"helpers","method":"arraySamples","seed":42,"test":"helpers > 42 > arraySamples > with array and count range","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],{"min":1,"max":5}],"results":[["!","r"]]}
-{"module":"helpers","method":"arraySamples","seed":42,"test":"helpers > 42 > arraySamples > with array and count","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["o","!","r"]]}
 {"module":"helpers","method":"enumValue","seed":1211,"test":"helpers > 1211 > enumValue > with default enum","args":[{"0":"Red","1":"Green","2":"Blue","Red":0,"Green":1,"Blue":2}],"results":[2]}
 {"module":"helpers","method":"enumValue","seed":1211,"test":"helpers > 1211 > enumValue > with enum starting from some index","args":[{"200":"Ok","400":"BadRequest","401":"Unauthorized","Ok":200,"BadRequest":400,"Unauthorized":401}],"results":[401]}
 {"module":"helpers","method":"enumValue","seed":1211,"test":"helpers > 1211 > enumValue > with mixed enum","args":[{"0":"Foo","1":"Bar","Foo":0,"Bar":1,"FooName":"Foo","BarName":"Bar"}],"results":["Bar"]}
@@ -94,17 +88,14 @@
 {"module":"helpers","method":"maybe","seed":1337,"test":"helpers > 1337 > maybe > with value and probability","args":[{"$function":true},{"probability":0.1}],"results":[{"$undefined":true}]}
 {"module":"helpers","method":"maybe","seed":42,"test":"helpers > 42 > maybe > with only value","args":[{"$function":true}],"results":["Hello World!"]}
 {"module":"helpers","method":"maybe","seed":42,"test":"helpers > 42 > maybe > with value and probability","args":[{"$function":true},{"probability":0.1}],"results":[{"$undefined":true}]}
-{"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with SMF method","args":[{"$function":true}],"results":[["turtle","tiger","dog"]]}
 {"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with method and count range","args":[{"$function":true},{"count":{"min":1,"max":10}}],"results":[[8047677172150962,2031760796090808,8982492793493979,6052754546149918,6168278835146506,6882283339307904,3188826061611959,6251585130600839,7319276504492921,6921998649901472]]}
 {"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with method and count","args":[{"$function":true},{"count":5}],"results":[[8363366038243348,8047677172150962,2031760796090808,8982492793493979,6052754546149918]]}
 {"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with method using index","args":[{"$function":true}],"results":[[0,3,6]]}
 {"module":"helpers","method":"multiple","seed":1211,"test":"helpers > 1211 > multiple > with only method","args":[{"$function":true}],"results":[[8363366038243348,8047677172150962,2031760796090808]]}
-{"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with SMF method","args":[{"$function":true}],"results":[["eagle","cow","elephant"]]}
 {"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with method and count range","args":[{"$function":true},{"count":{"min":1,"max":10}}],"results":[[1429298155729043,2505140979113303,4137158724208997]]}
 {"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with method and count","args":[{"$function":true},{"count":5}],"results":[[2360108457524098,1429298155729043,2505140979113303,4137158724208997,2891315829344705]]}
 {"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with method using index","args":[{"$function":true}],"results":[[0,3,6]]}
 {"module":"helpers","method":"multiple","seed":1337,"test":"helpers > 1337 > multiple > with only method","args":[{"$function":true}],"results":[[2360108457524098,1429298155729043,2505140979113303]]}
-{"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with SMF method","args":[{"$function":true}],"results":[["frog","whale","polar bear"]]}
 {"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with method and count range","args":[{"$function":true},{"count":{"min":1,"max":10}}],"results":[[8563273192166996,6593215287158609,5392236252703920,1405290981918817]]}
 {"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with method and count","args":[{"$function":true},{"count":5}],"results":[[3373557479352566,8563273192166996,6593215287158609,5392236252703920,1405290981918817]]}
 {"module":"helpers","method":"multiple","seed":42,"test":"helpers > 42 > multiple > with method using index","args":[{"$function":true}],"results":[[0,3,6]]}
@@ -164,11 +155,8 @@
 {"module":"helpers","method":"slugify","seed":42,"test":"helpers > 42 > slugify > noArgs","args":[],"results":[""]}
 {"module":"helpers","method":"slugify","seed":42,"test":"helpers > 42 > slugify > some string","args":["hello world"],"results":["hello-world"]}
 {"module":"helpers","method":"uniqueArray","seed":1211,"test":"helpers > 1211 > uniqueArray > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["r","H"," "]]}
-{"module":"helpers","method":"uniqueArray","seed":1211,"test":"helpers > 1211 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["wt5}_`hAal","h]nIqp5W3C","|hExR{5<bQ"]]}
 {"module":"helpers","method":"uniqueArray","seed":1337,"test":"helpers > 1337 > uniqueArray > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["o"," ","H"]]}
-{"module":"helpers","method":"uniqueArray","seed":1337,"test":"helpers > 1337 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["9/:K>Q9{e+","D[,|JjjBGW","g2;_O1G3Rn"]]}
 {"module":"helpers","method":"uniqueArray","seed":42,"test":"helpers > 42 > uniqueArray > with array","args":[["H","e","l","l","o"," ","W","o","r","l","d","!"],3],"results":[["l","e","r"]]}
-{"module":"helpers","method":"uniqueArray","seed":42,"test":"helpers > 42 > uniqueArray > with generator function","args":[{"$function":true},3],"results":[["CyeX//&qXb","\"{n412=QI<","Y-<CKj3PX%"]]}
 {"module":"helpers","method":"weightedArrayElement","seed":1211,"test":"helpers > 1211 > weightedArrayElement > with array with percentages","args":[[{"weight":0.5,"value":"sunny"},{"weight":0.4,"value":"rainy"},{"weight":0.1,"value":"snowy"}]],"results":["snowy"]}
 {"module":"helpers","method":"weightedArrayElement","seed":1211,"test":"helpers > 1211 > weightedArrayElement > with array","args":[[{"weight":5,"value":"sunny"},{"weight":4,"value":"rainy"},{"weight":1,"value":"snowy"}]],"results":["snowy"]}
 {"module":"helpers","method":"weightedArrayElement","seed":1337,"test":"helpers > 1337 > weightedArrayElement > with array with percentages","args":[[{"weight":0.5,"value":"sunny"},{"weight":0.4,"value":"rainy"},{"weight":0.1,"value":"snowy"}]],"results":["sunny"]}

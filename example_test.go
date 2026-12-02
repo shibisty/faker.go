@@ -16,10 +16,10 @@ func ExampleNew() {
 	fmt.Println(f.Location.City())
 	fmt.Println(f.Company.Name())
 	// Output:
-	// Nikita Cormier
-	// Moises.Singh-Durgan18@gmail.com
+	// Nikita Crist
+	// Moises.Sipes-Effertz18@gmail.com
 	// Lolaville
-	// Schaden - Metz
+	// Schaden - Medhurst
 }
 
 func ExampleFaker_Locale() {
@@ -72,8 +72,8 @@ func ExampleFaker_FillSlice() {
 		}
 	}
 	// Output:
-	// Janae Wright <Rachael_Rempel76@hotmail.com>, 49, West Penelopebury
+	// Janae Wolff <Rachael_Rempel76@hotmail.com>, 49, West Penelopebury
 	//   4e37e09f shipped  209.49 2025-09-28
-	// Lyda Jast <Kim.Welch@hotmail.com>, 23, Williamsonchester
+	// Lyda Johns <Kim.Weissnat@hotmail.com>, 23, Wilkinsonchester
 	//   493ffd7d new      240.55 2025-02-23
 }

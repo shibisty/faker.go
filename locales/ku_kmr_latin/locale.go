@@ -19,5 +19,5 @@ import (
 var data []byte
 
 func init() {
-	faker.RegisterLocale("ku_kmr_latin", data, "ku_kmr_latin", "en", "base")
+	faker.RegisterLocale("ku_kmr_latin", faker.ExtendLocale("ku_kmr_latin", data), "ku_kmr_latin", "en", "base")
 }

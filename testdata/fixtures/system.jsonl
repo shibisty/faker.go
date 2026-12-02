@@ -20,11 +20,11 @@
 {"module":"system","method":"cron","seed":1337,"test":"system > 1337 > cron > with includeNonStandard true","args":[{"includeNonStandard":true}],"results":["@monthly"]}
 {"module":"system","method":"cron","seed":1337,"test":"system > 1337 > cron > with includeYear false","args":[{"includeYear":false}],"results":["* * 9 6 *"]}
 {"module":"system","method":"cron","seed":1337,"test":"system > 1337 > cron > with includeYear true","args":[{"includeYear":true}],"results":["* * 9 6 * 2004"]}
-{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > noArgs","args":[],"results":["* * ? 8 *"]}
-{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeNonStandard false","args":[{"includeNonStandard":false}],"results":["* * ? 8 *"]}
-{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeNonStandard true","args":[{"includeNonStandard":true}],"results":["* * ? 8 *"]}
-{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeYear false","args":[{"includeYear":false}],"results":["* * ? 8 *"]}
-{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeYear true","args":[{"includeYear":true}],"results":["* * ? 8 * *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > noArgs","args":[],"results":["* * ? 8 ?"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeNonStandard false","args":[{"includeNonStandard":false}],"results":["* * ? 8 ?"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeNonStandard true","args":[{"includeNonStandard":true}],"results":["* * ? 8 ?"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeYear false","args":[{"includeYear":false}],"results":["* * ? 8 ?"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeYear true","args":[{"includeYear":true}],"results":["* * ? 8 ? *"]}
 {"module":"system","method":"directoryPath","seed":1211,"test":"system > 1211 > directoryPath","args":[],"results":["/var/log"]}
 {"module":"system","method":"directoryPath","seed":1337,"test":"system > 1337 > directoryPath","args":[],"results":["/home"]}
 {"module":"system","method":"directoryPath","seed":42,"test":"system > 42 > directoryPath","args":[],"results":["/net"]}

@@ -19,5 +19,5 @@ import (
 var data []byte
 
 func init() {
-	faker.RegisterLocale("sr_RS_latin", data, "sr_RS_latin", "en", "base")
+	faker.RegisterLocale("sr_RS_latin", faker.ExtendLocale("sr_RS_latin", data), "sr_RS_latin", "en", "base")
 }

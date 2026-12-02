@@ -1,0 +1,3 @@
+faker.js v10.6.0 2cb04231a6ace91a59ebe577c653f4ec66478ca3 (the release)
+faker.js 8d7e0f2e95e5b03f6de9e8fa6d7e87560ff68703 (the extensions: its code, and its locale data where the release has none)
+recorded by scripts/extensions/record.sh

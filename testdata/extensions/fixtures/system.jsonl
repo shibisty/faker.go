@@ -1,0 +1,5 @@
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > noArgs","args":[],"results":["* * ? 8 *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeNonStandard false","args":[{"includeNonStandard":false}],"results":["* * ? 8 *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeNonStandard true","args":[{"includeNonStandard":true}],"results":["* * ? 8 *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeYear false","args":[{"includeYear":false}],"results":["* * ? 8 *"]}
+{"module":"system","method":"cron","seed":42,"test":"system > 42 > cron > with includeYear true","args":[{"includeYear":true}],"results":["* * ? 8 * *"]}

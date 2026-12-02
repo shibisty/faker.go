@@ -33,24 +33,70 @@ type fixture struct {
 // is never used in seeded tests that pass; dates pass refDate explicitly).
 var fixtureRefDate = time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
 
+// fixtureDirs are read in order: testdata/fixtures holds faker.js 10.6's
+// calls; testdata/extensions/fixtures the calls of faker.go's additions and
+// of the methods whose faker.js fixes after 10.6 faker.go keeps (see
+// extensions/README.md). A call recorded in both (same method, seed, test and
+// arguments) is checked against the extension's record.
+var fixtureDirs = []string{filepath.Join("testdata", "fixtures"), filepath.Join("testdata", "extensions", "fixtures")}
+
+func fixtureKey(fx fixture) string {
+	args, _ := json.Marshal(fx.Args)
+	return fmt.Sprintf("%s.%s|%d|%s|%s", fx.Module, fx.Method, fx.Seed, fx.Test, args)
+}
+
 func loadFixtures(t *testing.T, module string) []fixture {
 	t.Helper()
-	file, err := os.Open(filepath.Join("testdata", "fixtures", module+".jsonl"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer file.Close()
 	var out []fixture
-	sc := bufio.NewScanner(file)
-	sc.Buffer(make([]byte, 1<<20), 1<<24)
-	for sc.Scan() {
-		var fx fixture
-		if err := json.Unmarshal(sc.Bytes(), &fx); err != nil {
-			t.Fatalf("%s: %v", module, err)
+	index := map[string]int{}
+	for _, dir := range fixtureDirs {
+		file, err := os.Open(filepath.Join(dir, module+".jsonl"))
+		if os.IsNotExist(err) {
+			continue
 		}
-		out = append(out, fx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		sc := bufio.NewScanner(file)
+		sc.Buffer(make([]byte, 1<<20), 1<<24)
+		for sc.Scan() {
+			var fx fixture
+			if err := json.Unmarshal(sc.Bytes(), &fx); err != nil {
+				t.Fatalf("%s: %v", module, err)
+			}
+			if i, ok := index[fixtureKey(fx)]; ok {
+				out[i] = fx
+				continue
+			}
+			index[fixtureKey(fx)] = len(out)
+			out = append(out, fx)
+		}
+		file.Close()
+	}
+	if out == nil {
+		t.Fatalf("no fixtures for %s", module)
 	}
 	return out
+}
+
+func fixtureModules(t *testing.T) []string {
+	seen := map[string]bool{}
+	var modules []string
+	for _, dir := range fixtureDirs {
+		files, err := filepath.Glob(filepath.Join(dir, "*.jsonl"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, f := range files {
+			m := strings.TrimSuffix(filepath.Base(f), ".jsonl")
+			if !seen[m] {
+				seen[m] = true
+				modules = append(modules, m)
+			}
+		}
+	}
+	sort.Strings(modules)
+	return modules
 }
 
 // decodeArg turns a recorded argument into the value the method registry
@@ -205,8 +251,8 @@ func caseName(fx fixture) string {
 }
 
 func TestFakerJSFixtures(t *testing.T) {
-	files, err := filepath.Glob(filepath.Join("testdata", "fixtures", "*.jsonl"))
-	if err != nil || len(files) == 0 {
+	modules := fixtureModules(t)
+	if len(modules) == 0 {
 		t.Fatal("no fixtures; run scripts/fixtures/export.sh")
 	}
 	type stat struct{ passed, skipped int }
@@ -214,8 +260,7 @@ func TestFakerJSFixtures(t *testing.T) {
 	missing := map[string]bool{}
 	pending := map[string]string{}
 
-	for _, file := range files {
-		module := strings.TrimSuffix(filepath.Base(file), ".jsonl")
+	for _, module := range modules {
 		st := &stat{}
 		stats[module] = st
 		for _, fx := range loadFixtures(t, module) {
